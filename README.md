@@ -38,3 +38,7 @@ Notes from reading the source code of interesting software.
 | 32 | LuaJIT: assembly interpreter, tracing JIT, allocation sinking, FFI | [32-luajit.md](32-luajit.md) |
 | 33 | Tokio: futures as state machines, work stealing, coop budget, timer wheel | [33-tokio.md](33-tokio.md) |
 | 34 | The CPU: caches, TLB, branch prediction, ILP, SIMD, atomics, Spectre | [34-cpu.md](34-cpu.md) |
+| 35 | Memory allocators: glibc, jemalloc, mimalloc, tcmalloc | [35-allocators.md](35-allocators.md) |
+| 36 | xv6: a whole Unix kernel you can read in a week | [36-xv6.md](36-xv6.md) |
+| 37 | seL4: capabilities, IPC fastpath, and a proved kernel | [37-sel4.md](37-sel4.md) |
+| 38 | QEMU and KVM: VM exits, EPT, virtio, TCG translation | [38-qemu-kvm.md](38-qemu-kvm.md) |
