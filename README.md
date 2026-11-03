@@ -22,10 +22,7 @@ Notes from reading the source code of interesting software.
 | 16 | Raft and etcd: elections, log replication, MVCC, watch | [16-raft-etcd.md](16-raft-etcd.md) |
 | 17 | Kafka: segments, sparse index, sendfile, KRaft | [17-kafka.md](17-kafka.md) |
 | 18 | Proxies: nginx, Envoy, QUIC/HTTP3 | [18-proxies-nginx-envoy-quic.md](18-proxies-nginx-envoy-quic.md) |
-
-## Up next
-
-- Kubernetes control loop
-- ripgrep and tree-sitter
-- Browser rendering pipeline
-- Lua
+| 19 | Kubernetes: API server, informers, controllers, scheduler, kubelet | [19-kubernetes.md](19-kubernetes.md) |
+| 20 | ripgrep and tree-sitter: fast search, incremental parsing | [20-ripgrep-tree-sitter.md](20-ripgrep-tree-sitter.md) |
+| 21 | Browser rendering: Chromium from HTML to pixels | [21-browser-rendering.md](21-browser-rendering.md) |
+| 22 | Lua: a classic gem in 30,000 lines of C | [22-lua.md](22-lua.md) |
