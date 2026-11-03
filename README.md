@@ -34,3 +34,7 @@ Notes from reading the source code of interesting software.
 | 28 | CPython: specializing interpreter, refcounts, GC, free threading, JIT | [28-cpython.md](28-cpython.md) |
 | 29 | JVM HotSpot: tiered JIT, deopt, headers, safepoints, G1/ZGC, virtual threads | [29-jvm-hotspot.md](29-jvm-hotspot.md) |
 | 30 | BEAM: processes, reductions, per-process GC, hot code loading | [30-beam.md](30-beam.md) |
+| 31 | WebAssembly and Wasmtime: guard pages, Cranelift vs Winch, instantiation, WASI | [31-wasmtime.md](31-wasmtime.md) |
+| 32 | LuaJIT: assembly interpreter, tracing JIT, allocation sinking, FFI | [32-luajit.md](32-luajit.md) |
+| 33 | Tokio: futures as state machines, work stealing, coop budget, timer wheel | [33-tokio.md](33-tokio.md) |
+| 34 | The CPU: caches, TLB, branch prediction, ILP, SIMD, atomics, Spectre | [34-cpu.md](34-cpu.md) |
