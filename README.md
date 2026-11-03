@@ -14,13 +14,13 @@ Notes from reading the source code of interesting software.
 | 8 | LSM trees: LevelDB and RocksDB | [08-lsm-trees.md](08-lsm-trees.md) |
 | 9 | Go runtime: scheduler, stacks, GC, allocator | [09-go-runtime.md](09-go-runtime.md) |
 | 10 | Prometheus TSDB: head, Gorilla XOR, postings | [10-prometheus-tsdb.md](10-prometheus-tsdb.md) |
+| 11 | Columnar analytics: DuckDB, Parquet, Arrow, Vortex | [11-columnar-analytics.md](11-columnar-analytics.md) |
+| 12 | OpenTelemetry Collector: pipelines, pdata, batching, queues | [12-otel-collector.md](12-otel-collector.md) |
+| 13 | Compilers: LLVM optimizer, Rust borrow checker | [13-compilers-llvm-rust.md](13-compilers-llvm-rust.md) |
+| 14 | Linux kernel: syscalls, scheduler, page cache, io_uring | [14-linux-kernel.md](14-linux-kernel.md) |
 
 ## Up next
 
-- Columnar analytics: DuckDB, Parquet, Arrow, Vortex
-- OpenTelemetry Collector
-- Compilers: LLVM, Rust borrow checker
-- Linux kernel: scheduler, page cache, io_uring
 - Containers: namespaces, cgroups, runc, gVisor, Firecracker
 - Raft / etcd
 - Kafka
