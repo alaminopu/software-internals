@@ -30,3 +30,7 @@ Notes from reading the source code of interesting software.
 | 24 | FoundationDB: unbundled transactions, Flow, simulation | [24-foundationdb.md](24-foundationdb.md) |
 | 25 | Copy-on-write filesystems: Btrfs, ZFS vs ext4 | [25-cow-filesystems.md](25-cow-filesystems.md) |
 | 26 | Log and trace storage: Loki, Tempo, ClickHouse | [26-log-trace-storage.md](26-log-trace-storage.md) |
+| 27 | CRDTs: merging without a leader (Yjs, Automerge) | [27-crdts.md](27-crdts.md) |
+| 28 | CPython: specializing interpreter, refcounts, GC, free threading, JIT | [28-cpython.md](28-cpython.md) |
+| 29 | JVM HotSpot: tiered JIT, deopt, headers, safepoints, G1/ZGC, virtual threads | [29-jvm-hotspot.md](29-jvm-hotspot.md) |
+| 30 | BEAM: processes, reductions, per-process GC, hot code loading | [30-beam.md](30-beam.md) |
