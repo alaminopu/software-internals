@@ -42,3 +42,7 @@ Notes from reading the source code of interesting software.
 | 36 | xv6: a whole Unix kernel you can read in a week | [36-xv6.md](36-xv6.md) |
 | 37 | seL4: capabilities, IPC fastpath, and a proved kernel | [37-sel4.md](37-sel4.md) |
 | 38 | QEMU and KVM: VM exits, EPT, virtio, TCG translation | [38-qemu-kvm.md](38-qemu-kvm.md) |
+| 39 | WireGuard: Noise IK handshake, silence, crypto-key routing | [39-wireguard.md](39-wireguard.md) |
+| 40 | TLS 1.3: 1-RTT handshake, key schedule, 0-RTT replay, post-quantum | [40-tls13.md](40-tls13.md) |
+| 41 | Linux TCP: queues, Nagle, RTO backoff, CUBIC vs Reno (and BBR from source) | [41-tcp.md](41-tcp.md) |
+| 42 | DNS and BGP: resolution, DNSSEC, best-path, hijacks and RPKI | [42-dns-bgp.md](42-dns-bgp.md) |
