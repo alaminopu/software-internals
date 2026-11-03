@@ -18,13 +18,13 @@ Notes from reading the source code of interesting software.
 | 12 | OpenTelemetry Collector: pipelines, pdata, batching, queues | [12-otel-collector.md](12-otel-collector.md) |
 | 13 | Compilers: LLVM optimizer, Rust borrow checker | [13-compilers-llvm-rust.md](13-compilers-llvm-rust.md) |
 | 14 | Linux kernel: syscalls, scheduler, page cache, io_uring | [14-linux-kernel.md](14-linux-kernel.md) |
+| 15 | Containers: namespaces, cgroups, overlayfs, runc, gVisor, Firecracker | [15-containers.md](15-containers.md) |
+| 16 | Raft and etcd: elections, log replication, MVCC, watch | [16-raft-etcd.md](16-raft-etcd.md) |
+| 17 | Kafka: segments, sparse index, sendfile, KRaft | [17-kafka.md](17-kafka.md) |
+| 18 | Proxies: nginx, Envoy, QUIC/HTTP3 | [18-proxies-nginx-envoy-quic.md](18-proxies-nginx-envoy-quic.md) |
 
 ## Up next
 
-- Containers: namespaces, cgroups, runc, gVisor, Firecracker
-- Raft / etcd
-- Kafka
-- Proxies: nginx, Envoy, QUIC
 - Kubernetes control loop
 - ripgrep and tree-sitter
 - Browser rendering pipeline
