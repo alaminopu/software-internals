@@ -26,3 +26,7 @@ Notes from reading the source code of interesting software.
 | 20 | ripgrep and tree-sitter: fast search, incremental parsing | [20-ripgrep-tree-sitter.md](20-ripgrep-tree-sitter.md) |
 | 21 | Browser rendering: Chromium from HTML to pixels | [21-browser-rendering.md](21-browser-rendering.md) |
 | 22 | Lua: a classic gem in 30,000 lines of C | [22-lua.md](22-lua.md) |
+| 23 | PostgreSQL: MVCC heap, VACUUM, WAL, planner | [23-postgresql.md](23-postgresql.md) |
+| 24 | FoundationDB: unbundled transactions, Flow, simulation | [24-foundationdb.md](24-foundationdb.md) |
+| 25 | Copy-on-write filesystems: Btrfs, ZFS vs ext4 | [25-cow-filesystems.md](25-cow-filesystems.md) |
+| 26 | Log and trace storage: Loki, Tempo, ClickHouse | [26-log-trace-storage.md](26-log-trace-storage.md) |
