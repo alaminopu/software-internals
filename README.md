@@ -50,3 +50,7 @@ Notes from reading the source code of interesting software.
 | 44 | Spanner and CockroachDB: TrueTime, HLC, uncertainty, parallel commits | [44-spanner-cockroachdb.md](44-spanner-cockroachdb.md) |
 | 45 | Dynamo, Cassandra, ScyllaDB: rings, quorums, LWW, tombstones | [45-dynamo-cassandra-scylla.md](45-dynamo-cassandra-scylla.md) |
 | 46 | Bitcoin and Ethereum: PoW, UTXO, EVM gas, Patricia tries, Gasper | [46-bitcoin-ethereum.md](46-bitcoin-ethereum.md) |
+| 47 | Build caching: Bazel, Nx and nx-cache-server | [47-bazel-nx.md](47-bazel-nx.md) |
+| 48 | Language servers: rust-analyzer, rowan trees, salsa early cutoff | [48-rust-analyzer.md](48-rust-analyzer.md) |
+| 49 | Doom and Quake: BSP, visplanes, PVS, demo determinism | [49-doom-quake.md](49-doom-quake.md) |
+| 50 | TeX: Knuth-Plass line breaking, Liang hyphenation, literate source | [50-tex.md](50-tex.md) |
