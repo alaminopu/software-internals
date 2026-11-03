@@ -46,3 +46,7 @@ Notes from reading the source code of interesting software.
 | 40 | TLS 1.3: 1-RTT handshake, key schedule, 0-RTT replay, post-quantum | [40-tls13.md](40-tls13.md) |
 | 41 | Linux TCP: queues, Nagle, RTO backoff, CUBIC vs Reno (and BBR from source) | [41-tcp.md](41-tcp.md) |
 | 42 | DNS and BGP: resolution, DNSSEC, best-path, hijacks and RPKI | [42-dns-bgp.md](42-dns-bgp.md) |
+| 43 | Signal protocol: PQXDH, Double Ratchet, post-quantum ratchet | [43-signal.md](43-signal.md) |
+| 44 | Spanner and CockroachDB: TrueTime, HLC, uncertainty, parallel commits | [44-spanner-cockroachdb.md](44-spanner-cockroachdb.md) |
+| 45 | Dynamo, Cassandra, ScyllaDB: rings, quorums, LWW, tombstones | [45-dynamo-cassandra-scylla.md](45-dynamo-cassandra-scylla.md) |
+| 46 | Bitcoin and Ethereum: PoW, UTXO, EVM gas, Patricia tries, Gasper | [46-bitcoin-ethereum.md](46-bitcoin-ethereum.md) |
