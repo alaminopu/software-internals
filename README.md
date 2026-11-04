@@ -80,3 +80,7 @@ Notes from reading the source code of interesting software.
 | 74 | Text rendering: Unicode, OpenType, HarfBuzz shaping, FreeType, SDF atlases | [74-text-rendering.md](74-text-rendering.md) |
 | 75 | Image formats: JPEG DCT, PNG filters, WebP, AVIF, JPEG XL, gamma | [75-image-formats.md](75-image-formats.md) |
 | 76 | GPUs: SIMT, latency hiding, coalescing, occupancy, roofline | [76-gpus.md](76-gpus.md) |
+| 77 | GHC: Core, STG, thunks, fusion, green threads, STM, non-moving GC | [77-ghc-haskell.md](77-ghc-haskell.md) |
+| 78 | React: fibers, list diffing, hooks, lanes and time slicing, the compiler | [78-react.md](78-react.md) |
+| 79 | PyTorch: strides, the dispatcher, autograd, torch.compile | [79-pytorch.md](79-pytorch.md) |
+| 80 | Stockfish: bitboards, alpha-beta pruning, transposition table, NNUE | [80-stockfish.md](80-stockfish.md) |
