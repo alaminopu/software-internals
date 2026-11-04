@@ -76,3 +76,7 @@ Notes from reading the source code of interesting software.
 | 70 | BitTorrent and Kademlia: pieces, choking, uTP, the Mainline DHT | [70-bittorrent-dht.md](70-bittorrent-dht.md) |
 | 71 | Passwords and identity: Argon2, TOTP, JWT attacks, OAuth PKCE, passkeys | [71-passwords-identity.md](71-passwords-identity.md) |
 | 72 | Zero-knowledge proofs: Schnorr, KZG, Groth16, PLONK, FRI | [72-zero-knowledge-proofs.md](72-zero-knowledge-proofs.md) |
+| 73 | Sandboxes: seccomp-bpf, Landlock, bubblewrap, Chromium, systemd | [73-sandboxes.md](73-sandboxes.md) |
+| 74 | Text rendering: Unicode, OpenType, HarfBuzz shaping, FreeType, SDF atlases | [74-text-rendering.md](74-text-rendering.md) |
+| 75 | Image formats: JPEG DCT, PNG filters, WebP, AVIF, JPEG XL, gamma | [75-image-formats.md](75-image-formats.md) |
+| 76 | GPUs: SIMT, latency hiding, coalescing, occupancy, roofline | [76-gpus.md](76-gpus.md) |
