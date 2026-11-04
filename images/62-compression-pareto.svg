@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" font-family="sans-serif" font-size="12">
+<rect width="1000" height="470" fill="white"/>
+<text x="270.0" y="30" text-anchor="middle" font-size="15" font-weight="bold">silesia.tar (18.1 MB)</text>
+<rect x="70" y="50" width="400" height="340" fill="none" stroke="#333"/>
+<line x1="103.42864876084434" y1="50" x2="103.42864876084434" y2="390" stroke="#ddd"/><text x="103.42864876084434" y="406" text-anchor="middle">1</text>
+<line x1="214.47621625361478" y1="50" x2="214.47621625361478" y2="390" stroke="#ddd"/><text x="214.47621625361478" y="406" text-anchor="middle">10</text>
+<line x1="325.5237837463852" y1="50" x2="325.5237837463852" y2="390" stroke="#ddd"/><text x="325.5237837463852" y="406" text-anchor="middle">100</text>
+<line x1="436.57135123915566" y1="50" x2="436.57135123915566" y2="390" stroke="#ddd"/><text x="436.57135123915566" y="406" text-anchor="middle">1000</text>
+<line x1="70" y1="347.5" x2="470" y2="347.5" stroke="#ddd"/><text x="64" y="351.5" text-anchor="end">2</text>
+<line x1="70" y1="262.5" x2="470" y2="262.5" stroke="#ddd"/><text x="64" y="266.5" text-anchor="end">3</text>
+<line x1="70" y1="177.5" x2="470" y2="177.5" stroke="#ddd"/><text x="64" y="181.5" text-anchor="end">4</text>
+<line x1="70" y1="92.5" x2="470" y2="92.5" stroke="#ddd"/><text x="64" y="96.5" text-anchor="end">5</text>
+<text x="270.0" y="426" text-anchor="middle">compression speed, MB/s of CPU time (log)</text>
+<text transform="translate(30,220.0) rotate(-90)" text-anchor="middle">ratio</text>
+<circle cx="397.5" cy="341.4" r="4" fill="#d62728"/><text x="403.5" y="355.4" font-size="10" fill="#d62728">fast</text>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.5" points="219.9,275.2 251.2,277.7"/>
+<circle cx="219.9" cy="275.2" r="4" fill="#ff7f0e"/><text x="225.9" y="270.2" font-size="10" fill="#ff7f0e">12</text>
+<circle cx="251.2" cy="277.7" r="4" fill="#ff7f0e"/><text x="257.2" y="272.7" font-size="10" fill="#ff7f0e">9</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.5" points="147.6,166.9 263.6,203.0 313.1,223.7 356.5,247.0 388.0,277.4 397.0,340.7"/>
+<circle cx="147.6" cy="166.9" r="4" fill="#1f77b4"/><text x="153.6" y="161.9" font-size="10" fill="#1f77b4">19</text>
+<circle cx="263.6" cy="203.0" r="4" fill="#1f77b4"/><text x="269.6" y="198.0" font-size="10" fill="#1f77b4">12</text>
+<circle cx="313.1" cy="223.7" r="4" fill="#1f77b4"/><text x="319.1" y="218.7" font-size="10" fill="#1f77b4">6</text>
+<circle cx="356.5" cy="247.0" r="4" fill="#1f77b4"/><text x="362.5" y="242.0" font-size="10" fill="#1f77b4">3</text>
+<circle cx="388.0" cy="277.4" r="4" fill="#1f77b4"/><text x="394.0" y="272.4" font-size="10" fill="#1f77b4">1</text>
+<circle cx="397.0" cy="340.7" r="4" fill="#1f77b4"/><text x="403.0" y="335.7" font-size="10" fill="#1f77b4">-5</text>
+<polyline fill="none" stroke="#7f7f7f" stroke-width="1.5" points="221.6,241.0 261.5,244.7 318.9,285.2"/>
+<circle cx="221.6" cy="241.0" r="4" fill="#7f7f7f"/><text x="227.6" y="236.0" font-size="10" fill="#7f7f7f">9</text>
+<circle cx="261.5" cy="244.7" r="4" fill="#7f7f7f"/><text x="267.5" y="239.7" font-size="10" fill="#7f7f7f">6</text>
+<circle cx="318.9" cy="285.2" r="4" fill="#7f7f7f"/><text x="324.9" y="280.2" font-size="10" fill="#7f7f7f">1</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.5" points="86.2,156.6 198.6,196.3 291.0,216.0 371.2,277.2"/>
+<circle cx="86.2" cy="156.6" r="4" fill="#2ca02c"/><text x="92.2" y="151.6" font-size="10" fill="#2ca02c">11</text>
+<circle cx="198.6" cy="196.3" r="4" fill="#2ca02c"/><text x="204.6" y="191.3" font-size="10" fill="#2ca02c">9</text>
+<circle cx="291.0" cy="216.0" r="4" fill="#2ca02c"/><text x="297.0" y="211.0" font-size="10" fill="#2ca02c">5</text>
+<circle cx="371.2" cy="277.2" r="4" fill="#2ca02c"/><text x="377.2" y="272.2" font-size="10" fill="#2ca02c">1</text>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.5" points="145.7,150.4 246.2,235.1"/>
+<circle cx="145.7" cy="150.4" r="4" fill="#9467bd"/><text x="151.7" y="145.4" font-size="10" fill="#9467bd">6</text>
+<circle cx="246.2" cy="235.1" r="4" fill="#9467bd"/><text x="252.2" y="230.1" font-size="10" fill="#9467bd">0</text>
+<text x="780.0" y="30" text-anchor="middle" font-size="15" font-weight="bold">logs.json (10.3 MB)</text>
+<rect x="580" y="50" width="400" height="340" fill="none" stroke="#333"/>
+<line x1="613.4286487608443" y1="50" x2="613.4286487608443" y2="390" stroke="#ddd"/><text x="613.4286487608443" y="406" text-anchor="middle">1</text>
+<line x1="724.4762162536148" y1="50" x2="724.4762162536148" y2="390" stroke="#ddd"/><text x="724.4762162536148" y="406" text-anchor="middle">10</text>
+<line x1="835.5237837463852" y1="50" x2="835.5237837463852" y2="390" stroke="#ddd"/><text x="835.5237837463852" y="406" text-anchor="middle">100</text>
+<line x1="946.5713512391557" y1="50" x2="946.5713512391557" y2="390" stroke="#ddd"/><text x="946.5713512391557" y="406" text-anchor="middle">1000</text>
+<line x1="580" y1="368.75" x2="980" y2="368.75" stroke="#ddd"/><text x="574" y="372.75" text-anchor="end">2</text>
+<line x1="580" y1="326.25" x2="980" y2="326.25" stroke="#ddd"/><text x="574" y="330.25" text-anchor="end">3</text>
+<line x1="580" y1="283.75" x2="980" y2="283.75" stroke="#ddd"/><text x="574" y="287.75" text-anchor="end">4</text>
+<line x1="580" y1="241.25" x2="980" y2="241.25" stroke="#ddd"/><text x="574" y="245.25" text-anchor="end">5</text>
+<line x1="580" y1="198.75" x2="980" y2="198.75" stroke="#ddd"/><text x="574" y="202.75" text-anchor="end">6</text>
+<line x1="580" y1="156.25" x2="980" y2="156.25" stroke="#ddd"/><text x="574" y="160.25" text-anchor="end">7</text>
+<line x1="580" y1="113.75" x2="980" y2="113.75" stroke="#ddd"/><text x="574" y="117.75" text-anchor="end">8</text>
+<line x1="580" y1="71.25" x2="980" y2="71.25" stroke="#ddd"/><text x="574" y="75.25" text-anchor="end">9</text>
+<text x="780.0" y="426" text-anchor="middle">compression speed, MB/s of CPU time (log)</text>
+<text transform="translate(540,220.0) rotate(-90)" text-anchor="middle">ratio</text>
+<circle cx="939.7" cy="314.9" r="4" fill="#d62728"/><text x="945.7" y="328.9" font-size="10" fill="#d62728">fast</text>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.5" points="777.8,257.6 807.5,258.6"/>
+<circle cx="777.8" cy="257.6" r="4" fill="#ff7f0e"/><text x="783.8" y="252.6" font-size="10" fill="#ff7f0e">12</text>
+<circle cx="807.5" cy="258.6" r="4" fill="#ff7f0e"/><text x="813.5" y="253.6" font-size="10" fill="#ff7f0e">9</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.5" points="653.6,116.0 797.0,170.6 849.5,190.5 901.5,207.7 938.9,196.4 954.5,298.2"/>
+<circle cx="653.6" cy="116.0" r="4" fill="#1f77b4"/><text x="659.6" y="111.0" font-size="10" fill="#1f77b4">19</text>
+<circle cx="797.0" cy="170.6" r="4" fill="#1f77b4"/><text x="803.0" y="165.6" font-size="10" fill="#1f77b4">12</text>
+<circle cx="849.5" cy="190.5" r="4" fill="#1f77b4"/><text x="855.5" y="185.5" font-size="10" fill="#1f77b4">6</text>
+<circle cx="901.5" cy="207.7" r="4" fill="#1f77b4"/><text x="907.5" y="202.7" font-size="10" fill="#1f77b4">3</text>
+<circle cx="938.9" cy="196.4" r="4" fill="#1f77b4"/><text x="944.9" y="191.4" font-size="10" fill="#1f77b4">1</text>
+<circle cx="954.5" cy="298.2" r="4" fill="#1f77b4"/><text x="960.5" y="293.2" font-size="10" fill="#1f77b4">-5</text>
+<polyline fill="none" stroke="#7f7f7f" stroke-width="1.5" points="771.3,198.4 828.5,209.0 870.0,257.1"/>
+<circle cx="771.3" cy="198.4" r="4" fill="#7f7f7f"/><text x="777.3" y="193.4" font-size="10" fill="#7f7f7f">9</text>
+<circle cx="828.5" cy="209.0" r="4" fill="#7f7f7f"/><text x="834.5" y="204.0" font-size="10" fill="#7f7f7f">6</text>
+<circle cx="870.0" cy="257.1" r="4" fill="#7f7f7f"/><text x="876.0" y="252.1" font-size="10" fill="#7f7f7f">1</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.5" points="588.8,108.8 758.1,164.1 821.5,179.7 908.6,215.5"/>
+<circle cx="588.8" cy="108.8" r="4" fill="#2ca02c"/><text x="594.8" y="103.8" font-size="10" fill="#2ca02c">11</text>
+<circle cx="758.1" cy="164.1" r="4" fill="#2ca02c"/><text x="764.1" y="159.1" font-size="10" fill="#2ca02c">9</text>
+<circle cx="821.5" cy="179.7" r="4" fill="#2ca02c"/><text x="827.5" y="174.7" font-size="10" fill="#2ca02c">5</text>
+<circle cx="908.6" cy="215.5" r="4" fill="#2ca02c"/><text x="914.6" y="210.5" font-size="10" fill="#2ca02c">1</text>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.5" points="669.5,134.2 792.5,227.7"/>
+<circle cx="669.5" cy="134.2" r="4" fill="#9467bd"/><text x="675.5" y="129.2" font-size="10" fill="#9467bd">6</text>
+<circle cx="792.5" cy="227.7" r="4" fill="#9467bd"/><text x="798.5" y="222.7" font-size="10" fill="#9467bd">0</text>
+<circle cx="70" cy="452" r="5" fill="#d62728"/><text x="79" y="456">lz4</text>
+<circle cx="190" cy="452" r="5" fill="#ff7f0e"/><text x="199" y="456">lz4hc</text>
+<circle cx="310" cy="452" r="5" fill="#1f77b4"/><text x="319" y="456">zstd</text>
+<circle cx="430" cy="452" r="5" fill="#7f7f7f"/><text x="439" y="456">zlib</text>
+<circle cx="550" cy="452" r="5" fill="#2ca02c"/><text x="559" y="456">brotli</text>
+<circle cx="670" cy="452" r="5" fill="#9467bd"/><text x="679" y="456">xz</text>
+</svg>

@@ -64,3 +64,7 @@ Notes from reading the source code of interesting software.
 | 58 | Booting Linux: firmware, bootloaders, early kernel, initramfs, systemd | [58-boot.md](58-boot.md) |
 | 59 | Lucene and Elasticsearch: postings, segments, BM25, top-k pruning | [59-lucene-elasticsearch.md](59-lucene-elasticsearch.md) |
 | 60 | Vector search: HNSW, IVF, product quantization, pgvector | [60-vector-search.md](60-vector-search.md) |
+| 61 | LMDB and bbolt: one mmap, copy-on-write B+trees, two meta pages | [61-lmdb-bbolt.md](61-lmdb-bbolt.md) |
+| 62 | Compression: LZ77, Huffman vs ANS, DEFLATE, LZ4, zstd, Brotli, xz | [62-compression.md](62-compression.md) |
+| 63 | Flink: watermarks, barrier snapshots, exactly-once, backpressure | [63-stream-processing-flink.md](63-stream-processing-flink.md) |
+| 64 | Temporal: event histories, deterministic replay, durable timers | [64-durable-execution-temporal.md](64-durable-execution-temporal.md) |
