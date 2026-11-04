@@ -56,3 +56,7 @@ Notes from reading the source code of interesting software.
 | 50 | TeX: Knuth-Plass line breaking, Liang hyphenation, literate source | [50-tex.md](50-tex.md) |
 | 51 | FFmpeg and video compression: H.264 prediction, presets, SIMD, AV1 | [51-ffmpeg-video.md](51-ffmpeg-video.md) |
 | 52 | llama.cpp: LLM inference on a CPU, quantization, KV cache, GGUF | [52-llama-cpp.md](52-llama-cpp.md) |
+| 53 | Linkers and loaders: ELF, relocations, PLT/GOT, ld.so, mold vs lld | [53-linkers-loaders.md](53-linkers-loaders.md) |
+| 54 | Debuggers: ptrace, int3, debug registers, DWARF, unwinding | [54-debuggers.md](54-debuggers.md) |
+| 55 | Fuzzers and sanitizers: AFL++, libFuzzer, ASan shadow memory, TSan | [55-fuzzers-sanitizers.md](55-fuzzers-sanitizers.md) |
+| 56 | Terminals, ptys and shells: line discipline, job control, VT parsing | [56-terminals-ptys-shells.md](56-terminals-ptys-shells.md) |
