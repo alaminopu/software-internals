@@ -68,3 +68,7 @@ Notes from reading the source code of interesting software.
 | 62 | Compression: LZ77, Huffman vs ANS, DEFLATE, LZ4, zstd, Brotli, xz | [62-compression.md](62-compression.md) |
 | 63 | Flink: watermarks, barrier snapshots, exactly-once, backpressure | [63-stream-processing-flink.md](63-stream-processing-flink.md) |
 | 64 | Temporal: event histories, deterministic replay, durable timers | [64-durable-execution-temporal.md](64-durable-execution-temporal.md) |
+| 65 | gRPC, HTTP/2, protobuf: varints, HPACK, flow control, deadlines | [65-grpc-http2-protobuf.md](65-grpc-http2-protobuf.md) |
+| 66 | Gossip and SWIM: probes, suspicion, Lifeguard, memberlist and Serf | [66-gossip-swim.md](66-gossip-swim.md) |
+| 67 | Load balancers: Maglev, Katran, IPVS, HAProxy algorithms, health checks | [67-load-balancers.md](67-load-balancers.md) |
+| 68 | Time sync: clocksources, vDSO, NTP and chrony, PTP, leap smears | [68-time-sync.md](68-time-sync.md) |
