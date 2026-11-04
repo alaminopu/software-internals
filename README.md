@@ -84,3 +84,5 @@ Notes from reading the source code of interesting software.
 | 78 | React: fibers, list diffing, hooks, lanes and time slicing, the compiler | [78-react.md](78-react.md) |
 | 79 | PyTorch: strides, the dispatcher, autograd, torch.compile | [79-pytorch.md](79-pytorch.md) |
 | 80 | Stockfish: bitboards, alpha-beta pruning, transposition table, NNUE | [80-stockfish.md](80-stockfish.md) |
+| 81 | Emulators: Game Boy and NES cores, PPU timing, dispatch, test ROMs | [81-emulators.md](81-emulators.md) |
+| 82 | Map routing: Dijkstra, ALT, Contraction Hierarchies, MLD, OSRM | [82-map-routing.md](82-map-routing.md) |
