@@ -60,3 +60,7 @@ Notes from reading the source code of interesting software.
 | 54 | Debuggers: ptrace, int3, debug registers, DWARF, unwinding | [54-debuggers.md](54-debuggers.md) |
 | 55 | Fuzzers and sanitizers: AFL++, libFuzzer, ASan shadow memory, TSan | [55-fuzzers-sanitizers.md](55-fuzzers-sanitizers.md) |
 | 56 | Terminals, ptys and shells: line discipline, job control, VT parsing | [56-terminals-ptys-shells.md](56-terminals-ptys-shells.md) |
+| 57 | Text editor buffers: gap buffers, piece trees, ropes, Vim's memline | [57-text-editors.md](57-text-editors.md) |
+| 58 | Booting Linux: firmware, bootloaders, early kernel, initramfs, systemd | [58-boot.md](58-boot.md) |
+| 59 | Lucene and Elasticsearch: postings, segments, BM25, top-k pruning | [59-lucene-elasticsearch.md](59-lucene-elasticsearch.md) |
+| 60 | Vector search: HNSW, IVF, product quantization, pgvector | [60-vector-search.md](60-vector-search.md) |
