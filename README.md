@@ -54,3 +54,5 @@ Notes from reading the source code of interesting software.
 | 48 | Language servers: rust-analyzer, rowan trees, salsa early cutoff | [48-rust-analyzer.md](48-rust-analyzer.md) |
 | 49 | Doom and Quake: BSP, visplanes, PVS, demo determinism | [49-doom-quake.md](49-doom-quake.md) |
 | 50 | TeX: Knuth-Plass line breaking, Liang hyphenation, literate source | [50-tex.md](50-tex.md) |
+| 51 | FFmpeg and video compression: H.264 prediction, presets, SIMD, AV1 | [51-ffmpeg-video.md](51-ffmpeg-video.md) |
+| 52 | llama.cpp: LLM inference on a CPU, quantization, KV cache, GGUF | [52-llama-cpp.md](52-llama-cpp.md) |
