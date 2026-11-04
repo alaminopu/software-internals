@@ -72,3 +72,7 @@ Notes from reading the source code of interesting software.
 | 66 | Gossip and SWIM: probes, suspicion, Lifeguard, memberlist and Serf | [66-gossip-swim.md](66-gossip-swim.md) |
 | 67 | Load balancers: Maglev, Katran, IPVS, HAProxy algorithms, health checks | [67-load-balancers.md](67-load-balancers.md) |
 | 68 | Time sync: clocksources, vDSO, NTP and chrony, PTP, leap smears | [68-time-sync.md](68-time-sync.md) |
+| 69 | Tor: circuits, onion layers, consensus, onion services, congestion control | [69-tor.md](69-tor.md) |
+| 70 | BitTorrent and Kademlia: pieces, choking, uTP, the Mainline DHT | [70-bittorrent-dht.md](70-bittorrent-dht.md) |
+| 71 | Passwords and identity: Argon2, TOTP, JWT attacks, OAuth PKCE, passkeys | [71-passwords-identity.md](71-passwords-identity.md) |
+| 72 | Zero-knowledge proofs: Schnorr, KZG, Groth16, PLONK, FRI | [72-zero-knowledge-proofs.md](72-zero-knowledge-proofs.md) |
