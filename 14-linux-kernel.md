@@ -435,7 +435,7 @@ writeback starts.
 
 And `fsync` cost: 64 × 1 MiB `write()` took 28–34 ms, and the `fsync()` after it took
 56–61 ms (3 runs). The "fast write, slow durability" split is why databases care so much about
-fsync (see `02-sqlite.md`).
+fsync (see [`02-sqlite.md`](02-sqlite.md)).
 
 ## 6. mmap and the page cache
 

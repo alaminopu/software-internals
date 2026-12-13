@@ -33,7 +33,7 @@ guests), cgroups are the metered electricity (you can't use everyone's power), a
 is the furnished room: the furniture is shared stock, but anything you change is yours.
 **The building's plumbing is shared, though.** Every container still talks to the same host
 kernel through its system calls (386 in the x86-64 table of Linux 7.4, see
-`14-linux-kernel.md`), and one kernel bug can let a guest out of its room.
+[`14-linux-kernel.md`](14-linux-kernel.md)), and one kernel bug can let a guest out of its room.
 
 That is why the stronger models exist. They put a second kernel in the way:
 
@@ -291,7 +291,7 @@ xychart-beta
 
 The bars are measured (CPU time / wall time) and the line is the quota. They agree within
 0.8 percentage points. With no limit the loop got only 61%, because other workloads were using the
-same single vCPU. The CPU scheduler's fair share (see `14-linux-kernel.md`) and the cgroup
+same single vCPU. The CPU scheduler's fair share (see [`14-linux-kernel.md`](14-linux-kernel.md)) and the cgroup
 quota are two separate mechanisms. `nr_throttled` counted a throttle in almost every one of the
 ~31 periods of 100 ms.
 

@@ -17,7 +17,7 @@ It is what powers most modern Linux observability and networking tools:
 
 | Tool | Uses eBPF for |
 |---|---|
-| Parca, the OTel eBPF profiler | Walking stacks on every CPU sample (see `01-parca.md`) |
+| Parca, the OTel eBPF profiler | Walking stacks on every CPU sample (see [`01-parca.md`](01-parca.md)) |
 | bpftrace, BCC | One-line tracing scripts |
 | Cilium | Kubernetes networking and firewalls |
 | Katran (Meta), Cloudflare | Load balancing and DDoS filtering at line rate |
@@ -198,7 +198,7 @@ end, which it does the simple way: it **simulates every iteration**. I loaded
 About 7 simulated instructions per iteration, until it hits the hard limit
 `BPF_COMPLEXITY_LIMIT_INSNS 1000000 /* yes. 1M insns */` (`include/linux/bpf.h:2573`).
 This is the constraint that forced the Parca profiler to unwind only 8 native frames per
-program and chain programs with tail calls (`01-parca.md`, section 1).
+program and chain programs with tail calls ([`01-parca.md`](01-parca.md), section 1).
 
 A loop the verifier *can't* prove ends:
 

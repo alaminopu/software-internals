@@ -16,7 +16,7 @@ turns every write into a **sequential append**. It never updates a file in place
 - Background **compaction** merges these files into bigger sorted files, throwing away
   overwritten and deleted keys.
 
-A B-tree (SQLite, see `02-sqlite.md`) keeps one sorted structure and edits pages in place.
+A B-tree (SQLite, see [`02-sqlite.md`](02-sqlite.md)) keeps one sorted structure and edits pages in place.
 An LSM tree keeps many sorted files and merges them later. Writes become cheap. Reads get
 harder, because a key can be in any of several places.
 

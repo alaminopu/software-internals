@@ -39,7 +39,7 @@ minute book and reads it out. A decision counts once most members have copied it
 their own book. If the chair leaves, the members elect a new chair, but only someone whose
 book is at least as complete as theirs.
 
-`04-tigerbeetle-dst.md` covers TigerBeetle, which uses **Viewstamped Replication** (VSR) for
+[`04-tigerbeetle-dst.md`](04-tigerbeetle-dst.md) covers TigerBeetle, which uses **Viewstamped Replication** (VSR) for
 the same job. The two protocols are close relatives:
 
 | Idea | Raft (etcd) | VSR (TigerBeetle) |
@@ -54,7 +54,7 @@ The etcd Raft library is **only the algorithm**. It does no disk I/O, no network
 no timers. The application (etcd) drives it with "a tick happened" and "this message
 arrived", and in return gets a `Ready` struct: entries to write, messages to send, entries
 to apply. Section 2 shows that loop. The design is what makes the library deterministic
-enough to test with plain text scripts, the same idea `04-tigerbeetle-dst.md` explains for
+enough to test with plain text scripts, the same idea [`04-tigerbeetle-dst.md`](04-tigerbeetle-dst.md) explains for
 DST.
 
 ```mermaid

@@ -48,7 +48,7 @@ The parts of the control plane:
 | Component | Job | Section |
 |---|---|---|
 | **kube-apiserver** | the only program that talks to etcd; validates, versions and serves every object over REST + watch | 2, 3 |
-| **etcd** | the key-value store underneath (see `16-raft-etcd.md` for Raft, revisions and watch) | 2 |
+| **etcd** | the key-value store underneath (see [`16-raft-etcd.md`](16-raft-etcd.md) for Raft, revisions and watch) | 2 |
 | **client-go informers** | a local, always-updated cache of objects in each client, fed by List + Watch | 4 |
 | **kube-controller-manager** | many controllers in one process (Deployment, ReplicaSet, Node, Job, ...) | 5 |
 | **kube-scheduler** | picks a node for each pod that has none | 6 |
@@ -159,7 +159,7 @@ impersonation, **priority and fairness** (API rate limiting, `:1100`), **authori
 ### `resourceVersion` is the etcd revision
 
 etcd keeps one global **revision** counter that increases with every write in the cluster
-(`16-raft-etcd.md`, section 7). The API server turns an object's etcd `mod_revision` into its
+([`16-raft-etcd.md`](16-raft-etcd.md), section 7). The API server turns an object's etcd `mod_revision` into its
 `metadata.resourceVersion` string: the decoder is called with `getResp.KV.ModRevision`
 (`storage/etcd3/store.go:282`), and `APIObjectVersioner.UpdateObject` writes it as a decimal string
 (`storage/api_object_versioner.go:33`). For a list, the list's `resourceVersion` is the etcd
@@ -628,7 +628,7 @@ with 37 RPCs and `service ImageService` with 9 (I counted the `rpc` lines). The 
 `RunPodSandbox` (create the pod's shared namespaces and the `pause` container, and run the CNI
 plugin to give it an IP), `CreateContainer`, `StartContainer`, `StopContainer`, `ListContainers`,
 `ContainerStatus`, `PullImage`. Under it, containerd uses runc to make the namespaces and cgroups
-from `15-containers.md`.
+from [`15-containers.md`](15-containers.md).
 
 **PLEG, the Pod Lifecycle Event Generator.** The kubelet needs to know when a container exits.
 `GenericPLEG` **relists** every second (`genericPlegRelistPeriod = time.Second * 1`,

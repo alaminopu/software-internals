@@ -249,7 +249,7 @@ Fast paths are typed: `OP_GETFIELD` (`lvm.c:1345`) knows its key is a short stri
 
 ### Comparing three bytecode VMs
 
-| | Lua 5.5 | SQLite VDBE (see `02-sqlite.md`) | V8 Ignition (see `05-v8.md`) |
+| | Lua 5.5 | SQLite VDBE (see [`02-sqlite.md`](02-sqlite.md)) | V8 Ignition (see [`05-v8.md`](05-v8.md)) |
 |---|---|---|---|
 | Model | registers = frame slots | registers (`r1`, `r2`, ...) | registers + one implicit accumulator |
 | Instruction size | fixed 32 bits | a struct with opcode, `p1`–`p3`, `p4` pointer, `p5` | variable length, 1-byte opcodes, prefix bytes for wide operands |
