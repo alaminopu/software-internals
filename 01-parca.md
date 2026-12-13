@@ -106,16 +106,16 @@ flowchart TB
   binary's `.eh_frame`, `.debug_frame` and `.gopclntab` once and turns them into
   compact "stack deltas". Each delta is the rule for one address range: where the
   caller's frame (CFA) and the return address are.
-  - One delta is **4 bytes**: `{u16 addrLow; u16 unwindInfo}`
-    (`support/ebpf/types.h:1137`).
-  - Deltas are grouped into 64 KiB pages: one hash lookup, then a binary search
-    capped at 16 steps (`native_stack_trace.h:104`).
+    - One delta is **4 bytes**: `{u16 addrLow; u16 unwindInfo}`
+      (`support/ebpf/types.h:1137`).
+    - Deltas are grouped into 64 KiB pages: one hash lookup, then a binary search
+      capped at 16 steps (`native_stack_trace.h:104`).
 
 - **The eBPF verifier shapes the design.**
-  - One BPF program unwinds at most **8 native frames**, then tail-calls itself or an
-    interpreter unwinder (Python, JVM, V8, Ruby, .NET, BEAM, ...).
-  - It stops at **29 tail calls**, so there is always room left to report the trace
-    (`tracemgmt.h:1048`).
+    - One BPF program unwinds at most **8 native frames**, then tail-calls itself or an
+      interpreter unwinder (Python, JVM, V8, Ruby, .NET, BEAM, ...).
+    - It stops at **29 tail calls**, so there is always room left to report the trace
+      (`tracemgmt.h:1048`).
 - **Python:** the struct offsets come from CPython's own `tp_members` metadata
   instead of being hard-coded per version. If the kernel can't read a code object
   (for example, it is paged out), it sends the raw address and user space resolves it.
@@ -202,13 +202,13 @@ flowchart LR
 
 - **Storage: FrostDB**, Polar Signals' embedded columnar database (in-memory LSM,
   then Parquet in object storage).
-  - A stack is stored as a list of location blobs that each describe themselves,
-    dictionary-encoded, with no separate ID table.
+    - A stack is stored as a list of location blobs that each describe themselves,
+      dictionary-encoded, with no separate ID table.
 - **Query:** a flame graph is a scan plus `GROUP BY stacktrace`.
-  - Function names are resolved at this point, **once per unique dictionary entry**,
-    using DWARF / gopclntab / symtab, with a Badger cache
-    (`pkg/parcacol/querier.go:1015`).
-  - The tree is built on the server and sent to the UI as LZ4 Arrow IPC.
+    - Function names are resolved at this point, **once per unique dictionary entry**,
+      using DWARF / gopclntab / symtab, with a Badger cache
+      (`pkg/parcacol/querier.go:1015`).
+    - The tree is built on the server and sent to the UI as LZ4 Arrow IPC.
 - **Diff views** append the baseline's rows with negated values, so the subtraction
   happens while the tree is built.
 

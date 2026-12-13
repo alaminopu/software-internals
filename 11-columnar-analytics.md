@@ -394,12 +394,12 @@ Notes:
   table is a whole number of blocks: 0.26 MB = 1, 2.10 = 8, 2.36 = 9, 7.08 = 27,
   9.70 = 37 blocks. So the table measures file cost, not the exact encoded size.
   `block_offset` in `storage_info` gives a closer look:
-  - each `seq` segment (122,880 values) is **1,208 bytes**: offsets 0, 1208, 2416, ... in
-    one shared block, about 0.08 bits per value (that this is the CONSTANT_DELTA mode is my inference
-    from the code; `storage_info` only says BitPacking);
-  - most `small_int` segments start their own block at offset 0, so ~150 KB of 10-bit data
-    (122,880 × 10 / 8 = 153,600 B, my calculation) occupies a 256 KiB block. That is why it
-    shows 8 blocks instead of the ~5 that 1.25 MB would need.
+    - each `seq` segment (122,880 values) is **1,208 bytes**: offsets 0, 1208, 2416, ... in
+      one shared block, about 0.08 bits per value (that this is the CONSTANT_DELTA mode is my inference
+      from the code; `storage_info` only says BitPacking);
+    - most `small_int` segments start their own block at offset 0, so ~150 KB of 10-bit data
+      (122,880 × 10 / 8 = 153,600 B, my calculation) occupies a 256 KiB block. That is why it
+      shows 8 blocks instead of the ~5 that 1.25 MB would need.
 - Constant segments have no data at all, and `konst` stayed `Constant` even with
   `force_compression='uncompressed'`. I did not trace why.
 - 9 segments = 9 row groups (1,000,000 / 122,880 = 8.1). `price` has 17 because each full

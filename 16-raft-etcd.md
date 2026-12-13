@@ -512,8 +512,8 @@ The leader logged `switched to configuration voters=(1781ae0c8f647c5f 25a6dd7b7c
 5baf0fccf1128576) learners=(8af35aa5cc3d3a88)`. After starting `s4`, its status showed
 `isLearner: true` at the same Raft index (634) as the voters. A learner only serves
 serializable reads: `put` and the default (linearizable) `get` on `s4` both failed with
-`etcdserver: rpc not supported for learner`, while `get --consistency=s` returned revision
-608. `member promote` changed the leader's config to four voters at 18:06:11.065, and
+`etcdserver: rpc not supported for learner`, while `get --consistency=s` returned
+revision 608. `member promote` changed the leader's config to four voters at 18:06:11.065, and
 `member remove` put it back to three at 18:06:11.175, after which `s4` shut itself down.
 
 ## 6. Linearizable reads

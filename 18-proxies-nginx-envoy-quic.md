@@ -70,14 +70,14 @@ Evidence from the source:
 - The worker loop: `ngx_worker_process_cycle` (`:729`) is `for ( ;; ) { ...
   ngx_process_events_and_timers(cycle); ... }` (`:751`).
 - One iteration (`src/event/ngx_event.c:195`):
-  1. find the nearest timer (`ngx_event_find_timer`) and use it as the `epoll_wait` timeout;
-  2. if the accept mutex is in use, try to take it (`:219`–`:240`);
-  3. `ngx_process_events(cycle, timer, flags)` (`:248`), which on Linux is
-     `ngx_epoll_process_events` → `epoll_wait(ep, event_list, (int) nevents, timer)`
-     (`src/event/modules/ngx_epoll_module.c:800`), and then calls `rev->handler(rev)` for each
-     ready socket (`:901`);
-  4. run posted accept events, release the mutex, expire timers (`ngx_event_expire_timers`,
-     `:261`), and run the other posted events (`:263`).
+    1. find the nearest timer (`ngx_event_find_timer`) and use it as the `epoll_wait` timeout;
+    2. if the accept mutex is in use, try to take it (`:219`–`:240`);
+    3. `ngx_process_events(cycle, timer, flags)` (`:248`), which on Linux is
+       `ngx_epoll_process_events` → `epoll_wait(ep, event_list, (int) nevents, timer)`
+       (`src/event/modules/ngx_epoll_module.c:800`), and then calls `rev->handler(rev)` for each
+       ready socket (`:901`);
+    4. run posted accept events, release the mutex, expire timers (`ngx_event_expire_timers`,
+       `:261`), and run the other posted events (`:263`).
 - Sockets are added as **edge-triggered**:
   `ee.events = EPOLLIN|EPOLLOUT|EPOLLET|EPOLLRDHUP;` (`ngx_epoll_module.c:705`). So a handler
   must read until `EAGAIN`, because epoll will not report the same data twice.

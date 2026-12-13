@@ -26,8 +26,8 @@ PostScript or pixels.
 
 Donald Knuth started it in 1977 because the second edition of *The Art of Computer Programming*
 came back from phototypesetting looking worse than the first. The version everyone runs, TeX82,
-is **one Pascal program of 1,380 numbered sections**. It has not changed in substance since about
-1990. LaTeX, ConTeXt, pdfTeX, XeTeX and LuaTeX are all macro packages on top of it or extended
+is **one Pascal program of 1,380 numbered sections**. It has not changed in substance since
+about 1990. LaTeX, ConTeXt, pdfTeX, XeTeX and LuaTeX are all macro packages on top of it or extended
 copies of it.
 
 Analogy: a print shop that gets a manuscript and a style sheet. TeX is the compositor. It reads
@@ -329,7 +329,7 @@ catcode of Q is 11, of backslash 0, of percent 14, of tilde 13
 - `\edef` runs the gullet at definition time, so `\x` stores `ababcc`, not the call.
 - `\tracingmacros` shows the gullet (`#1<-ok`). `\tracingcommands` shows what reaches the
   stomach: `the letter o`, `end-group character }`.
-- After `\catcode`\|=0`, `|` works as an escape character. After making `[` and `]` catcode 1
+- After ``\catcode`\|=0``, `|` works as an escape character. After making `[` and `]` catcode 1
   and 2, they delimit a macro body. The syntax really is data.
 - In `\z`, the `Q` was read as a **letter** token (catcode 11) when `\def` read the body. Running
   `\z` later changes the catcode table, but the `Q` token stored in `\z` stays a letter.

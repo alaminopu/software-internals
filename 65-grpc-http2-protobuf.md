@@ -119,7 +119,7 @@ message Outer { Inner in = 3; string tag = 15; int32 hi = 16; }
 | s=-64 (sint32) | `10 7f` | 2 | yes |
 | s=63 (sint32) | `10 7e` | 2 | yes |
 | s=64 (sint32) | `10 80 01` | 3 | yes |
-| big=2**40 | `18 80 80 80 80 80 20` | 7 | yes |
+| `big=2**40` | `18 80 80 80 80 80 20` | 7 | yes |
 | name="hi" | `22 02 68 69` | 4 | yes |
 | f=1 (fixed32) | `2d 01 00 00 00` | 5 | yes |
 | d=1.5 | `31 00 00 00 00 00 00 f8 3f` | 9 | yes |

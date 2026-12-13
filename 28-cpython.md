@@ -224,7 +224,7 @@ flowchart TD
 The counter format changed between versions. In 3.14 it is "a 12-bit unsigned 'value' and a 4-bit
 'backoff' field" (`pycore_backoff.h` at `v3.14.7`). On `main` it is 13 + 3 bits, and the reset
 values are primes minus one: `value_and_backoff_next[] = {1, 6, 30, 126, 508, 2052, 8190}`
-(`pycore_backoff.h:48-57`). The comment says they are chosen so that "x + 1 is near to 2**(2*b+1)
+(`pycore_backoff.h:48-57`). The comment says they are chosen so that "`x + 1` is near to `2**(2*b+1)`
 and x + 1 is prime".
 
 ### Experiment: watching an instruction specialize
@@ -331,8 +331,8 @@ refcount fields used to be written all the time. Each write dirties a cache line
 `fork()` it also forces a copy of the memory page. Since 3.12 these objects are **immortal**:
 `Py_INCREF` and `Py_DECREF` see a special value and do nothing. `Include/refcount.h:24-47`:
 
-> In 64+ bit systems, any object whose 32 bit reference count is >= 2**31 will be treated as
-> immortal. ... we set the initial value near the middle of the range (2**31, 2**32). That way the
+> In 64+ bit systems, any object whose 32 bit reference count is >= `2**31` will be treated as
+> immortal. ... we set the initial value near the middle of the range (`2**31`, `2**32`). That way the
 > refcount can be off by ~1 billion without affecting immortality.
 
 ```c

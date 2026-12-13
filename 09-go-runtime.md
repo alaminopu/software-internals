@@ -145,13 +145,13 @@ wake-up, `retake` (`:6693`) checks every P:
 
 - If a P has run the same G for more than `forcePreemptNS = 10ms` (`:6691`), it calls
   `preemptone` (`:6929`). That function does two things:
-  1. **Cooperative:** it sets `gp.stackguard0 = stackPreempt` (`:6949`). The next function
-     call fails its stack check (section 2) and enters the scheduler instead of growing the
-     stack.
-  2. **Asynchronous** (added in Go 1.14, per the release notes): `preemptM` sends the thread **SIGURG**
-     (`sigPreempt = _SIGURG`, `signal_unix.go:74`). The signal handler changes the saved
-     registers so the goroutine "calls" `asyncPreempt`, even inside a loop that makes
-     no function calls.
+    1. **Cooperative:** it sets `gp.stackguard0 = stackPreempt` (`:6949`). The next function
+       call fails its stack check (section 2) and enters the scheduler instead of growing the
+       stack.
+    2. **Asynchronous** (added in Go 1.14, per the release notes): `preemptM` sends the thread **SIGURG**
+       (`sigPreempt = _SIGURG`, `signal_unix.go:74`). The signal handler changes the saved
+       registers so the goroutine "calls" `asyncPreempt`, even inside a loop that makes
+       no function calls.
 - If a P is stuck in a system call, sysmon **takes the P away** and gives it to another M,
   so a blocking syscall doesn't stop other goroutines.
 

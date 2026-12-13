@@ -173,10 +173,10 @@ value's bits.
 
 - XOR is 0 (same value): write `0`.
 - Otherwise write `1`, then:
-  - `0` + the meaningful bits, if they fit in the previous window of leading and trailing
-    zeros (reuse the window), or
-  - `1` + 5 bits for the number of leading zeros + 6 bits for the length + the meaningful
-    bits (a new window).
+    - `0` + the meaningful bits, if they fit in the previous window of leading and trailing
+      zeros (reuse the window), or
+    - `1` + 5 bits for the number of leading zeros + 6 bits for the length + the meaningful
+      bits (a new window).
 
 ```mermaid
 flowchart TD

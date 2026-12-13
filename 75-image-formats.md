@@ -114,8 +114,8 @@ convention for scaling the example tables in T.81 Annex K (`jcparam.c:75-95`):
     if (force_baseline && temp > 255L) temp = 255L;
 ```
 
-So quality 50 is the Annex K table as printed, quality 75 halves it, and quality 100 makes every entry
-1. The encoder never divides at run time. `start_pass_fdctmgr` precomputes a reciprocal, a rounding
+So quality 50 is the Annex K table as printed, quality 75 halves it, and quality 100 makes every
+entry 1. The encoder never divides at run time. `start_pass_fdctmgr` precomputes a reciprocal, a rounding
 correction and a shift for each entry (`compute_reciprocal`, `jcdctmgr.c:165`). `quantize()` (`:417`)
 is then a multiply and a shift, which SIMD can do 16 at a time (`jsimd_set_quantize`, `:733`).
 

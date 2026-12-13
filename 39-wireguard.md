@@ -380,8 +380,8 @@ receiver reject replays.
   so the window is 8,128 packets on 64-bit (`messages.h:35–38`). The check runs **after** the
   Poly1305 tag is verified (`wg_packet_rx_poll`, `receive.c:461`), so an attacker cannot move the
   window with forged counters.
-- **Hard limits.** A key is refused after `REJECT_AFTER_MESSAGES = U64_MAX - COUNTER_WINDOW_SIZE
-  - 1` packets or `REJECT_AFTER_TIME = 180` seconds (`messages.h:42,46`; `decrypt_packet`,
+- **Hard limits.** A key is refused after `REJECT_AFTER_MESSAGES = U64_MAX - COUNTER_WINDOW_SIZE - 1`
+  packets or `REJECT_AFTER_TIME = 180` seconds (`messages.h:42,46`; `decrypt_packet`,
   `receive.c:252–257`). The Go port uses `(1 << 64) - (1 << 13) - 1` (`constants.go`), a
   64-packet difference that never matters in practice.
 

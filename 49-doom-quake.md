@@ -375,8 +375,8 @@ What this shows:
   maps with complex floors did hit them.
 - A whole 3D view renders in about 70 µs on this VM's 2.6 GHz Xeon core. A 66 MHz 486 has 1/40
   of the clock and does much less work per clock. Outside `-timedemo`, Doom draws at most one frame per tic
-  (`TryRunTics` waits for a new tic), so 35 fps is its ceiling on any machine. I did not measure a
-  486. In my build, the frame loop's total of 331 µs per frame is mostly
+  (`TryRunTics` waits for a new tic), so 35 fps is its ceiling on any machine. I did not measure
+  a 486. In my build, the frame loop's total of 331 µs per frame is mostly
   doomgeneric's 2x upscale to a 640x400 32-bit framebuffer plus my CSV logging, not Doom.
 
 Frames saved from the headless build (frames 50, 400 and 1200 of DEMO1, converted to PNG and
