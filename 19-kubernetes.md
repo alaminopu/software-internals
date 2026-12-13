@@ -173,6 +173,7 @@ places enforce that:
 
 1. In the generic registry: if the client sent a `resourceVersion` and it is not the stored one,
    fail early. `registry/generic/registry/store.go:880-881`:
+
    ```go
    if newResourceVersion != existingResourceVersion {
        return nil, nil, apierrors.NewConflict(qualifiedResource, name, fmt.Errorf(OptimisticLockErrorMsg))
@@ -180,6 +181,7 @@ places enforce that:
 2. In the etcd write itself, so a race between two API servers is still caught.
    `GuaranteedUpdate` (`storage/etcd3/store.go:437`) calls `OptimisticPut(..., origState.Rev, ...)`
    (`:545`), which is an etcd transaction (`etcd/client/v3/kubernetes/client.go:83-88`):
+
    ```go
    txn := k.KV.Txn(ctx).If(
        clientv3.Compare(clientv3.ModRevision(key), "=", expectedRevision),

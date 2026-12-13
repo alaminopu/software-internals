@@ -106,7 +106,7 @@ idx.search(xq, 100)                               # 1000 queries in one call (BL
 | Method | QPS | ms/query | multiply-adds/s |
 |---|---|---|---|
 | numpy `((xb - q)**2).sum(1)` + `argpartition` | 83 | 12.1 | 0.8 G |
-| numpy `|x|² − 2·xb@q` | 136–165 | 6.1–7.4 | 1.4–1.7 G |
+| numpy `‖x‖² − 2·xb@q` | 136–165 | 6.1–7.4 | 1.4–1.7 G |
 | faiss `IndexFlatL2`, 1 query per call | 552–565 | 1.8 | 5.5 G |
 | faiss `IndexFlatL2`, 1000 queries per call (BLAS) | 525–682 | 1.5–1.9 | 5.3–6.8 G |
 | Postgres 15 seq scan `ORDER BY v <-> q LIMIT 10` (pgvector) | 42 | 23.7 | 0.4 G |

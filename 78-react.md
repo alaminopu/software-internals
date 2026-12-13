@@ -924,6 +924,7 @@ machinery in this note is unchanged.
    `dispatchSetStateInternal` (`:3656`), `updateDeferredValueImpl` (`:3056`).
 9. `compiler/packages/babel-plugin-react-compiler/src/Entrypoint/Pipeline.ts`
    (`runWithEnvironment`, `:148`), then try the compiler yourself:
+
    ```
    mkdir /tmp/rc && cd /tmp/rc && npm i @babel/core @babel/preset-react babel-plugin-react-compiler
    node -e "console.log(require('@babel/core').transformSync(

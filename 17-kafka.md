@@ -154,6 +154,7 @@ baseOffset: 150 lastOffset: 297 count: 148 ... position: 16556 ... size: 16277
 baseOffset: 298 lastOffset: 445 count: 148 ... position: 32833 ... size: 16277
 ```
 and its index:
+
 ```
 offset: 297 position: 16556
 offset: 445 position: 32833
@@ -487,6 +488,7 @@ $ cat t-0/leader-epoch-checkpoint      # before (after retention moved the start
 0 9528
 ```
 I restarted the broker and produced 100 records:
+
 ```
 $ cat t-0/leader-epoch-checkpoint
 0
@@ -498,6 +500,7 @@ baseOffset: 29952  partitionLeaderEpoch: 0
 baseOffset: 30000  partitionLeaderEpoch: 2
 ```
 and `state-change.log` shows why the epoch went up by 2:
+
 ```
 Follower t-0 starts at leader epoch 1 from offset 30000 ... Current leader is -1. Previous leader Some(1) and previous leader epoch was 0.
 Leader t-0 ... starts at leader epoch 2 from offset 30000 with partition epoch 2, high watermark 30000, ISR [1]

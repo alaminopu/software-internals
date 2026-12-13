@@ -851,7 +851,7 @@ models and 125 for Alder Lake and later.
 
 **Experiment (failed, as expected).** I installed rr 5.6.0 from Debian. `rr record ./t0 3` first
 refuses because `perf_event_paranoid` is 2. I did not lower that system-wide setting, because other
-agents share the machine. Run as root it gets one step further and stops:
+workloads share the machine. Run as root it gets one step further and stops:
 
 ```text
 [FATAL ./src/PerfCounters.cc:306:start_counter()] Unable to open performance counter with

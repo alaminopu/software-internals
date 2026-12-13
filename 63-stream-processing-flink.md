@@ -37,7 +37,7 @@ those jars. It runs every job in an in-JVM **MiniCluster** (`StreamExecutionEnvi
 memory and 32 MB network memory. Metrics came from the MiniCluster REST API on port 18081, polled
 every 0.5 s, and from `CheckpointCoordinator` INFO log lines. A 111-line Python script (`cl_sim.py`)
 simulates barrier alignment. The test machine is a VM: 1 vCPU and 2 GB RAM, shared with other
-agents. The load average was 0.5–8 during the runs, and I give it next to the timing tables. Peak RSS of
+workloads. The load average was 0.5–8 during the runs, and I give it next to the timing tables. Peak RSS of
 the Flink JVM was 209–350 MB. Timings are single runs unless I say otherwise, so treat
 milliseconds as rough. The counts (records, late events, duplicates) are exact.
 

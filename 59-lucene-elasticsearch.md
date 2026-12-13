@@ -506,7 +506,7 @@ how often the phrase occurs in this corpus.
 **I did not run Elasticsearch or OpenSearch.** Even with a 256 MB heap, an ES node also uses
 direct buffers, metaspace and JIT code cache outside the heap. From memory (not measured here), a
 minimal single node uses about 600–900 MB RSS. That is more than the 500 MB peak-RSS budget for this shared VM, which had about
-1.1 GB available for four agents. Instead I read the source and reproduced the two mechanisms that
+1.1 GB available across four workloads. Instead I read the source and reproduced the two mechanisms that
 matter, refresh and fsync per request, with plain Lucene and plain Java.
 
 **Shards and routing.** An index has a fixed number of primary shards. Each shard is a full Lucene

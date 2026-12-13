@@ -21,7 +21,7 @@ is **6.1.158**, much older than the source I read. That matters for `ntp.c`: the
 `ntp_drain_skew()` delivery logic quoted in section 3 is newer than 6.1, but the PLL maths
 (`ntp_update_offset()`) is the same.
 Machine caveat: a 1-vCPU Firecracker VM (Xeon @ 2.60 GHz, TSC at 2.1 GHz) shared with other
-agents. I did **not** change this VM's clock. Every experiment was read-only, measure-only,
+workloads. I did **not** change this VM's clock. Every experiment was read-only, measure-only,
 inside network/time namespaces, or simulated. Timings are medians of 7 runs and still move by
 about 2x when a neighbour is busy.
 

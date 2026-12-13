@@ -1,6 +1,7 @@
 # Memory allocators: glibc malloc (ptmalloc2), jemalloc, mimalloc, tcmalloc
 
 Source read:
+
 - **glibc** `malloc/malloc.c` and `malloc/arena.c`, fetched as single files from the `bminor/glibc`
   GitHub mirror at master `04e750e75b` (2026-01-20; the newest commit touching `malloc.c` there is
   `c9188d3337`, 2026-01-15). I also fetched the same two files at tag `glibc-2.36`, because that is

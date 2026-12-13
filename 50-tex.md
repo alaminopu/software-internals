@@ -986,6 +986,7 @@ the very algorithms of sections 4 and 5.
 7. Math §680–§767 (`mlist_to_hlist` §726, spacing string §764). Fonts §539–§582, DVI §583–§643.
 8. Try it (Debian: `apt install --no-install-recommends texlive-base texlive-binaries`, about 96 MB;
    build the format once with `tex -ini '\input plain \dump'`):
+
    ```
    printf '\\tracingparagraphs=1 \\hsize=300pt\nIn olden times when wishing still helped one, there lived a king whose daughters were all beautiful.\n\\par\\bye\n' > p.tex
    tex -fmt=plain p.tex && grep '^@' p.log            # feasible breaks, demerits, chosen path

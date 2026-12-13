@@ -26,7 +26,7 @@ Experiments: Python 3.11.6 in a venv with **py_ecc 8.0.0** (BN254 pairings, secp
 v26.12.1; the **circom 2.2.3** prebuilt Linux binary (the newest release; the source I read is
 2.2.4-pre). I did not build winterfell: there is no Rust toolchain here, so the STARK part is a
 115-line Python FRI toy, clearly marked. Machine: a test VM, 1 vCPU, 2 GB RAM shared with other
-agents. During the powers-of-tau steps the load average reached 20–30 because a neighbour ran a
+workloads. During the powers-of-tau steps the load average reached 20–30 because a neighbour ran a
 tor test network (one step took 469 s of wall time for 1.7 s of CPU), so wall times are
 unreliable. I report **CPU time** (user+sys) and medians. The prove/verify benchmarks ran later,
 at a load near 1.
