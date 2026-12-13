@@ -1022,7 +1022,7 @@ slowest, but it is the only one that runs an ARM or RISC-V kernel on this x86 VM
    `tcg/x86_64/tcg-target.c.inc` (`prepare_host_addr` `:1938`), `accel/tcg/cputlb.c`,
    `accel/tcg/tb-maint.c`. `docs/devel/tcg.rst` and `docs/devel/tcg-ops.rst` describe the IR.
 8. **Try it** (no KVM needed):
-   ```
+   ```bash
    sudo apt-get install --no-install-recommends qemu-system-x86 qemu-user
    # one TB, all three stages, from any static binary:
    qemu-x86_64 -d in_asm,op,op_opt,out_asm -D tb.log /bin/busybox true

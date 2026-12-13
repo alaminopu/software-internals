@@ -621,7 +621,7 @@ Notes on the numbers:
 7. `neovim/src/nvim/memline.c:1-200` (the big comment and the block structs), `ml_find_line` (`:3023`), then
    `memfile.c:1-40` and the diagram at the top of `undo.c`.
 8. Try it:
-   ```
+   ```bash
    nvim --headless --clean -c 'edit big.txt' -c 'preserve' -c 'qa!'   # then parse the .swp blocks
    emacs -Q --batch --eval '(progn (find-file-literally "big.txt") (goto-char 1000) (insert "x") (print (list (gap-position) (gap-size))))'
    cargo new rb && cd rb && cargo add ropey && cargo build --release

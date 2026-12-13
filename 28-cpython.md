@@ -908,7 +908,7 @@ same `bytecodes.c` definitions that tier 1 uses.
 9. `Python/optimizer.c`, `optimizer_analysis.c`, `jit.c`, `Tools/jit/template.c` and
    `Tools/jit/README.md`.
 10. Try it:
-    ```
+    ```bash
     uv python install 3.14 3.14t 3.15
     python3.14 -c 'import dis; ...; dis.dis(f, adaptive=True)'   # before/after calling f
     python3.14 -c 'import sys; print(sys.getrefcount(None))'     # 3221225472: immortal

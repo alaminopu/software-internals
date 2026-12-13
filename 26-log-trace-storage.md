@@ -714,7 +714,7 @@ What this shows:
 7. `tempo/modules/livestore/config.go` and `complete_block_lifecycle.go` for the Tempo 3 write
    path without Kafka.
 8. Try it:
-   ```
+   ```bash
    gh release download v3.7.9 -R grafana/loki -p loki-linux-amd64.zip && unzip loki-linux-amd64.zip
    ./loki-linux-amd64 -config.file=loki.yaml          # filesystem storage, tsdb schema v13
    curl -XPOST localhost:3100/loki/api/v1/push -H 'Content-Type: application/json' \

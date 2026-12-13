@@ -747,7 +747,7 @@ addresses into shadow at `0x100000000000` (`tsan_platform.h:72-89`).
 7. `compiler-rt/lib/tsan/rtl/tsan_shadow.h`, `tsan_rtl_access.cpp` (`CheckRaces`),
    `tsan_vector_clock.h`.
 8. Try it:
-   ```
+   ```bash
    cat > t.c <<'EOF'
    #include <stdint.h>
    #include <stddef.h>

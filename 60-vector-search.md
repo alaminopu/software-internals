@@ -216,7 +216,7 @@ neighbours with `getNeighborsByHeuristic2` (`:475`). This is Algorithm 4 of the 
 candidates from nearest to farthest and keeps a candidate `e` only if `e` is closer to the new
 point than to every neighbour already kept:
 
-```c++
+```cpp
 for (second_pair : return_list) {
     curdist = fstdistfunc_(getDataByInternalId(second_pair.second), getDataByInternalId(curent_pair.second), ...);
     if (curdist < dist_to_query) { good = false; break; }   // e is "covered" by a kept neighbour
@@ -808,7 +808,7 @@ use `iterative_scan`, a partial index (`WHERE cat = 7`), partitioning, or force 
    `util/hnsw/FilteredHnswGraphSearcher.java`. DiskANN paper, sections 2–3 (Vamana, α-pruning,
    SSD layout).
 9. Try it (about 5 CPU-minutes, peak RSS under 250 MB):
-   ```
+   ```bash
    python3 -m venv v && v/bin/pip install numpy faiss-cpu hnswlib
    curl -L -r 0-40400127 -o glove.part https://huggingface.co/fse/glove-wiki-gigaword-100/resolve/main/glove-wiki-gigaword-100.model.vectors.npy
    # rows: np.fromfile('glove.part','<f4',offset=128).reshape(-1,100); normalize; split

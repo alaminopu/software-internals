@@ -839,7 +839,7 @@ The fragment cost, with one full-screen quad and a loop of `fract()` per pixel:
    `lp_rast_tri_tmp.h` (`do_block_16`, `do_block_4`), `lp_state_cs.c:329` (compute shaders and
    coroutines), and lavapipe's `lvp_execute.c:3311` (`handle_dispatch`).
 8. Try it on any Linux box without a GPU:
-   ```
+   ```bash
    sudo apt install mesa-vulkan-drivers vulkan-tools glslang-tools spirv-tools
    vulkaninfo --summary                      # "llvmpipe ... PHYSICAL_DEVICE_TYPE_CPU"
    glslangValidator -V saxpy.comp -o s.spv && spirv-dis s.spv

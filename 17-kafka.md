@@ -761,7 +761,7 @@ for a minute. The 2,079 records in the active segment were not touched.
    `metadata/.../controller/QuorumController.java`.
 8. `.../log/Cleaner.java` (`doClean` `:159`, `shouldRetainRecord` `:571`).
 9. Try it (Java 17+, about 550 MB RSS for the broker with a 384 MB heap):
-   ```
+   ```bash
    tar xzf kafka_2.13-4.4.0.tgz && cd kafka_2.13-4.4.0
    bin/kafka-storage.sh format -t $(bin/kafka-storage.sh random-uuid) -c server.properties --standalone
    KAFKA_HEAP_OPTS="-Xmx384m -Xms384m" bin/kafka-server-start.sh server.properties

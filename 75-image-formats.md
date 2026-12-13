@@ -760,7 +760,7 @@ that ITU-R BT.2408 recommends (from the document, not measured).
 7. libjxl: `lib/jxl/ac_strategy.h`, `modular/options.h`, `enc_patch_dictionary.cc`, `jpeg/jpeg_data.h`.
    For the design, read the JPEG XL white paper and ISO/IEC 18181-1.
 8. Try it:
-   ```
+   ```bash
    sudo apt install libjpeg-turbo-progs webp libavif-bin libjxl-tools optipng zopfli
    cjpeg -quality 75 -outfile a.jpg in.ppm && djpeg -outfile /dev/null a.jpg
    JSIMD_FORCENONE=1 perf stat -e task-clock djpeg -outfile /dev/null a.jpg

@@ -802,7 +802,7 @@ composite the decoded frames as their own layer
 5. x264: `common/base.c:384-605` (defaults and presets), `encoder/me.c:320-470` (motion search),
    `encoder/rdo.c:162` (RD cost), `encoder/ratecontrol.c:636` and `:2003` (CRF).
 6. Try it:
-   ```
+   ```bash
    ffprobe -v error -show_entries packet=pts,dts,size,flags -of csv=p=0 in.mp4 | head
    ffprobe -v error -show_entries frame=pict_type -of csv=p=0 in.mp4 | tr -d '\n' | head -c 80
    ffmpeg -i in.mp4 -c copy -bsf:v trace_headers -frames:v 3 -f null - 2>&1 | less

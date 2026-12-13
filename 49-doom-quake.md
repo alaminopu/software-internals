@@ -974,7 +974,7 @@ not predicted. They are drawn where the last packet put them.
 7. Abrash's *Graphics Programming Black Book*, chapters 64, 66, 67, 68 and 70 (free online, for
    example the `jagregory/abrash-black-book` markdown on GitHub), and Sanglard's Doom code review.
 8. Try it:
-   ```
+   ```bash
    git clone --depth 1 https://github.com/ozkl/doomgeneric
    # write a doomgeneric_<yours>.c with DG_Init/DG_DrawFrame/DG_GetTicksMs/DG_SleepMs/DG_GetKey,
    # swap it into the Makefile in place of doomgeneric_xlib.o, drop -lX11, then:

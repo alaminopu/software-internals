@@ -804,7 +804,7 @@ timing, not from "leaks".
    `tcmalloc/internal/percpu_tcmalloc.h:596-940` (the rseq push and pop) and `internal/percpu.h:135`,
    `transfer_cache.h`, `central_freelist.h:77`, `huge_page_filler.h:509`.
 5. Try it:
-   ```
+   ```bash
    sudo apt-get install -y libjemalloc2 libmimalloc2.0 libtcmalloc-minimal4
    LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2 MALLOC_CONF=stats_print:true ls >/dev/null
    MIMALLOC_SHOW_STATS=1 LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libmimalloc.so.2 ls >/dev/null

@@ -761,7 +761,7 @@ protocol requires it. That last part is from project docs, not measured.
    (`apply_drp`, `:86`), then `air/src/options.rs` for the security knobs. StarkWare's *STARK
    101* walks the same path in Python.
 8. Try it:
-   ```
+   ```bash
    npm i snarkjs circomlib    # plus the circom binary from github.com/iden3/circom/releases
    snarkjs powersoftau new bn128 12 p0.ptau && snarkjs powersoftau contribute p0.ptau p1.ptau -e=x
    snarkjs powersoftau prepare phase2 p1.ptau final.ptau

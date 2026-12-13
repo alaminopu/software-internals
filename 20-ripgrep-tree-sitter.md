@@ -805,7 +805,7 @@ together: rg to find files fast, tree-sitter to understand the structure inside 
 9. Queries: `lib/src/query.c` → the `QueryStep` comment (`:45`), `pattern_map` (`:1228`),
    `ts_query_cursor__advance` (`:4040`).
 10. Try it:
-    ```
+    ```bash
     rg --trace -c '[A-Z]{3}[0-9]{3}' bigfile 2>&1 | grep literal   # see literal extraction decide
     rg --debug PATTERN 2>&1 | grep ignoring | head                # which gitignore rule skipped what
     rg --files | wc -l; rg --files --no-ignore | wc -l

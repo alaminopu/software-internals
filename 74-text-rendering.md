@@ -930,7 +930,7 @@ coverage atlases for UI text and SDF or curves for text in 3D scenes or under zo
 9. `freetype/src/sdf/ftsdf.c` (top comment, `:30-110`) and Chlumský's msdfgen for distance fields.
    Lengyel's JCGT 2017 paper and *A Decade of Slug* for curve rendering in shaders.
 10. Try it:
-    ```
+    ```bash
     python3 -m venv v && v/bin/pip install uharfbuzz freetype-py fonttools
     v/bin/python -c "import uharfbuzz as hb; f=hb.Font(hb.Face(hb.Blob.from_file_path(
       '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))); b=hb.Buffer(); b.add_str('office');

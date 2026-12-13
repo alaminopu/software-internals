@@ -790,7 +790,7 @@ Each thread does `latch.countDown(); Thread.sleep(2000)`. I read `VmRSS` and `Th
 9. `java/lang/VirtualThread.java` (`mount`, `yieldContinuation`, `createDefaultScheduler`) and
    `runtime/continuationFreezeThaw.cpp`.
 10. Try it (any JDK 21+; these are the flags I used on 27):
-    ```
+    ```bash
     java -XX:+PrintCompilation Hot                         # tier transitions, OSR (%), "made not entrant"
     java -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining Hot
     java -Xlog:deoptimization=debug Hot                    # reason + action + bci of each trap

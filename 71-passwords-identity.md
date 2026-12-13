@@ -394,7 +394,7 @@ default to each one:
 **Experiment: a throwaway user.** I created a user with no home directory and a test password,
 read only that user's line, and deleted the user:
 
-```sh
+```bash
 sudo useradd -M -s /usr/sbin/nologin pwtest71
 echo 'pwtest71:hunter2-test' | sudo chpasswd
 sudo getent shadow pwtest71 | python3 -I shadow.py   # parse + verify via ctypes crypt()

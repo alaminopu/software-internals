@@ -827,7 +827,7 @@ xychart-beta
    synchronous, with re-keying by time) and [40-tls13.md](40-tls13.md) (HKDF key schedule, forward
    secrecy from ephemeral DH, X25519MLKEM768 in practice).
 5. Try it (the scratch scripts were deleted, but this is all it takes):
-   ```
+   ```bash
    python3 -m venv v && v/bin/pip install cryptography        # 50.x has X25519, HKDF, AES, ML-KEM
    # KDF_RK:  HKDF(SHA256, length=64, salt=root_key, info=b"WhisperRatchet").derive(dh_output)
    # KDF_CK:  hmac(ck, b"\x02") -> next chain key,  hmac(ck, b"\x01") -> message key seed

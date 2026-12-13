@@ -796,7 +796,7 @@ gets early cutoff by comparing values.
    `deep_verify_edges` `:578`), `function/backdate.rs`, `durability.rs`, `storage.rs:160`
    (`cancel_others`), `function/eviction/lru.rs`.
 7. Try it:
-   ```
+   ```bash
    curl -sL https://github.com/rust-lang/rust-analyzer/releases/latest/download/rust-analyzer-x86_64-unknown-linux-gnu.gz | gunzip > ra && chmod +x ra
    rustup component add rust-src
    echo 'fn f(a: u32 { let x = ; }' | ./ra parse          # lossless tree with ERROR nodes

@@ -931,7 +931,7 @@ The table below puts the three systems from these notes side by side:
    `eth/catalyst/simulated_beacon.go`. Then the specs: `consensus-specs/specs/phase0/fork-choice.md`
    (`get_head`) and `beacon-chain.md` (`weigh_justification_and_finalization`).
 8. Try it:
-   ```
+   ```bash
    # Bitcoin: two regtest nodes and a reorg (release tarball from bitcoincore.org/bin/)
    bitcoind -regtest -daemonwait -datadir=/tmp/a -port=18444 -rpcport=18443
    bitcoin-cli -regtest -datadir=/tmp/a createwallet w

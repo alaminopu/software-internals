@@ -745,7 +745,7 @@ NAPI mode (`netif_threaded_enable(dev)` in the 7.4 source, `device.c:371`).
 7. The whitepaper: §2 (cryptokey routing), §5.3 (cookies), §5.4 (exact message formulas), §6
    (timers), §7 (kernel implementation).
 8. Try it (no config files needed):
-   ```
+   ```bash
    sudo apt install wireguard-tools iperf3 tcpdump
    sudo ip netns add wgA; sudo ip netns add wgB
    sudo ip link add vA netns wgA type veth peer name vB netns wgB

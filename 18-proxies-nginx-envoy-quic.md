@@ -789,7 +789,7 @@ are from RFC 9000 §13.
    §13 (HOL); RFC 9001 §4.6 (0-RTT) and §9.2 (replay); RFC 9114 §6 (HTTP/3 streams). For an
    implementation, nginx's `src/event/quic/` is compact C, and `aioquic` is readable Python.
 9. Try it:
-   ```
+   ```bash
    sudo apt install nginx-light wrk apache2-utils strace
    nginx -c /tmp/x/n.conf -p /tmp/x          # worker_processes 1; listen 127.0.0.1:18080;
    wrk -t1 -c50 -d3s http://127.0.0.1:18080/f.txt

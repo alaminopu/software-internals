@@ -596,7 +596,7 @@ enabled, `DEBUG HTSTATS-KEY` would show the two hash tables during a rehash, and
 7. `src/rdb.c` (`rdbSaveBackground` `:2352`) and `src/aof.c`
    (`rewriteAppendOnlyFileBackground` `:3291`).
 8. Try it (`sudo apt install redis-server redis-tools`):
-   ```
+   ```bash
    redis-server --port 6390 --dir /tmp/r --appendonly yes --daemonize yes
    redis-cli -p 6390 hset h f v ; redis-cli -p 6390 object encoding h
    redis-cli -p 6390 memory usage h samples 0

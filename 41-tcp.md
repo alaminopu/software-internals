@@ -724,7 +724,7 @@ also lacks.
 5. `net/sched/sch_fq.c` (`time_to_send`, flow throttling) and `net/sched/sch_netem.c`
    (`netem_enqueue`, `:459`) for the qdisc side.
 6. Try it (on a kernel with netem and fq; here I used a TUN emulator instead):
-   ```
+   ```bash
    cat /proc/sys/net/ipv4/tcp_available_congestion_control
    sudo ip netns add a; sudo ip netns add b
    sudo ip link add va netns a type veth peer name vb netns b

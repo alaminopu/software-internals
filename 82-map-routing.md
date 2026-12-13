@@ -677,7 +677,7 @@ Two failures on the way: with points every 60 m (182 points) the server answered
 8. Valhalla docs, "Thor - Determining the Best Path" and "Dynamic costing", for the
    no-preprocessed-weights design.
 9. Try it (Bremen takes about 40 s of CPU end to end):
-   ```
+   ```bash
    curl -LO https://download.geofabrik.de/europe/germany/bremen-latest.osm.pbf
    osrm-extract -p profiles/car.lua bremen-latest.osm.pbf
    osrm-partition bremen-latest.osrm && osrm-customize bremen-latest.osrm

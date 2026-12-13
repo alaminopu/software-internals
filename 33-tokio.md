@@ -798,7 +798,7 @@ method as "cancel safe" or not (the comment on `JoinHandle`, `join.rs:31`, is on
 6. `task/coop/mod.rs` (`Budget::initial` `:115`, `poll_proceed` `:343`) and
    `runtime/blocking/pool.rs` (`spawn_task` `:462`).
 7. Try it:
-   ```
+   ```bash
    # see the state machine
    echo 'pub async fn f(a: u64) -> u64 { let b = [a; 4]; std::future::ready(()).await; b[3] }' > sm.rs
    rustc --edition 2021 --crate-type lib -O --emit=mir sm.rs -o sm.mir && grep -A12 'coroutine layout' sm.mir

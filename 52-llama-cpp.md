@@ -886,7 +886,7 @@ salad. Filters, not temperature, are what keep output sane.
 8. `src/llama-kv-cache.cpp` (`:232`, `:2089`), `src/llama-sampler.cpp`,
    `src/llama-vocab.cpp:700-790`, `src/llama-quant.cpp` (per-tensor type rules, `:438` fallback).
 9. Try it (CPU only; about 7 CPU-minutes to build these targets):
-   ```
+   ```bash
    git clone --depth 1 https://github.com/ggml-org/llama.cpp && cd llama.cpp
    cmake -B build -DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_SERVER=OFF
    make -C build -j1 llama-bench llama-quantize llama-perplexity llama-tokenize llama-completion

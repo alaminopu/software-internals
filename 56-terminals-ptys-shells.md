@@ -779,7 +779,7 @@ or GPU.
 8. Ghostty `src/terminal/page.zig` (`Cell` `:2389`, `Row` `:2208`, `std_capacity` `:2031`) and
    `PageList.zig` (`grow`, `:4028`).
 9. Try it (Linux, Python 3):
-   ```
+   ```bash
    python3 -c 'import pty; pty.spawn(["bash","--norc"])'        # a shell in a fresh pty
    script -q -c 'vim -u NONE x' out.log; cat -v out.log | head   # see the escape codes
    stty -a; stty raw -echo; od -c; stty sane                     # see what each key sends

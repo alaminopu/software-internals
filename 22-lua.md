@@ -907,7 +907,7 @@ from it.
 7. `lgc.h` (colors, ages, parameters) and `lgc.c` (`singlestep` `:1618`, `youngcollection`
    `:1335`, the barriers at `:246` and `:268`).
 8. Try it:
-   ```
+   ```bash
    curl -sO https://www.lua.org/ftp/lua-5.5.1.tar.gz && tar xzf lua-5.5.1.tar.gz
    cd lua-5.5.1 && make linux            # about 10 s
    echo 'local t = {} ; t.a.b = 1' | src/luac -l -l -p -

@@ -841,7 +841,7 @@ log chunks: snappy < lz4 < gzip < zstd.
 8. `xz/src/liblzma/rangecoder/range_decoder.h:144-260` (the range coder in 20 lines of macros) and
    `lzma/lzma_encoder_presets.c`.
 9. Try it:
-   ```
+   ```bash
    zstd -b1 -e19 -i1 yourfile               # built-in benchmark of levels 1..19
    zstd -19 -f x -o x.zst && zstd -lv x.zst # frame info
    zstd --train samples/* -o dict && zstd -D dict small.json

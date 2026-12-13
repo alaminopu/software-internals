@@ -824,7 +824,7 @@ locks) and the context switches cost more than they gain.
    `nbtsearch.c:102` and `nbtinsert.c:1487`.
 8. `src/backend/optimizer/README`, `path/costsize.c:271` and `:546`, and `utils/adt/selfuncs.c`.
 9. Try it, as an ordinary user, on Debian:
-   ```
+   ```bash
    sudo apt-get install -y postgresql postgresql-contrib
    export PATH=/usr/lib/postgresql/15/bin:$PATH
    initdb -D /tmp/pgdata -U pg --auth=trust

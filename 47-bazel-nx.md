@@ -916,7 +916,7 @@ Why hermeticity matters, summed up:
    whole thing reads in about 20 minutes. The tests at the bottom of `server/mod.rs` show the
    API cases one by one.
 8. Try it:
-   ```
+   ```bash
    curl -LO https://github.com/bazelbuild/bazel/releases/download/9.3.1/bazel-9.3.1-linux-x86_64
    # .bazelrc: startup --host_jvm_args=-Xmx256m / build --jobs=1
    bazel aquery //app                                    # actions and ActionKeys

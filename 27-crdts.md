@@ -722,7 +722,7 @@ Other things that are hard or impossible:
 6. Automerge `sync.rs` (module doc, `generate_sync_message` `:167`, `make_bloom_filter` `:310`),
    `sync/state.rs`, `sync/bloom.rs`.
 7. Try it:
-   ```
+   ```bash
    mkdir /tmp/crdt && cd /tmp/crdt && npm init -y && npm i yjs @automerge/automerge
    node --input-type=module -e '
    import * as Y from "yjs"

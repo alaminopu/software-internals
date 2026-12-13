@@ -675,7 +675,7 @@ directory). That is covered in [60-vector-search.md](60-vector-search.md).
    `commitIndexWriter` `:3911`), `index/translog/TranslogWriter.java` (`sync`), and
    `action/search/SearchQueryThenFetchAsyncAction.java` → `FetchSearchPhase.java`.
 8. Try it (needs JDK 21):
-   ```
+   ```bash
    curl -sO https://repo1.maven.org/maven2/org/apache/lucene/lucene-core/10.6.0/lucene-core-10.6.0.jar
    # IndexWriterConfig.setInfoStream(new PrintStreamInfoStream(System.out)) shows every flush and merge
    # IndexSearcher.explain(query, doc) prints the BM25 arithmetic

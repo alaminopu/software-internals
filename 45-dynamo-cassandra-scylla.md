@@ -805,7 +805,7 @@ flowchart TD
    `dht/token.cc:120`, `service/storage_proxy.cc` (search `invoke_on(shard`), `utils/logalloc.hh`,
    `docs/dev/row_level_repair.md`, `docs/dev/topology-over-raft.md`.
 10. Try it (one node fits in ~500 MB):
-    ```
+    ```bash
     curl -LO https://dlcdn.apache.org/cassandra/5.0.9/apache-cassandra-5.0.9-bin.tar.gz
     tar xzf apache-cassandra-5.0.9-bin.tar.gz && cd apache-cassandra-5.0.9
     sed -i 's/^-XX:+AlwaysPreTouch/#&/' conf/jvm-server.options

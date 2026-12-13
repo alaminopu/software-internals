@@ -871,7 +871,7 @@ give each tenant a separate memory with a hard limit.
 8. `winch/README.md`, `winch/codegen/src/stack.rs`, `winch/codegen/src/regalloc.rs`.
 9. `crates/wasi/src/ctx.rs` and `crates/wasi/src/p2/wit/deps/filesystem.wit`.
 10. Try it:
-    ```
+    ```bash
     gh release download -R bytecodealliance/wasmtime v50.0.1 -p '*x86_64-linux.tar.xz'
     wasm-tools parse add.wat -o add.wasm && wasm-tools dump add.wasm
     wasmtime compile mem.wat -o mem.cwasm && objdump -d mem.cwasm

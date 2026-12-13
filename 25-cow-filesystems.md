@@ -774,7 +774,7 @@ xychart-beta
 8. Try it. If your kernel has Btrfs (most distros do), loop devices are enough. Without Btrfs,
    Debian's `user-mode-linux` package boots a kernel that has it, as an ordinary process:
 
-   ```
+   ```bash
    truncate -s 400M /tmp/b.img && LOOP=$(sudo losetup -f --show /tmp/b.img)
    sudo mkfs.btrfs -m dup -d single $LOOP && sudo mount $LOOP /mnt
    sudo btrfs subvolume create /mnt/vol

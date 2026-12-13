@@ -829,7 +829,7 @@ xychart-beta
 6. Storage: `pkg/storage/mvcc_key.go:152` (encoding), `mvcc.go:1401` (`MVCCGet`), `:2251`
    (`mvccPutInternal`, WriteTooOld at `:2643`), `pebble_mvcc_scanner.go:806` (uncertainty errors).
 7. Try it (about 280 MB RSS per node with `GOMEMLIMIT`):
-   ```
+   ```bash
    curl -sSL https://binaries.cockroachdb.com/cockroach-latest.linux-amd64.tgz | tar xz
    C=./cockroach-v*/cockroach
    for i in 1 2 3; do GOMEMLIMIT=140MiB $C start --insecure --store=n$i --cache=48MiB \

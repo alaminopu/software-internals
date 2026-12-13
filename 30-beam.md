@@ -739,7 +739,7 @@ machine like a crashed process.
 8. `beam_bif_load.c` (`check_process_code`, `:1149`), `module.h`; `dist.c` and
    `erts/doc/guides/erl_dist_protocol.md`.
 9. Try it:
-   ```
+   ```bash
    sudo apt-get install erlang-base
    erl -noshell -eval 'io:format("~p~n",[erlang:system_info(emu_flavor)]), halt().'
    erlc -S mymod.erl        # BEAM assembly: look for recv_marker_*, test_heap, call_last

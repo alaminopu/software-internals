@@ -925,7 +925,7 @@ machinery in this note is unchanged.
 9. `compiler/packages/babel-plugin-react-compiler/src/Entrypoint/Pipeline.ts`
    (`runWithEnvironment`, `:148`), then try the compiler yourself:
 
-   ```
+   ```bash
    mkdir /tmp/rc && cd /tmp/rc && npm i @babel/core @babel/preset-react babel-plugin-react-compiler
    node -e "console.log(require('@babel/core').transformSync(
      'export function A({x}){ const o = {x}; return <B o={o}/> }',

@@ -844,7 +844,7 @@ What this shows, and what it does not:
    `common/concurrent_map.rs` and `chunks/merged.rs`; `common/subprocess.rs` (fork trick);
    `elf/arch/x86_64.rs:626` (relaxation).
 8. Try it:
-   ```
+   ```bash
    gcc -O1 -c main.c && readelf -rW main.o && objdump -dr main.o
    gcc main.o -L. -lbump -o app && readelf -lrdW app && objdump -d -j .plt app
    LD_DEBUG=bindings,statistics ./app ; LD_SHOW_AUXV=1 ./app ; strace ./app

@@ -805,7 +805,7 @@ chance to pass STC.
    alpha-beta, PVS, LMR, null move, Lazy SMP and magic bitboards, and the fishtest wiki
    ("Creating my first test", "Fishtest mathematics").
 10. Try it (~45 CPU-seconds per build, peak 383 MB during the LTO link):
-    ```
+    ```bash
     git clone --depth 1 https://github.com/official-stockfish/Stockfish && cd Stockfish/src
     make -j1 build ARCH=x86-64-avx2          # downloads the 136 MB net and embeds it
     ./stockfish bench                         # Nodes searched must equal the commit's Bench:

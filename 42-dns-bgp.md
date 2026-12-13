@@ -924,7 +924,7 @@ itself to make this path look longer, so that fewer networks choose it. RIPEstat
    `bgp_update_attrs` `:1978`, `bgp_rte_better` `:2184`), `nest/rt-table.c` (`rte_better` `:709`,
    `net_roa_check` `:295`). RFC 6811 for ROV.
 7. Try it:
-   ```
+   ```bash
    dig -4 +trace +nodnssec www.ietf.org
    dig -4 CH TXT hostname.bind @k.root-servers.net
    dig +norec +noedns TXT google.com @ns1.google.com        # TC, then TCP retry

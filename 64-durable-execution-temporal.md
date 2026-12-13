@@ -791,7 +791,7 @@ flowchart LR
    `internal_event_handlers.go:967` (`GetVersion`); Python
    `temporalio/worker/_workflow_instance.py` (`activate`, `_run_once`, `workflow_patch`).
 8. Try it (about 2 minutes):
-   ```
+   ```bash
    curl -sL -o t.tgz "https://temporal.download/cli/archive/latest?platform=linux&arch=amd64"
    tar xzf t.tgz && ./temporal server start-dev --db-filename dev.db --headless &
    python3 -m venv v && v/bin/pip install temporalio

@@ -968,7 +968,7 @@ xychart-beta
 7. `src/lj_snap.c` (`lj_snap_restore` `:940`, `snap_unsink` `:833`) and `src/lj_asm.c`
    (`lj_asm_trace` `:2472`, the backwards loop at `:2565`).
 8. Try it:
-   ```
+   ```bash
    git clone --depth 1 -b v2.1 https://github.com/LuaJIT/LuaJIT && cd LuaJIT && make -j1   # ~45 s
    export LUA_PATH="$PWD/src/?.lua;;"
    src/luajit -jv -e 'local s=0 for i=1,1e6 do s=s+i end'

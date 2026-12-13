@@ -693,7 +693,7 @@ RenderingNG series on developer.chrome.com.
 
 Things to try (Chrome 156, headless, any CDP client):
 
-```
+```bash
 google-chrome --headless --remote-debugging-port=9222 about:blank &
 # then over CDP:
 #   Performance.enable / Performance.getMetrics  → LayoutCount, RecalcStyleCount, LayoutDuration

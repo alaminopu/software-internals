@@ -714,7 +714,7 @@ sequenceDiagram
    `/proc/cpuinfo`), `arch/x86/entry/entry_64.S` (`entry_SYSCALL_64` at `:87`, `clear_bhb_loop` at
    `:1538`), `arch/x86/include/asm/barrier.h`, `arch/x86/kernel/cpu/cacheinfo.c`.
 5. Try it:
-   ```
+   ```bash
    lscpu; grep -m1 flags /proc/cpuinfo; grep . /sys/devices/system/cpu/vulnerabilities/*
    grep . /sys/devices/system/cpu/cpu0/cache/index*/size
    cat /sys/kernel/mm/transparent_hugepage/enabled

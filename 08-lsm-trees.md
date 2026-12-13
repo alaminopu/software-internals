@@ -533,7 +533,7 @@ The larger triggers trade read amplification (more L0 files to check) for fewer 
 6. `db/version_set.cc`: `MaxBytesForLevel`, `Finalize` (compaction scores), `PickCompaction`.
 7. RocksDB: `db/compaction/compaction_picker_level.cc` and `compaction_picker_universal.cc`.
 8. Try it:
-   ```sh
+   ```bash
    pip install plyvel-ci rocksdict
    python -c "import plyvel; db = plyvel.DB('/tmp/t', create_if_missing=True); \
      [db.put(b'%08d' % i, b'x' * 100) for i in range(300000)]; \
