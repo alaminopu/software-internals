@@ -15,7 +15,7 @@ structs), `stats.rs`, and a generated `gen.rs` with 300 functions `f0..f299`. Ea
 `f{i-1}`. `main.rs` has one deliberate error (`Rect { w: 1.0 }`, a missing field). For salsa
 query counts I ran the server with `RA_LOG=salsa=info`, which logs one line `X: executing query`
 per real execution (`salsa/src/function/execute.rs:48`). The test machine is a VM: **1 CPU** shared
-with other agents and ~2 GB RAM, so latencies vary by 2–3x between runs. I give ranges over 4–5
+with other workloads and ~2 GB RAM, so latencies vary by 2–3x between runs. I give ranges over 4–5
 runs.
 
 ## What it is

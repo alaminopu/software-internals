@@ -25,7 +25,7 @@ Experiments: Temporal CLI **1.10.0** (it embeds **Server 1.32.2**, UI 2.56.1), r
 130-180 MB RSS). Workers use the Python SDK **temporalio 1.35.0** (Python 3.11.6). I read the Go
 SDK but did not run it. Note: the server source I read is a few weeks newer than the 1.32.2
 binary I ran. The line numbers are from `main`, and the behaviour matched in every case I
-checked. Machine: a test VM, 1 vCPU, 2 GB RAM, shared with other agents. The load average went
+checked. Machine: a test VM, 1 vCPU, 2 GB RAM, shared with other workloads. The load average went
 from 2 to 7 while I worked, so latency numbers are medians of 3 runs, or pairs of runs taken
 back to back, and I also report CPU time.
 

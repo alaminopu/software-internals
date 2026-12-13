@@ -12,7 +12,7 @@ from the GitHub releases. Their sha256 sums matched the digests GitHub publishes
 module I used `sqlite3.wasm` (879,084 bytes) from the npm package `@sqlite.org/sqlite-wasm`
 3.54.1-build1. The binary (50.0.1) is one release behind the source (51-dev). Where that could
 matter I say so.
-The test machine is a VM: **1 vCPU** shared with other agents, ~2 GB RAM, Linux 6.1. Its speed
+The test machine is a VM: **1 vCPU** shared with other workloads, ~2 GB RAM, Linux 6.1. Its speed
 changed by about 2× between minutes (native C ran the same loop in 0.30 s and in 0.70 s). So every
 comparison below comes from runs **interleaved in one script**, and I report the best of N.
 

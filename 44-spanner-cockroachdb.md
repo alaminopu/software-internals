@@ -322,7 +322,7 @@ because id=519 had changed, and the client got 40001.
 **Clock skew: what I could and could not simulate.** CockroachDB reads wall time through Go's
 `time.Now()`, which uses the vDSO `clock_gettime(CLOCK_REALTIME)` directly. So `LD_PRELOAD`
 fakers such as libfaketime do not reach it. Linux time namespaces only offset `MONOTONIC` and
-`BOOTTIME`. Changing the VM's real clock would disturb the other agents. I found no
+`BOOTTIME`. Changing the VM's real clock would disturb other workloads. I found no
 environment-variable knob in `pkg/util/hlc` or `pkg/rpc` (`grep envutil.*CLOCK|OFFSET|SKEW` found
 nothing). Skew is injected only through test-only `WallClock` implementations (`hlc.NewClock(wallClock,
 ...)`, `hlc.go:233`). The binary has `--max-offset`, `--disable-max-offset-check` and

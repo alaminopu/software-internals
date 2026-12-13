@@ -25,7 +25,7 @@ cbor2. `hashlib` uses the system OpenSSL 3.0.22. The system `libcrypt.so.1` is l
 same versions as the source I read. All accounts, keys, servers and "users" are throwaway objects
 made for these runs. Nothing talked to a real identity provider.
 The test machine is a VM: 1 vCPU (Xeon, Ice Lake class, 2.6 GHz, 54 MiB L3), 2 GB RAM, shared with
-other agents, no GPU. Wall-clock time was about 2x CPU time for every hash, PBKDF2 included,
+other workloads, no GPU. Wall-clock time was about 2x CPU time for every hash, PBKDF2 included,
 because the neighbours were busy. So the tables give **CPU time** (median of 5, configurations
 interleaved).
 

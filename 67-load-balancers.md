@@ -19,7 +19,7 @@ Experiments ran on **HAProxy 2.6.12** (Debian 12 package, so ~3 years older than
 the algorithms I tested exist in both), **wrk 4.x** (preinstalled), **nftables 1.0.6**, `ipvsadm
 1.31` (installed, but it could not work, see below), clang 14 + iproute2 for XDP, CPython 3.11 for
 simulations, and Katran's own Maglev C++ files compiled into a tiny harness with g++ 12.
-Machine caveat: a 1-vCPU Firecracker VM, 2 GB RAM shared with other agents. The running
+Machine caveat: a 1-vCPU Firecracker VM, 2 GB RAM shared with other workloads. The running
 kernel is `6.1.158+` and is built **without** `CONFIG_IP_VS`, `CONFIG_NET_IPIP` and
 `CONFIG_BPF_JIT`. So IPVS could not run at all (I used nftables NAT as the L4 stand-in), and XDP
 programs attach but run on the eBPF interpreter. All HAProxy numbers are from a closed-loop load

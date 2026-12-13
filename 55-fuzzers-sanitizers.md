@@ -21,7 +21,7 @@ ASan/UBSan/TSan/MSan runtimes are the ones that ship with Debian clang 14.0.6. T
 4.5 years older than the compiler-rt source I read. Where internals matter (TSan's shadow
 format, ASan flags) I describe the source, and the measured behaviour comes from the old
 runtime. Overhead benchmark: Lua from `workspace/lua` at `8cb93ba`. Machine: this
-VM, 1 vCPU (`nproc` = 1), 2 GB RAM shared with other agents. Timings are noisy, so I give every
+VM, 1 vCPU (`nproc` = 1), 2 GB RAM shared with other workloads. Timings are noisy, so I give every
 run or medians of 5–6.
 
 ## What it is

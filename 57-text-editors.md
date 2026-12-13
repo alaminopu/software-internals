@@ -16,7 +16,7 @@ is 1.0.0 from 2018); ropey 1.6.1 built from the clone with a minimal rustup tool
 Debian's `emacs-nox`. The Emacs and Neovim sources I read are newer than those binaries. I did not build or run Zed:
 it is far too big for this machine, so all Zed claims come from reading the source. Test files: Linux kernel `.c`
 files (`kernel/ mm/ fs/ net/`), filtered to printable ASCII, cut to 10 MB (354,122 lines) and repeated to 100 MB
-(3,611,952 lines). The test machine is a VM: 1 vCPU shared with other agents, 2 GB RAM. Timings are best of 2 runs
+(3,611,952 lines). The test machine is a VM: 1 vCPU shared with other workloads, 2 GB RAM. Timings are best of 2 runs
 and still swing up to 2.6x between runs.
 
 ## What it is

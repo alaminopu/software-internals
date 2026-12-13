@@ -24,7 +24,7 @@ parser and baseline Huffman decoder (`jpg.py`, 150 lines), a hand JPEG encoder i
 chunk/filter analyser, an ISO-BMFF box dumper, and an SSIM in numpy. Corpus: Kodak `kodim03`, `kodim05`,
 `kodim23` (768×512, freely distributed), an 800×600 terminal screenshot that I rendered with headless
 Chrome, and a 768×512 synthetic gradient. Machine: a test VM, 1 vCPU (Xeon @ 2.6 GHz, Ice Lake class,
-AVX2 + AVX-512), 2 GB RAM shared with other agents. Timings are `perf stat` task-clock CPU time
+AVX2 + AVX-512), 2 GB RAM shared with other workloads. Timings are `perf stat` task-clock CPU time
 (best and median of N, single thread), and they are noisy.
 
 ## What it is

@@ -8,7 +8,7 @@ Source read: `openjdk/jdk` at `83790083` (2026-11-03). That is the **JDK 28** de
 Experiments: **Eclipse Temurin 27.0.1+1** (`jdk-27.0.1.0.2+1`, the newest GA build on Adoptium,
 tarball sha256 checked against the Adoptium API) unpacked in `/tmp`, with its own `javac`, `javap`
 and `jcmd`. For one comparison I also used Debian's **OpenJDK 17.0.21** (already installed via apt).
-Every run used `-Xmx256m` or less. The test machine is a VM: **1 CPU** shared with other agents,
+Every run used `-Xmx256m` or less. The test machine is a VM: **1 CPU** shared with other workloads,
 about 2 GB RAM, and `ulimit -u` of 7,910. Timings are noisy, so I give ranges where I ran twice.
 The binary (27) is one release behind the source (28). Where the two differ I say so.
 
@@ -655,7 +655,7 @@ same way, and `-Xlog:gc` / `gc+phases` for detail.
 | allocation stalls (thread waits for GC to free memory) | n/a | **127 stalls, 2,139 ms in total**, max 155 ms |
 | max RSS | 303 MB | 328 MB |
 
-Run 2 was slower overall because other agents were busy, but the ratios held (G1 1,735 ms of
+Run 2 was slower overall because other workloads were busy, but the ratios held (G1 1,735 ms of
 pauses, ZGC 48.7 ms of safepoints).
 
 Sample lines:
@@ -734,7 +734,7 @@ Each thread does `latch.countDown(); Thread.sleep(2000)`. I read `VmRSS` and `Th
 
 - The 4,000-platform run died with `pthread_create failed (EAGAIN)` and
   `OutOfMemoryError: unable to create native thread`. The limit was not memory: it was
-  `ulimit -u` = 7,910 processes+threads for my user, shared with the other agents' processes.
+  `ulimit -u` = 7,910 processes+threads for my user, shared with the other workloads.
   100,000 platform threads were never possible on this VM. That limit is the point of virtual
   threads.
 - 100,000 virtual threads needed only 5 more OS threads than the JVM's baseline 17 (the carrier

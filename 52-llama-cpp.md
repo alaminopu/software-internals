@@ -20,7 +20,7 @@ time but only 6 min 45 s of CPU time, because the VM was shared. The model is
 tools: Python 3.11 `struct` for a GGUF parser, numpy 2.4.6 in a venv for Q4_0, `perf 6.1` with
 software events only (`cpu-clock`; no hardware counters in this VM), and a small AVX-512 C
 bandwidth probe. The test machine is a VM: 1 vCPU (Xeon, Ice Lake class, AVX-512 + VNNI,
-48 KiB L1d, 1.3 MiB L2, 54 MiB L3), 2 GB RAM, shared with other agents. Speeds swing by 3-5x
+48 KiB L1d, 1.3 MiB L2, 54 MiB L3), 2 GB RAM, shared with other workloads. Speeds swing by 3-5x
 when a neighbour runs. I report runs from quiet windows and also show one noisy run.
 
 ## What it is

@@ -33,7 +33,7 @@ built Mesa's `spirv2nir` tool from the `0b6d3f4` source (meson, `ninja -j1`, 375
 318 MB). **The Mesa source I read is four years newer than the Mesa 22.3.6 driver I ran**, and I
 say where that matters.
 Machine: a test VM. It has 1 vCPU (Xeon, Ice Lake class, AVX-512), 2 GB RAM, and is shared with
-other agents. CPU timings are medians of 5-15 runs, and I repeated runs in interleaved rounds.
+other workloads. CPU timings are medians of 5-15 runs, and I repeated runs in interleaved rounds.
 
 ## What it is
 
@@ -702,7 +702,7 @@ my arithmetic):
 |---|---|---|---|
 | H100 SXM | 3.35 TB/s | ~880 | [doc] spec, upper bound |
 | RTX 4090 | 1.008 TB/s | ~265 | [doc] spec, upper bound |
-| this VM, 1 core | 14-28 GB/s | ~4-7 | note 52 measured 14.3 GB/s for Q4_0 decode |
+| this VM, 1 core | 14-28 GB/s | ~4-7 | [note 52](52-llama-cpp.md) measured 14.3 GB/s for Q4_0 decode |
 
 So a GPU speeds up decode by its **bandwidth** ratio (~120-240x here), not its FLOP ratio
 (~5,000x for tensor FP16 vs this core). The FLOPs pay off when you raise the AI. Prefill

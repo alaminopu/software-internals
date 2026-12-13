@@ -19,7 +19,7 @@ Experiments: Debian's **GHC 9.0.2** (`apt install ghc`, base-4.15, 776 MB instal
 Debian packages `libghc-vector-dev` 0.12.3.1 and `libghc-ghc-events-dev` 0.17.0.3. **The binary is
 about five years older than the source I read**, and I say so where it matters (default nursery
 size, the strictness of `sum`, the strictness-signature syntax). All programs were built with
-`ghc -O0` or `-O2` and run on this VM: 1 vCPU shared with other agents (load average 6–7 during
+`ghc -O0` or `-O2` and run on this VM: 1 vCPU shared with other workloads (load average 6–7 during
 the GC runs), so I report CPU time from `+RTS -s` where I can. Elapsed times are 2–8× higher than
 CPU time and should be read as noise.
 
@@ -658,7 +658,7 @@ flowchart TD
 it replaces 1,000,000 random values, allocating 1.2 GB in total. Built with
 `-threaded -eventlog -O2`, run with `+RTS -N1 -M300m -s -l`. I wrote a 25-line `ghc-events`
 program to compute every pause (`StartGC` to `EndGC`) from the eventlog. Runs 1 and 3 of each
-(interleaved, copy first). Run 2 was disturbed by other agents' compilers (load average above 7)
+(interleaved, copy first). Run 2 was disturbed by other workloads compiling (load average above 7)
 and its maxima were 2–7× higher. I left it out of the table and mention it below.
 
 | | Copying (default) | Non-moving |

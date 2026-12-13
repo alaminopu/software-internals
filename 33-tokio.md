@@ -9,7 +9,7 @@ Experiments: **rustc 1.99.1 / cargo 1.99.1**, installed with rustup (minimal pro
 dependency, so the code I read is the code I ran (features `rt`, `rt-multi-thread`, `macros`,
 `time`, `net`, `sync`, `io-util`; cargo resolved mio 1.2.4, the version I read). The tokio build
 took 28 s with `-j1` and peaked at 424 MB RSS. Also used: `strace 6.1`, `rustc --emit=mir`,
-Python 3.11 as a TCP client. The VM has 1 CPU shared with other agents, so the
+Python 3.11 as a TCP client. The VM has 1 CPU shared with other workloads, so the
 nanosecond timings drift by ±30% between runs. I show several runs where it matters.
 
 ## What it is

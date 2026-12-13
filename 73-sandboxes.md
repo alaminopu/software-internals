@@ -20,7 +20,7 @@ BPF interpreter) and **no `CONFIG_CHECKPOINT_RESTORE`**. Its Landlock ABI is **2
 ABI **12**. Also run: gcc 12.2, glibc 2.36, libseccomp 2.5.4 (Debian `libseccomp-dev` and
 `seccomp`), bubblewrap 0.8.0 (Debian, older than the source read), strace 6.1, systemd 252,
 Google Chrome 156.0.8078.79 (the binary may not match the Chromium source commit exactly).
-Machine: a test VM, a 1-vCPU Firecracker VM with 2 GB RAM shared with other agents. Timings are
+Machine: a test VM, a 1-vCPU Firecracker VM with 2 GB RAM shared with other workloads. Timings are
 best-of-N with configurations interleaved, and they still move by 10-30% between runs.
 
 ## What it is
@@ -706,7 +706,7 @@ anything) and **its own PID namespace**. Its mount namespace is the host's, but
 `ls -l /proc/<renderer>/root` points to `/proc/1617344/fdinfo`, a process that no longer exists:
 the chroot-to-dead-dir trick, seen live. The GPU process had no seccomp in this run. I infer that
 is because of `--disable-gpu` and SwiftShader software rendering in headless mode. I did not
-check that in the source. The network service runs with `--service-sandbox-type=none`, as in note 21.
+check that in the source. The network service runs with `--service-sandbox-type=none`, as in [note 21](21-browser-rendering.md).
 
 I tried to dump the renderer's actual BPF program with `ptrace(PTRACE_SECCOMP_GET_FILTER)` as root.
 It **failed with `EINVAL`**: that call needs `CONFIG_CHECKPOINT_RESTORE`, which this kernel lacks.

@@ -12,7 +12,7 @@ servicelb, metrics-server, local-storage, coredns, network policy, the helm cont
 cloud controller disabled. Docker has no daemon in this VM, so kind was not an option. The VM's
 only interface has a link-local address (169.254.0.21), which kube-apiserver refuses ("may not be
 in the link-local range"), so I ran k3s inside its own network namespace with `slirp4netns`
-(apt, 1.2.0) giving it `10.0.2.100`. One node, 1 vCPU, about 2 GB RAM shared with other agents;
+(apt, 1.2.0) giving it `10.0.2.100`. One node, 1 vCPU, about 2 GB RAM shared with other workloads;
 `k3s-server` used 361 MB RSS plus 61 MB for containerd. The workload was `registry.k8s.io/pause:3.10`
 pods. The release is older than `main`, so log line numbers (for example
 `schedule_one.go:483`) differ from the source line numbers I quote. Every timing is one run on a

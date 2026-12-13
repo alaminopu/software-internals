@@ -7,7 +7,7 @@ Experiments: the VM's kernel, **Linux 6.1.158** (1 vCPU, Intel Xeon @ 2.60 GHz u
 `CONFIG_HZ=250`, ext4 on a virtio disk), with small C programs built with gcc, `perf 6.1.190`,
 `strace` and `liburing 2.3` (all from apt). Line numbers refer to 7.4-rc1. **The 6.1 kernel is
 older than the source**, and that matters most for the scheduler: 6.1 still runs CFS, and
-EEVDF arrived in 6.6. Other agents share the CPU, so every timing below is a small-sample
+EEVDF arrived in 6.6. Other workloads share the CPU, so every timing below is a small-sample
 measurement on a noisy machine.
 
 ## What it is
@@ -251,7 +251,7 @@ different nice values, stopped them after 4 s and read their CPU time from `/pro
 | nice 0 vs nice 10 (run 2) | 1.47 / 0.16 | 90.2% | 90.3% |
 
 The *ratio* matches the weight table to within 0.3%. Both tasks together got only 1.6–2.6 s
-of the 4 s: other agents' processes were taking the rest. The weights are the same in
+of the 4 s: other workloads were taking the rest. The weights are the same in
 EEVDF, so I expect the same shares on 6.6+. That is an inference: I couldn't run EEVDF here.
 What I **can't** measure on this VM is anything EEVDF-specific (lag, deadlines,
 `sched_setattr` slices). That needs a 6.6+ kernel and `/sys/kernel/debug/sched/`, and here
@@ -367,7 +367,7 @@ warm read: 128 MiB in 32768 reads: 0.029 s = 4376 MiB/s
 
 `drop_caches` is a one-time action, not a setting. There's nothing to revert, and the cache
 refills on its own. For the repeated runs I evicted *only my file* with
-`posix_fadvise(POSIX_FADV_DONTNEED)`, so the other agents' caches weren't disturbed. Then I
+`posix_fadvise(POSIX_FADV_DONTNEED)`, so other workloads' caches weren't disturbed. Then I
 compared normal readahead with `POSIX_FADV_RANDOM`, which turns readahead off for that file,
 and diffed `/sys/block/vda/stat` around each run:
 
@@ -427,8 +427,8 @@ The file was written after 6–12 s, not after the 30 s expiry. The global backg
 was `nr_dirty_background_threshold 31918` pages (about 125 MiB), above my 64 MiB. A second
 run with `perf record -a -e writeback:writeback_start` showed `reason=background` events
 tagged with a `cgroup_ino`. My explanation (an inference): this VM's processes run in
-`amp-workload.slice` with `memory.max = 1610612736` (1.5 GiB), and cgroup v2 writeback
-applies dirty limits **per memory cgroup**. With other agents using that cgroup's memory,
+`workload.slice` with `memory.max = 1610612736` (1.5 GiB), and cgroup v2 writeback
+applies dirty limits **per memory cgroup**. With other workloads using that cgroup's memory,
 its own background threshold is lower than the global one. Across that 38 s, system wide,
 the trace counted 58 `periodic`, 32 `background`, 31 `vmscan` and 1 `foreign_flush`
 writeback starts.

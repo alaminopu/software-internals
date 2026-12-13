@@ -4,7 +4,7 @@ Source read: `golang/go` at `732499f` (`master`, 2026-11-03). This is a blobless
 `src/runtime/` plus `src/internal/runtime/gc/` (the size-class tables moved there) and
 `src/internal/buildcfg/` (default experiment flags).
 Experiments: the official **go1.27.3 linux/amd64** tarball from go.dev/dl (SHA-256 checked),
-on this VM (1 CPU, ~2 GB RAM, shared with other agents). I wrote small programs and ran them
+on this VM (1 CPU, ~2 GB RAM, shared with other workloads). I wrote small programs and ran them
 with `GODEBUG=schedtrace=...,gctrace=1` and `runtime.ReadMemStats`. Line numbers refer to
 `master`. The 1.27 release is close to it but not identical.
 

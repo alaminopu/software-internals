@@ -21,7 +21,7 @@ Experiments: prebuilt **python-build-standalone** interpreters, installed with *
 - **3.15.0rc2**, built the same way as 3.14.7.
 - The VM's own **3.11.6** (`/usr/local/bin/python3.11`, gcc 12.2) as an older baseline.
 
-The VM has 1 CPU, and other agents were using it at the same time (load average 1.8). So I
+The VM has 1 CPU, and other workloads were using it at the same time (load average 1.8). So I
 report **CPU time** (`time.process_time()`) and use the best of 3–7 runs. Wall-clock numbers varied by up
 to 3× between runs and I don't use them.
 

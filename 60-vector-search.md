@@ -27,7 +27,7 @@ The data is **GloVe 6B 100-d** word vectors (`fse/glove-wiki-gigaword-100` on Hu
 fetched only the first 101,000 rows (the most frequent words, 40 MB) with an HTTP range request.
 I normalized them to unit length, shuffled them, and split them into 100,000 base vectors and
 1,000 queries. The ground truth is the exact top-10 from `IndexFlatL2`. The test machine is a VM:
-1 vCPU (Xeon @ 2.60 GHz, AVX-512), 2 GB RAM shared with three other agents, and no hardware
+1 vCPU (Xeon @ 2.60 GHz, AVX-512), 2 GB RAM shared with three other workloads, and no hardware
 perf counters. All Python timings are best-of-3 CPU time (`time.process_time`) with 1 thread. The
 Postgres timings are best-of-3 wall time. Neighbours were busy during several runs, so QPS
 values can be off by about ±20 %. Recall numbers are exact.

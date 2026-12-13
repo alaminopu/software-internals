@@ -6,7 +6,7 @@ Source read: `apache/kafka` at `6c3a595` (2026-11-03), `trunk`. Blobless sparse 
 Experiments: **Kafka 4.4.0** (`kafka_2.13-4.4.0.tgz` from downloads.apache.org) on
 **OpenJDK 17.0.21** (Debian apt `openjdk-17-jre-headless`). One KRaft node in combined
 `broker,controller` mode, heap `-Xmx384m -Xms384m`, data in `/tmp`. The VM has 1 CPU
-shared with other agents, so every throughput number here is noisy. Medians of 3 runs are
+shared with other workloads, so every throughput number here is noisy. Medians of 3 runs are
 given where it matters. `strace` from apt.
 
 ## What it is
@@ -279,7 +279,7 @@ batches sent with `acks=1` have `producerId: -1 baseSequence: -1`.
 ### Experiment: `linger.ms` × `batch.size`
 
 `kafka-producer-perf-test`, 300,000 records × 100 bytes, `acks=1`, no compression, producer,
-broker and other agents all on the same single CPU. Three runs for each setting:
+broker and other workloads all on the same single CPU. Three runs for each setting:
 
 | linger.ms / batch.size | runs (records/s) | median | records per request | p50 latency (median run) |
 |---|---|---|---|---|

@@ -18,7 +18,7 @@ PREEMPT_RT build, zstd-compressed), QEMU **7.2.22** (Debian) in TCG mode, **SeaB
 PID 1. The source is newer than every binary I ran (kernel 7.4-rc1 vs 6.12, systemd main vs 252).
 Where that matters I say so.
 Machine caveat: the VM is a 1-vCPU Firecracker microVM with no `/dev/kvm`. Every guest boot here is
-pure software emulation (TCG, see [38-qemu-kvm.md](38-qemu-kvm.md)), shared with other agents. Guest
+pure software emulation (TCG, see [38-qemu-kvm.md](38-qemu-kvm.md)), shared with other workloads. Guest
 clocks and host wall time therefore swing 2-3x between runs. For comparisons I use **QEMU's own CPU
 time** (from `/proc/<pid>/stat`, read when a marker line appears on the serial port). That number
 was stable to ±10% across runs.
@@ -326,7 +326,7 @@ What the numbers say, under TCG:
 - **GRUB on BIOS** adds 2.4 s. It reads the 12 MB kernel from an emulated IDE CD-ROM through
   16-bit `INT 13h` calls. With UEFI, GRUB reads it through firmware drivers, and the cost hides
   inside the 2.9 s.
-- Wall time is 2-5x the CPU time and varies 2-3x. That is other agents on the same vCPU, which
+- Wall time is 2-5x the CPU time and varies 2-3x. That is other workloads on the same vCPU, which
   is why I compare CPU time.
 
 On real hardware with KVM the proportions differ. Firmware there spends seconds in memory training

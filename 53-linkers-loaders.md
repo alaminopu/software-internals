@@ -25,7 +25,7 @@ read), glibc **2.36** (Debian 2.36-9+deb12u14), gdb 13.1, strace, perf 6.1 (soft
 only). The glibc source I read is about three years newer than the 2.36 loader I ran. The
 code paths shown here (`_dl_fixup`, `do_lookup_x`, the trampoline) are the same in shape;
 I did not diff them line by line. Machine: a test VM, 1 vCPU (Xeon @ 2.6 GHz, Ice Lake class),
-2 GB RAM, shared with other agents. Load average was 2–3 during the runs. Timings are medians
+2 GB RAM, shared with other workloads. Load average was 2–3 during the runs. Timings are medians
 or minima of repeated, interleaved runs. I give CPU time where wall time was inflated by
 neighbours. **mold is a parallel linker and here it had one core**, so the link-time
 section measures its single-thread cost, not its design goal.

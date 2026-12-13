@@ -13,7 +13,7 @@ embedded JDK, `--host_jvm_args=-Xmx256m`, `--jobs=1`) on a 3-target C project wi
 `nx-cache-aws` (amd64 build). It ran against a ~60-line Python S3
 stub that stores objects in a directory (MinIO no longer publishes binaries: `dl.min.io` answered
 `410`). Node 26.12.1. The VM has 1 CPU shared with other jobs, so wall-clock times are rough.
-Version gaps: the Bazel and Nx sources are `main` from today, newer than the 9.3.1 and 24.0.4
+Version gaps: the Bazel and Nx sources are `main` from 2026-11-03, newer than the 9.3.1 and 24.0.4
 binaries I ran. I did not see a behaviour difference in anything I tested.
 
 ## What it is

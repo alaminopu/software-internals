@@ -27,7 +27,7 @@ on-disk format I measured. The corpus is **Simple English Wikipedia** (`wikimedi
 `20231101.simple` Parquet from Hugging Face, 157 MB). I converted it to TSV with pyarrow in a temp
 venv and cut it to the first **149.3 MB of text, 109,527 articles**. I did not run Elasticsearch or
 OpenSearch (section 7 explains why). The test machine is a VM: 1 vCPU, 2 GB RAM shared with
-other agents, ext4 on a virtio disk. Timings are CPU time or medians, but they are still noisy.
+other workloads, ext4 on a virtio disk. Timings are CPU time or medians, but they are still noisy.
 
 ## What it is
 

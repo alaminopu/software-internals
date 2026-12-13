@@ -21,7 +21,7 @@ with pyelftools 0.33 in a venv. I wrote a 137-line C ptrace debugger (`minidbg`)
 Python tools (a line-table decoder, a core-file unwinder, a location counter). For a bigger binary I built Lua 5.5.1 (`onelua.c` from the repo of
 [22-lua.md](22-lua.md)). rr 5.6.0 (apt) **could not record**: the VM has no hardware performance
 counters (section 8). The test machine is a VM: a 1-vCPU Firecracker VM (Intel Xeon, 2.6 GHz)
-shared with other agents, so wall times swing by 2-3x. For costs I report CPU time (user+sys of
+shared with other workloads, so wall times swing by 2-3x. For costs I report CPU time (user+sys of
 debugger and debuggee together) as well as wall time.
 
 ## What it is

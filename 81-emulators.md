@@ -20,7 +20,7 @@ boot ROMs, so I used the rgbds v1.0.4 Linux release binary. Test ROMs: Blargg's 
 (`retrio/gb-test-roms` mirror at `c240dd7`), mooneye-test-suite release `mts-20240926-1737-443f6e1`,
 dmg-acid2 v1.0 and its reference PNG, and `nestest.nes` with `nestest.log` (8,991 lines) from
 qmtpro.com. All are freely distributed test ROMs. I used no commercial games.
-The test machine is a VM: 1 vCPU (Xeon, Ice Lake class), 2 GB RAM shared with other agents, no
+The test machine is a VM: 1 vCPU (Xeon, Ice Lake class), 2 GB RAM shared with other workloads, no
 hardware perf counters. Timings are CPU time (`CLOCK_PROCESS_CPUTIME_ID`), best or median of 5-9
 interleaved runs.
 

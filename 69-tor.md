@@ -24,7 +24,7 @@ of the onion layers. I also ran one **client-only** tor against the real network
 relaying) for about 13 minutes. The source I read (main, 2026-11-03) is newer than the binary
 (0.4.9.11, 2026-06-25). For everything I quote, the 0.4.9 branch and main agree as far as I
 checked (the `ReleaseNotes` and the protocol lines the binary advertises), but I did not diff
-them. Machine: a test VM, 1 vCPU, 2 GB RAM shared with other agents. The load average reached 23
+them. Machine: a test VM, 1 vCPU, 2 GB RAM shared with other workloads. The load average reached 23
 during the runs, and around 12:40 the memory cgroup OOM-killed processes, including my three
 private-network authorities. Treat every latency here as "on a busy single core".
 

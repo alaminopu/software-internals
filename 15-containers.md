@@ -13,7 +13,7 @@ Experiments: the VM's kernel, **Linux 6.1.158** (1 vCPU, about 2 GB RAM, cgroup 
 **runsc release-20261102.0** (the prebuilt gVisor release tarball, sha512 checked), a static
 busybox rootfs, `strace`, and a small C program built with `gcc -static`. **`/dev/kvm` does not
 exist in this VM** (VMs don't expose KVM), so I couldn't run Firecracker or gVisor's KVM
-platform. The Firecracker sections are from source and docs only. Other agents share the
+platform. The Firecracker sections are from source and docs only. Other workloads share the
 CPU, so every timing is a small-sample measurement on a noisy machine.
 
 ## What it is
@@ -81,8 +81,8 @@ telling the guest it was restored from a snapshot (my inference: the VM was paus
 resumed). Current Firecracker names that device `VMGENCTR` (`src/vmm/src/devices/acpi/vmgenid.rs:160`).
 According to the changelog and PR #5760 (from the web, not code I ran), it used `FCVMGID` until
 2026, so this VM's VMM is an older Firecracker release. Inside the VM, my shell runs in the cgroup
-`/amp.slice/amp-workload.slice/amp-run-<pid>.scope`, with `memory.max = 1610612736` (1.5 GiB)
-on `amp-workload.slice`.
+`/work.slice/workload.slice/run-<pid>.scope`, with `memory.max = 1610612736` (1.5 GiB)
+on `workload.slice`.
 
 ## 1. Namespaces: what a process can see
 
@@ -213,9 +213,9 @@ by 1000 on disk. This is the basis of rootless containers (Podman, `runc --rootl
 cgroup v2 is a single tree of directories under `/sys/fs/cgroup`. You create a group with
 `mkdir`, move a process in by writing its PID to `cgroup.procs`, and set limits by writing to
 files. A controller is available in a child only if the parent lists it in
-`cgroup.subtree_control`. In this VM, `amp-workload.slice` enables only `memory pids` for its
-children, but `amp.slice` enables `cpu io memory pids`. So I made my test groups directly under
-`amp.slice` (and removed them afterwards).
+`cgroup.subtree_control`. In this VM, `workload.slice` enables only `memory pids` for its
+children, but `work.slice` enables `cpu io memory pids`. So I made my test groups directly under
+`work.slice` (and removed them afterwards).
 
 **Memory.** Every page a process faults in is *charged* to its memory cgroup. When a charge
 would exceed `memory.max`, `try_charge_memcg` (`mm/memcontrol.c:2699`) records a `max` event
@@ -238,7 +238,7 @@ flowchart TD
 ### Experiment: an OOM kill at 64 MiB
 
 ```
-$ sudo mkdir /sys/fs/cgroup/amp.slice/cx-mem
+$ sudo mkdir /sys/fs/cgroup/work.slice/cx-mem
 $ echo 67108864 | sudo tee .../cx-mem/memory.max ; echo 0 | sudo tee .../cx-mem/memory.swap.max
 $ sudo sh -c 'echo $$ > .../cx-mem/cgroup.procs; exec python3 -I eat.py .../cx-mem'
 allocated    8 MiB  memory.current=  15.1 MiB
@@ -251,7 +251,7 @@ low 0  high 0  max 113  oom 1  oom_kill 1  oom_group_kill 0
 $ cat .../cx-mem/memory.peak
 67108864
 $ sudo dmesg
-oom-kill:constraint=CONSTRAINT_MEMCG,...,oom_memcg=/amp.slice/cx-mem,task=python3,pid=49155,uid=0
+oom-kill:constraint=CONSTRAINT_MEMCG,...,oom_memcg=/work.slice/cx-mem,task=python3,pid=49155,uid=0
 Memory cgroup out of memory: Killed process 49155 (python3) total-vm:77496kB, anon-rss:65284kB, ...
 ```
 
@@ -290,7 +290,7 @@ xychart-beta
 ```
 
 The bars are measured (CPU time / wall time) and the line is the quota. They agree within
-0.8 percentage points. With no limit the loop got only 61%, because other agents were using the
+0.8 percentage points. With no limit the loop got only 61%, because other workloads were using the
 same single vCPU. The CPU scheduler's fair share (see `14-linux-kernel.md`) and the cgroup
 quota are two separate mechanisms. `nr_throttled` counted a throttle in almost every one of the
 ~31 periods of 100 ms.
@@ -462,8 +462,8 @@ Inside, the same busybox `sh` saw `pid=1`, hostname `runc`, only `lo` with `127.
 **Where the cgroup goes.** With no `cgroupsPath` in the spec, runc uses its *own* cgroup's
 parent plus the container ID (`vendor/github.com/opencontainers/cgroups/fs2/defaultpath.go:46-55`:
 "A parent cgroup (with no tasks in it) is what we need"). I ran runc from
-`amp-workload.slice/amp-run-*.scope`, so a detached container landed in
-`0::/amp.slice/amp-workload.slice/cx-bg`, with `memory.max 33554432` and `pids.max 20` from the
+`workload.slice/run-*.scope`, so a detached container landed in
+`0::/work.slice/workload.slice/cx-bg`, with `memory.max 33554432` and `pids.max 20` from the
 spec's `resources`. The container's PID was `NSpid: 55008 1` and its parent on the host was PID 1
 (runc had exited). `runc delete` removed the cgroup.
 
@@ -657,7 +657,7 @@ That is far worse than gVisor's usual numbers, and I found the reason in the sou
 ```
 
 With 2+ CPUs, stub threads and the Sentry **spin** waiting for each other, so a syscall round
-trip needs no sleep. With 1 vCPU (and other agents competing for it), every syscall is a
+trip needs no sleep. With 1 vCPU (and other workloads competing for it), every syscall is a
 signal, a futex wake, and at least two context switches between the stub and the Sentry. The
 strace above showed `getuid` costing only ~4 µs *inside* the Sentry, so most of the ~40 µs is
 the switching (my inference from those two numbers). The ptrace platform was no better. This is

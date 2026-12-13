@@ -17,7 +17,7 @@ Experiments ran on the VM's **Linux 6.1.158** kernel (the source I read is 7.4-r
 cite exist in both, but line numbers are for 7.4-rc1), **bash 5.2.15** (older than the 5.3 source),
 Python 3.11.6 (`pty`, `termios`, `fcntl`), strace 6.1, util-linux `script` 2.38.1, tmux 3.3a, vim, less,
 gcc 12.2 for a small C benchmark, and `perf` with software events only. The machine is a 1-vCPU
-Firecracker VM shared with other agents. During the perf run a neighbour's fuzzer took 37% of the CPU
+Firecracker VM shared with other workloads. During the perf run a neighbour's fuzzer took 37% of the CPU
 samples, so throughput numbers are medians of 5 interleaved runs and still noisy. I did not build
 Alacritty, Ghostty or the `vte` crate (no Rust toolchain on the VM, and it would be heavy); the
 emulator sections are source reading, plus tmux as a terminal emulator I could run headless.

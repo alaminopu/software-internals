@@ -19,7 +19,7 @@ file and peak RSS stays at 264-271 MB instead of ~400 MB. I also made one instru
 with counters added (section 5 and 6). Other tools: Python 3.11 for a port of Stockfish's magic
 number search and for a re-implementation of fishtest's LLR, a small C benchmark (gcc -O2), and
 `perf 6.1` with software events only. The test machine is a VM: 1 vCPU (Xeon @ 2.6 GHz, Ice Lake
-class: AVX-512, VNNI, VBMI2, BMI2), 2 GB RAM, shared with other agents. Load average went up to 6
+class: AVX-512, VNNI, VBMI2, BMI2), 2 GB RAM, shared with other workloads. Load average went up to 6
 during some runs. Wall-clock numbers swing by 2-3x. I report the best of several interleaved runs
 and say where I used CPU time instead. Node counts are exact and repeatable on one thread.
 
@@ -776,7 +776,7 @@ chance to pass STC.
   only if SPRT passed. The comments mark parameters known to scale with time control ("(*Scaler)").
 - **A deterministic fingerprint for every commit.** `Bench: 1556650` ties the source to its exact
   search tree. It is reproduced here by six differently compiled builds.
-- **The data structures follow the hardware, and change when it does.** PEXT came in in 2014 and
+- **The data structures follow the hardware, and change when it does.** PEXT arrived in 2014 and
   went out in 2026 for a 512-byte table plus SIMD. The TT keeps three entries per 32-byte cluster
   with 21-bit keys matched by SWAR. The int8 weights exist because accumulation is memory-bound.
 - **A search that mostly does not search.** EBF ~1.6 against 48 legal moves. 87% of cutoffs come

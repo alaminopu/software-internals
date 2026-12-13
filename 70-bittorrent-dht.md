@@ -23,7 +23,7 @@ I did not download any third-party torrent content. All payloads are random byte
 and every swarm ran on this machine. The only internet traffic was fewer than 100 read-only
 KRPC `ping`/`find_node` packets to the public DHT, sent over 4 short runs. I did not read
 anacrolix/torrent (the Go client). The test machine is a VM: 1 vCPU, 2 GB RAM, shared with
-other agents. One batch of swarm runs overlapped a load spike (load average 23, 77 MB
+other workloads. One batch of swarm runs overlapped a load spike (load average 23, 77 MB
 free) and was disturbed. I mark which runs those are and do not use them for conclusions. Names like
 `scripts/swarm.py` refer to my scratch scripts, which were deleted afterwards. The
 important parts are quoted or described where they are used.

@@ -23,7 +23,7 @@ mdb_copy`, gcc 12.2, `-O2`), used for `mdb_stat` and a small C program. Python 3
 tarball, a `bbolt` CLI built from the clone (`go build ./cmd/bbolt`), and a 170-line Go program
 linked against the clone with a `replace` directive.
 Machine caveat: this VM is a 1-vCPU Firecracker VM (Xeon @ 2.60 GHz, 54 MiB L3) with 2 GB
-RAM, shared with three other agents. The disk is a virtio block device with ext4. `fdatasync` of
+RAM, shared with three other workloads. The disk is a virtio block device with ext4. `fdatasync` of
 one 4 KiB page takes a median **0.086 ms** (p99 0.49 ms, 500 calls). I expect a real flush on a
 consumer SSD to be much slower (from experience, not measured here), so every "with fsync" number
 below is optimistic. Timings are CPU time or the

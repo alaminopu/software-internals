@@ -20,7 +20,7 @@ no other change. Serf ran unmodified, built against the same memberlist commit t
 directive (Serf's own `go.mod` pins memberlist v0.7.0). Python 3.11 for the epidemic simulation. Packet loss came from `nft`
 (nftables 1.0.6) rules, scoped to one UDP/TCP port and one throwaway Unix user. Pauses came from
 `SIGSTOP`/`SIGCONT`, and CPU limits from a cgroup v2 `cpu.max`. Machine: a test VM, a 1-vCPU Firecracker VM
-with 2 GB RAM shared with other agents. All "nodes" are processes on `127.0.0.1`, so network RTT is about zero.
+with 2 GB RAM shared with other workloads. All "nodes" are processes on `127.0.0.1`, so network RTT is about zero.
 Every timing below is protocol timers plus scheduling noise, not network delay. 100 nodes in 11 processes used
 about 160 MB RSS.
 

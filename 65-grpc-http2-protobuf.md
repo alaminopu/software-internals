@@ -20,7 +20,7 @@ measured matched the code I read in every case I checked. Python 3.11 venv with 
 parser on top of `hpack`. The kernel is the VM's Linux 6.1.158 with network namespaces,
 iptables 1.8.9 and a TUN-based link emulator in Python (the same idea as
 [41-tcp.md](41-tcp.md); this kernel has no netem). The test machine is a VM: 1 vCPU, 2 GB RAM,
-shared with other agents. Timings are noisy; I give several interleaved runs.
+shared with other workloads. Timings are noisy; I give several interleaved runs.
 
 ## What it is
 

@@ -25,7 +25,7 @@ counter, canonical Huffman coder, tANS coder, zstd frame parser, DEFLATE header 
 Corpora: a 6.1 MB tar of `linux/kernel` + `linux/mm` (from the existing kernel checkout at `6628e7d`), 10.3 MB of
 generated JSON service logs, an 18.1 MB tar of three Silesia corpus files (`xml`, `ooffice`, `reymont`), and 8 MB
 from `/dev/urandom`. The test machine is a VM: 1 vCPU (Xeon @ 2.60 GHz, Ice Lake class), 2 GB RAM, shared with
-other agents. During the main benchmark my process got only 49% of the CPU. I therefore report **CPU time**
+other workloads. During the main benchmark my process got only 49% of the CPU. I therefore report **CPU time**
 (`time.process_time`, best of 2 interleaved rounds), not wall time. Cache contention from neighbours still adds
 noise of roughly ±20%. Ratios are exact and repeatable.
 

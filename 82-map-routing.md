@@ -25,7 +25,7 @@ binaries need glibc 2.43 and oneTBB, so I ran them through the dynamic loader of
 Ubuntu 26.04 sysroot (`ld-linux-x86-64.so.2 --library-path ...`). Nothing was built from source.
 The source I read is from a few days after the v26.10.0 release. Nothing I describe looked
 different between them, but I did not diff them.
-The test machine is a VM: 1 vCPU, 2 GB RAM shared with other agents. All timings are single-threaded
+The test machine is a VM: 1 vCPU, 2 GB RAM shared with other workloads. All timings are single-threaded
 (`-t 1`) and noisy. I report CPU time or medians of 1,000 queries, and I interleaved the
 configurations I compare. Peak RSS stayed under 220 MB everywhere (OSRM extract 194 MB, my Python
 experiment 218 MB).
@@ -527,7 +527,7 @@ at 1/3 of the profile speed for every segment inside the same box (5,352 lines).
 |---|---|---|---|
 | `osrm-customize --segment-speed-file traffic.csv` | 0.43, 0.44 | 0.37, 0.36 | "update 4616 segments", "Updating segment data took 29.7ms" |
 | `osrm-customize` (no update), interleaved | 0.39, 0.41 | 0.35, 0.35 | |
-| `osrm-contract --segment-speed-file traffic.csv` | 40.6 | 23.7 | wall time inflated by other agents' load |
+| `osrm-contract --segment-speed-file traffic.csv` | 40.6 | 23.7 | wall time inflated by background load |
 
 OSRM recomputes *all* cells: the level loop in `cell_customizer.hpp:122-135` runs over every cell
 of every level, and I found no dirty-cell tracking in the code I read. It is still 55x cheaper in

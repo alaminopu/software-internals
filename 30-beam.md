@@ -6,7 +6,7 @@ This is a blobless sparse checkout of `erts/emulator/beam/` (with `emu/` for the
 `erts/doc/`.
 Experiments: Debian bookworm's **`erlang-base` 1:25.2.3** (OTP 25, ERTS 13.1.5, banner
 `[smp:1:1] [ds:1:1:10] [async-threads:1] [jit:ns]`), **Node v26.12.1** for the event-loop
-comparison, on this VM (1 CPU, ~2 GB RAM, shared with other agents). I did not install Elixir:
+comparison, on this VM (1 CPU, ~2 GB RAM, shared with other workloads). I did not install Elixir:
 it runs on the same VM, so nothing below would change. The binary I ran is five major releases
 older than the source I read. The parts measured here (reduction budget, GC, copying, code
 loading) have the same constants in both, but some names changed. The biggest rename: OTP 25
@@ -496,7 +496,7 @@ During that run, `erlang:statistics(scheduler_wall_time_all)` showed scheduler 1
 66 ms and **scheduler 2, the dirty CPU scheduler, active 177 ms**. The big GCs ran there. On a
 real multi-core machine the normal schedulers would keep running other processes meanwhile. On
 this 1-CPU VM the two threads share the CPU, so the latency probe in `gc.erl` still saw
-p99 17 ms and max 33 ms of lateness during the 1M-tuple run. I can't separate GC from noise from other agents
+p99 17 ms and max 33 ms of lateness during the 1M-tuple run. I can't separate GC from noise from other workloads
 here.
 
 Compare Go ([09-go-runtime.md](09-go-runtime.md)) and V8 ([05-v8.md](05-v8.md)): one shared
