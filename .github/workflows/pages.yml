@@ -32,10 +32,24 @@ jobs:
       - name: Prepare docs directory
         run: |
           python3 - <<'PY'
-          import glob, os, shutil
+          import glob, os, re, shutil
 
-          os.makedirs("docs", exist_ok=True)
+          os.makedirs("docs/stylesheets", exist_ok=True)
           shutil.copytree("images", "docs/images", dirs_exist_ok=True)
+
+          extra_css = """
+          .md-typeset img[src$=".svg"] {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid var(--md-default-fg-color--lightest);
+          }
+          .md-typeset .mermaid {
+            margin: 1.5em 0;
+            text-align: center;
+          }
+          """.lstrip()
+          open("docs/stylesheets/extra.css", "w", encoding="utf-8").write(extra_css)
 
           readme = open("README.md", encoding="utf-8").read()
           lines = [
@@ -48,8 +62,10 @@ jobs:
           ) + "\n"
           open("docs/index.md", "w", encoding="utf-8").write(index_md)
 
+          nav_footer_re = re.compile(r"\n\n---\n\n[^\n]*\[Index\]\(README\.md\)[^\n]*\n?\Z")
           for src in sorted(glob.glob("[0-9]*.md")):
               content = open(src, encoding="utf-8").read()
+              content = nav_footer_re.sub("\n", content)
               content = content.replace("[Index](README.md)", "[Index](index.md)")
               open(os.path.join("docs", src), "w", encoding="utf-8").write(content)
           PY

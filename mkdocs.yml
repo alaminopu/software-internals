@@ -3,6 +3,17 @@ site_description: Source-code deep dives and hands-on experiments covering the i
 site_url: https://alaminopu.github.io/software-internals/
 repo_url: https://github.com/alaminopu/software-internals
 repo_name: alaminopu/software-internals
+copyright: "MIT License · Md Al Amin"
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/alaminopu/software-internals
+      name: View on GitHub
 
 theme:
   name: material
