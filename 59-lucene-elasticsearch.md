@@ -26,7 +26,7 @@ uses the same `Lucene104` codec and `lucene103` block tree as `main`, so the sou
 on-disk format I measured. The corpus is **Simple English Wikipedia** (`wikimedia/wikipedia`
 `20231101.simple` Parquet from Hugging Face, 157 MB). I converted it to TSV with pyarrow in a temp
 venv and cut it to the first **149.3 MB of text, 109,527 articles**. I did not run Elasticsearch or
-OpenSearch (section 7 explains why). The machine is this orb: 1 vCPU, 2 GB RAM shared with
+OpenSearch (section 7 explains why). The test machine is a VM: 1 vCPU, 2 GB RAM shared with
 other agents, ext4 on a virtio disk. Timings are CPU time or medians, but they are still noisy.
 
 ## What it is
@@ -505,7 +505,7 @@ how often the phrase occurs in this corpus.
 
 **I did not run Elasticsearch or OpenSearch.** Even with a 256 MB heap, an ES node also uses
 direct buffers, metaspace and JIT code cache outside the heap. From memory (not measured here), a
-minimal single node uses about 600–900 MB RSS. That is more than the 500 MB peak-RSS budget for this shared orb, which had about
+minimal single node uses about 600–900 MB RSS. That is more than the 500 MB peak-RSS budget for this shared VM, which had about
 1.1 GB available for four agents. Instead I read the source and reproduced the two mechanisms that
 matter, refresh and fsync per request, with plain Lucene and plain Java.
 
@@ -680,3 +680,7 @@ directory). That is covered in [60-vector-search.md](60-vector-search.md).
    # IndexWriterConfig.setInfoStream(new PrintStreamInfoStream(System.out)) shows every flush and merge
    # IndexSearcher.explain(query, doc) prints the BM25 arithmetic
    ```
+
+---
+
+[← 58. Booting Linux](58-boot.md) · [Index](README.md) · [60. Vector search →](60-vector-search.md)

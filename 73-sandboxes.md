@@ -20,7 +20,7 @@ BPF interpreter) and **no `CONFIG_CHECKPOINT_RESTORE`**. Its Landlock ABI is **2
 ABI **12**. Also run: gcc 12.2, glibc 2.36, libseccomp 2.5.4 (Debian `libseccomp-dev` and
 `seccomp`), bubblewrap 0.8.0 (Debian, older than the source read), strace 6.1, systemd 252,
 Google Chrome 156.0.8078.79 (the binary may not match the Chromium source commit exactly).
-Machine: this orb, a 1-vCPU Firecracker VM with 2 GB RAM shared with other agents. Timings are
+Machine: a test VM, a 1-vCPU Firecracker VM with 2 GB RAM shared with other agents. Timings are
 best-of-N with configurations interleaved, and they still move by 10-30% between runs.
 
 ## What it is
@@ -189,7 +189,7 @@ SIGSYS: si_code=1 (SYS_SECCOMP=1) si_syscall=110 si_arch=0xc000003e si_errno(dat
 
 `TRAP` delivers the syscall number, the architecture and the filter's 16 data bits in `siginfo`.
 That is how Chromium's sandbox emulates or redirects syscalls from inside the process (section 6).
-The `core=0` is because the orb's core size limit is 0, not because of seccomp.
+The `core=0` is because the VM's core size limit is 0, not because of seccomp.
 
 libseccomp produces the same thing from a higher-level API. `seccomp_export_pfc` prints its
 "pseudo filter code" and `seccomp_export_bpf` the raw program. For 5 ERRNO rules plus one
@@ -521,7 +521,7 @@ that used to be root-only (netfilter, mount of some file systems) becomes reacha
 and many kernel privilege escalations since 2013 needed it. That is why some distributions restrict
 unprivileged user namespaces (Ubuntu via AppArmor, older Debian via a sysctl), and why sandboxes
 like bubblewrap and systemd (`RestrictNamespaces=`) forbid the sandboxed program from creating more
-of them. On this orb, `user.max_user_namespaces` is 7910 and there is no Debian
+of them. On this VM, `user.max_user_namespaces` is 7910 and there is no Debian
 `unprivileged_userns_clone` sysctl, so they are open to everyone.
 
 ### Experiment: bubblewrap, step by step
@@ -727,7 +727,7 @@ about 80 such checks.
 
 ### Experiment: exposure score, option by option
 
-Read-only, on this orb: most units score 9.2-9.6 "UNSAFE". `redis-server.service` from Debian
+Read-only, on this VM: most units score 9.2-9.6 "UNSAFE". `redis-server.service` from Debian
 scores **1.1 OK**, with 73 of the checks passing. I then wrote a dummy unit
 (`ExecStart=/usr/bin/sleep 1000`) and added options cumulatively, scoring each step with
 `systemd-analyze security --offline=yes ./demo.service`:
@@ -819,3 +819,7 @@ filters by argument (section 2).
 9. Chromium `sandbox/linux/services/credentials.cc` (`ChrootToSafeEmptyDir`) and
    `namespace_sandbox.cc`.
 10. `man systemd.exec`, section "Sandboxing", with `systemd-analyze security <unit>` next to it.
+
+---
+
+[← 72. Zero-knowledge proofs](72-zero-knowledge-proofs.md) · [Index](README.md) · [74. Text rendering →](74-text-rendering.md)

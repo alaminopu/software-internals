@@ -24,7 +24,7 @@ cbor2. `hashlib` uses the system OpenSSL 3.0.22. The system `libcrypt.so.1` is l
 (Debian `whois` package, installed for this note). The PyJWT and py_webauthn versions I ran are the
 same versions as the source I read. All accounts, keys, servers and "users" are throwaway objects
 made for these runs. Nothing talked to a real identity provider.
-The machine is this orb: 1 vCPU (Xeon, Ice Lake class, 2.6 GHz, 54 MiB L3), 2 GB RAM, shared with
+The test machine is a VM: 1 vCPU (Xeon, Ice Lake class, 2.6 GHz, 54 MiB L3), 2 GB RAM, shared with
 other agents, no GPU. Wall-clock time was about 2x CPU time for every hash, PBKDF2 included,
 because the neighbours were busy. So the tables give **CPU time** (median of 5, configurations
 interleaved).
@@ -445,7 +445,7 @@ last-level cache sizes". The digest verified with the right password and not wit
 
 `mkpasswd -m yescrypt -R 7` had a maximum RSS of 67 MB and `-R 8` 133 MB, which matches 64 and
 128 MiB. One mistake is also worth reporting: `mkpasswd -m yescrypt -R 11` asks for
-128 × 32 × 2^18 = **1 GiB**, and the orb's OOM killer killed it. A cost that is too high on a
+128 × 32 × 2^18 = **1 GiB**, and the VM's OOM killer killed it. A cost that is too high on a
 login server is a self-inflicted denial of service.
 
 Default yescrypt (16 MiB, 13 ms) is cheaper than default bcrypt-12 here, but it needs 4,000 times
@@ -893,3 +893,7 @@ than one bcrypt-12 check. That is a side benefit for login servers.
 8. W3C WebAuthn Level 3 §6.1 (authenticator data) and §7.1-7.2 (the RP's verification steps),
    then `py_webauthn/webauthn/authentication/verify_authentication_response.py` (195 lines, the
    same steps in order).
+
+---
+
+[← 70. BitTorrent and Kademlia](70-bittorrent-dht.md) · [Index](README.md) · [72. Zero-knowledge proofs →](72-zero-knowledge-proofs.md)

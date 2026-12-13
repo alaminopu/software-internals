@@ -11,9 +11,9 @@ Sources read: the Linux kernel `torvalds/linux` at `6628e7d` (2026-11-01). Files
 RFC 5905 (NTPv4), RFC 8915 (NTS), Google's
 [leap smear page](https://developers.google.com/time/smear), and the Spanner paper (Corbett
 et al., OSDI 2012), already covered in [44-spanner-cockroachdb.md](44-spanner-cockroachdb.md).
-IEEE 1588 (PTP) content is from memory of the standard and of linuxptp's documentation. This orb
+IEEE 1588 (PTP) content is from memory of the standard and of linuxptp's documentation. This VM
 has no PTP hardware, so the PTP section is a simulation.
-What I ran: **chronyd/chronyc 4.3** (Debian package, already installed and running as the orb's
+What I ran: **chronyd/chronyc 4.3** (Debian package, already installed and running as the VM's
 own time daemon, which I only queried read-only). Extra chronyd instances ran with `-x` (never
 touch the clock) or `-Q` (measure only). I also ran Python 3.11 scripts (an SNTP client, a
 selection algorithm, simulations) and a small C benchmark (gcc 12.2, `-O2`). The running kernel
@@ -21,7 +21,7 @@ is **6.1.158**, much older than the source I read. That matters for `ntp.c`: the
 `ntp_drain_skew()` delivery logic quoted in section 3 is newer than 6.1, but the PLL maths
 (`ntp_update_offset()`) is the same.
 Machine caveat: a 1-vCPU Firecracker VM (Xeon @ 2.60 GHz, TSC at 2.1 GHz) shared with other
-agents. I did **not** change this orb's clock. Every experiment was read-only, measure-only,
+agents. I did **not** change this VM's clock. Every experiment was read-only, measure-only,
 inside network/time namespaces, or simulated. Timings are medians of 7 runs and still move by
 about 2x when a neighbour is busy.
 
@@ -68,9 +68,9 @@ flowchart TD
     chrony -- "adjtimex: freq, offset, leap, TAI" --> tk
 ```
 
-On this orb the left half is unusual: the hypervisor exposes a *virtual PTP clock*
-(`/dev/ptp0`, "KVM virtual PTP"), and the orb's chronyd uses only that. As section 7 shows,
-that source never works here, so **the orb's clock is 295 ms slow and nothing corrects it**.
+On this VM the left half is unusual: the hypervisor exposes a *virtual PTP clock*
+(`/dev/ptp0`, "KVM virtual PTP"), and the VM's chronyd uses only that. As section 7 shows,
+that source never works here, so **the VM's clock is 295 ms slow and nothing corrects it**.
 That turned out to be a convenient fixed error to measure against.
 
 ## 1. Hardware clocks: crystals, TSC, HPET, kvm-clock
@@ -110,7 +110,7 @@ The guest wraps it in a version-counter retry loop, so it never sees a half-upda
 vDSO may use it only if the host sets `PVCLOCK_TSC_STABLE_BIT`, which means all vCPUs see one
 synchronized TSC (`arch/x86/include/asm/vdso/gettimeofday.h:124`).
 
-**Experiment: what this orb runs** (read-only `/sys` and `/proc`):
+**Experiment: what this VM runs** (read-only `/sys` and `/proc`):
 
 | Item | Value |
 |---|---|
@@ -155,7 +155,7 @@ future slope changes. The comment there works through the algebra
 | `CLOCK_BOOTTIME` | MONOTONIC + time suspended (`offs_boot`) | yes | no | yes |
 | `CLOCK_MONOTONIC_RAW` | raw counter × nominal `mult`, separate `tkr_raw` | **no** | no | no |
 
-`CLOCK_TAI` is only correct if a daemon told the kernel the offset (`ADJ_TAI`). This orb's
+`CLOCK_TAI` is only correct if a daemon told the kernel the offset (`ADJ_TAI`). This VM's
 kernel has `tai = 0`, so TAI equals REALTIME. The measured difference was −0.24 µs, which is
 just the gap between the two reads.
 
@@ -350,7 +350,7 @@ a 32-bit fraction (233 ps units).
 
 **Experiment: SNTP by hand.** `ntplib2.py` (40 lines) sends a 48-byte mode-3 packet, checks
 that the reply's origin field equals our T1 (a basic anti-spoofing test), and computes offset
-and delay. UDP 123 to the internet works from this orb. 20 rounds against each of 5 servers,
+and delay. UDP 123 to the internet works from this VM. 20 rounds against each of 5 servers,
 1 s apart:
 
 | Server | Address | Stratum | Ref ID | Offset median (ms) | Offset range (ms) | Delay min / median / max (ms) | Root delay (ms) |
@@ -361,11 +361,11 @@ and delay. UDP 123 to the internet works from this orb. 20 rounds against each o
 | 0.pool.ntp.org | 5.161.94.12 | 4 | 123.18.218.131 | 298.029 | 293.236-298.224 | 62.078 / 63.075 / 72.462 | 20.050 |
 | 1.pool.ntp.org | 24.63.87.46 | 2 | 10.10.77.16 | **496.294** | 383.752-852.482 | 84.306 / 89.286 / 96.479 | 0.427 |
 
-Every server agrees the orb's clock is about **295.5 ms behind UTC**, except two. NIST and the
+Every server agrees the VM's clock is about **295.5 ms behind UTC**, except two. NIST and the
 first pool server read ~2.5 ms higher. That is consistent with path asymmetry on a 60-70 ms
 path, where the bound is ±31-36 ms. One pool server is off by ~200 ms with 470 ms of scatter:
 a bad or overloaded server, the kind of outlier NTP's algorithms exist to reject. Google's 0.6 ms
-round trip says Google's time servers are close to this orb's datacenter (an inference from
+round trip says Google's time servers are close to this VM's datacenter (an inference from
 the delay alone). One Google sample: `T1 = 1793790779.160438`, `T2 = T3 = 1793790779.4562511`,
 `T4 = 1793790779.1610882`. The server's processing time rounds to 0.
 
@@ -544,7 +544,7 @@ My `time.google.com` query in section 4 hit a smearing server. Outside a leap wi
 true UTC. It agreed with Cloudflare to 14 µs (median) today.
 
 I could not show a real REALTIME/TAI split: the kernel's `tai` is 0 here, and setting it
-(`ADJ_TAI`) or arming `STA_INS` would change the orb's real clock state.
+(`ADJ_TAI`) or arming `STA_INS` would change the VM's real clock state.
 
 ## 7. PTP / IEEE 1588 and the virtual PTP clock
 
@@ -615,7 +615,7 @@ report, and it did. (The first attempt put both proxies on one IP with different
 4.3 refused the second with "Could not add source", so the asymmetric proxy got its own
 address, 10.77.0.3.)
 
-**Why the orb's clock is 295 ms off.** The orb's chronyd (PID 340, `-F 1` seccomp filter) has
+**Why the VM's clock is 295 ms off.** The VM's chronyd (PID 340, `-F 1` seccomp filter) has
 exactly one source, `refclock PHC /dev/ptp0 poll 2 dpoll 2`. That device is **ptp_kvm**: its
 "read" is a hypercall, `KVM_HC_CLOCK_PAIRING`, that asks the host for a (wall-clock, TSC) pair
 (`drivers/ptp/ptp_kvm_x86.c:110-120`). `dmesg` holds 1,727 copies of
@@ -633,7 +633,7 @@ Google (`drift.py`). Linear fits:
 | Quantity | Slope | Meaning |
 |---|---|---|
 | MONOTONIC − MONOTONIC_RAW | −0.0003 ppm over 910 s, 40 points (−6.3 to +0.2 µs scatter from the read gap; one 172 µs preemption outlier dropped) | zero, as expected: `adjtimex freq = 0`, so MONOTONIC runs at the raw rate |
-| offset to Google | −0.445 ppm (295.530 → 295.209 ms) | the orb's clock gains ~0.45 µs per second on UTC |
+| offset to Google | −0.445 ppm (295.530 → 295.209 ms) | the VM's clock gains ~0.45 µs per second on UTC |
 | offset to Cloudflare | −0.471 ppm (295.479 → 295.142 ms) | same, noisier path |
 | chronyd -x frequency estimate | 0.461 ppm fast (skew 0.29) | chrony's regression agrees |
 
@@ -656,11 +656,11 @@ started, so B must see A". That works only if clock error is *bounded* and the b
 - **CockroachDB** assumes `--max-offset` 500 ms by default and handles uncertainty with read
   restarts. Nodes whose offset exceeds the limit shut themselves down (44-spanner-cockroachdb.md).
 
-Numbers from this orb put those designs in perspective:
+Numbers from this VM put those designs in perspective:
 
 | Situation (measured or simulated here) | Error |
 |---|---|
-| this orb, undisciplined, after 13 h uptime | **295 ms** (59% of CockroachDB's 500 ms budget) |
+| this VM, undisciplined, after 13 h uptime | **295 ms** (59% of CockroachDB's 500 ms budget) |
 | a bad pool.ntp.org server, single samples | ~200 ms, ±470 ms scatter |
 | smeared vs non-smeared server at a leap | 500 ms |
 | 2.5 ms bias on a 60-70 ms internet path | 2-2.5 ms |
@@ -671,7 +671,7 @@ Numbers from this orb put those designs in perspective:
 The lesson matches TrueTime's design: the useful output of time sync is not the offset but the
 **error bound**. A database needs an ε it can trust, which means monitoring the root distance
 and treating a missing or unsynchronized source as "ε = unknown". The `STA_UNSYNC` bit and
-`maxerror = 16 s` on this orb are exactly such a signal, and a careful system would read them.
+`maxerror = 16 s` on this VM are exactly such a signal, and a careful system would read them.
 NTP itself runs over the same internet plumbing (anycast addresses such as 162.159.200.1 and
 216.239.35.4, DNS-based pools) covered in [42-dns-bgp.md](42-dns-bgp.md).
 
@@ -710,3 +710,7 @@ NTP itself runs over the same internet plumbing (anycast addresses such as 162.1
    `sources.c:SRC_SelectSource`, then `reference.c` and `sys_generic.c`.
 7. Google's leap smear page, then RFC 8915 sections 4-5 for NTS.
 8. For PTP: linuxptp's `ptp4l(8)` and `phc2sys(8)` man pages, and `drivers/ptp/` in the kernel.
+
+---
+
+[← 67. Load balancers](67-load-balancers.md) · [Index](README.md) · [69. Tor →](69-tor.md)

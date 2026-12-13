@@ -12,7 +12,7 @@ embedded JDK, `--host_jvm_args=-Xmx256m`, `--jobs=1`) on a 3-target C project wi
 **Nx 24.0.4** from npm in a hand-made 3-project npm workspace; the **nx-cache-server** binary
 `nx-cache-aws` (amd64 build). It ran against a ~60-line Python S3
 stub that stores objects in a directory (MinIO no longer publishes binaries: `dl.min.io` answered
-`410`). Node 26.12.1. The orb has 1 CPU shared with other jobs, so wall-clock times are rough.
+`410`). Node 26.12.1. The VM has 1 CPU shared with other jobs, so wall-clock times are rough.
 Version gaps: the Bazel and Nx sources are `main` from today, newer than the 9.3.1 and 24.0.4
 binaries I ran. I did not see a behaviour difference in anything I tested.
 
@@ -464,7 +464,7 @@ A worker builds the input tree from the CAS, runs the command, writes the output
 the result to the AC, and returns the `ActionResult`. In Bazel this is `RemoteSpawnRunner` and
 `GrpcRemoteExecutor`, enabled with `--remote_executor=grpc://…`. Because every action is already
 hermetic and described by digests, "run it on another machine" needs no new concepts. Running a
-REAPI server (Buildbarn, BuildBuddy, NativeLink) did not fit this orb, so this part is from the
+REAPI server (Buildbarn, BuildBuddy, NativeLink) did not fit this VM, so this part is from the
 proto and the code only.
 
 ## 6. Nx: project graph, task graph, and how a task hash is computed
@@ -932,3 +932,7 @@ Why hermeticity matters, summed up:
    NX_SELF_HOSTED_REMOTE_CACHE_SERVER=http://localhost:3000 \
    NX_SELF_HOSTED_REMOTE_CACHE_ACCESS_TOKEN=... npx nx run app:build
    ```
+
+---
+
+[← 46. Bitcoin and Ethereum](46-bitcoin-ethereum.md) · [Index](README.md) · [48. Language servers →](48-rust-analyzer.md)

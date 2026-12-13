@@ -695,3 +695,7 @@ must keep the data and send it again.
      `initial_interval`, and watch `otelcol_exporter_queue_size` and the retry log lines
    - add `service::telemetry::logs::sampling::enabled: false` before you trust the debug
      exporter's output
+
+---
+
+[← 11. Columnar analytics](11-columnar-analytics.md) · [Index](README.md) · [13. Compilers →](13-compilers-llvm-rust.md)

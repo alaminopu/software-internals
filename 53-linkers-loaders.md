@@ -9,8 +9,8 @@ release is a rewrite in **Rust**: the C++ files the task named (`src/passes.cc`,
 `bminor/glibc` mirror at `04e750e` (2026-01-20, master HEAD on the mirror). I read `elf/rtld.c`,
 `dl-load.c`, `dl-lookup.c`, `dl-reloc.c`, `dl-runtime.c`, `dl-init.c`, `dl-map-segments.h`,
 `sysdeps/x86_64/{dl-trampoline.h,dl-machine.h}` and `sysdeps/generic/dl-new-hash.h`.
-(`/home/user/workspace/glibc-malloc` is just four loose malloc files, not a clone, so I made a
-new clone at `/home/user/workspace/glibc`.) Kernel: `torvalds/linux` at `6628e7d` (v7.4-rc1,
+(`workspace/glibc-malloc` is just four loose malloc files, not a clone, so I made a
+new clone at `workspace/glibc`.) Kernel: `torvalds/linux` at `6628e7d` (v7.4-rc1,
 2026-11-01). I added `fs/binfmt_elf.c`, `fs/exec.c` and `include/linux/binfmts.h` to the
 existing sparse checkout.
 Specs and docs: the *System V ABI AMD64 Architecture Processor Supplement* (psABI), §4.4
@@ -24,7 +24,7 @@ Binaries run: gcc 12.2.0, GNU ld (bfd) 2.40, gold 1.16 (binutils 2.40), **Debian
 read), glibc **2.36** (Debian 2.36-9+deb12u14), gdb 13.1, strace, perf 6.1 (software events
 only). The glibc source I read is about three years newer than the 2.36 loader I ran. The
 code paths shown here (`_dl_fixup`, `do_lookup_x`, the trampoline) are the same in shape;
-I did not diff them line by line. Machine: this orb, 1 vCPU (Xeon @ 2.6 GHz, Ice Lake class),
+I did not diff them line by line. Machine: a test VM, 1 vCPU (Xeon @ 2.6 GHz, Ice Lake class),
 2 GB RAM, shared with other agents. Load average was 2–3 during the runs. Timings are medians
 or minima of repeated, interleaved runs. I give CPU time where wall time was inflated by
 neighbours. **mold is a parallel linker and here it had one core**, so the link-time
@@ -858,3 +858,7 @@ files; LTO happens inside the linker via a plugin, `elf/lto.rs`),
 `mmap` of libraries cheap), [35-allocators.md](35-allocators.md) (replacing `malloc` with
 `LD_PRELOAD`), [34-cpu.md](34-cpu.md) (why an indirect `jmp *GOT` is nearly free once
 predicted, and what a cache miss on a cold GOT/PLT line costs).
+
+---
+
+[← 52. llama.cpp](52-llama-cpp.md) · [Index](README.md) · [54. Debuggers →](54-debuggers.md)

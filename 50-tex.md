@@ -13,7 +13,7 @@ Experiments: Debian bookworm `texlive-binaries` 2022.20220321 and `texlive-base`
 (13 packages, about 96 MB installed). The binary prints `TeX 3.141592653 (TeX Live 2022/Debian)`,
 the same TeX version as the `tex.web` I read. The C glue around it comes from the 2022 `tex.ch`,
 not the 2026 one I read. I also used `tangle`, `weave`, `dvitype`, `tftopl` and `luatex 1.15.0`
-from the same package, plus Python 3.11 for my reimplementations. The orb has 1 shared CPU, so
+from the same package, plus Python 3.11 for my reimplementations. The VM has 1 shared CPU, so
 times are best of 5 runs.
 
 ## What it is
@@ -899,7 +899,7 @@ section heading and a display formula every 40 paragraphs:
 | same, `\pretolerance=-1` (always hyphenate) | 1,102 | | 0.60 s (same series as 0.44) | |
 | same words, no blank lines between paragraphs, so each paragraph is about 20 times longer | 993 | | 0.74 s | 14 MB |
 
-So plain TeX runs at about **2,700 pages per second** on this orb, in 14 MB, and `\tracingstats`
+So plain TeX runs at about **2,700 pages per second** on this VM, in 14 MB, and `\tracingstats`
 reports `14511 words of memory out of 5000000` for the 111-page run. Memory stays flat because
 every page is freed after `\shipout`. Longer paragraphs cost more. In the 100-page version, the
 text as 49 giant paragraphs (about 20 normal ones each) made Knuth–Plass do **511,259** feasible-break
@@ -996,3 +996,7 @@ the very algorithms of sections 4 and 5.
    ```
    The TRIP test needs a TeX built with special small constants (`triptex` from the TeX Live
    source tree). I did not run it.
+
+---
+
+[← 49. Doom and Quake](49-doom-quake.md) · [Index](README.md) · [51. FFmpeg and video compression →](51-ffmpeg-video.md)

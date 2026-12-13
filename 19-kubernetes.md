@@ -9,7 +9,7 @@ optimistic write). controller-runtime was optional and I skipped it.
 Experiments: **k3s v1.37.1+k3s1** (the prebuilt single binary from GitHub releases, sha256 checked;
 Kubernetes v1.37.1, containerd 2.3.4-k3s1, embedded etcd via `--cluster-init`), with traefik,
 servicelb, metrics-server, local-storage, coredns, network policy, the helm controller and the
-cloud controller disabled. Docker has no daemon in this orb, so kind was not an option. The orb's
+cloud controller disabled. Docker has no daemon in this VM, so kind was not an option. The VM's
 only interface has a link-local address (169.254.0.21), which kube-apiserver refuses ("may not be
 in the link-local range"), so I ran k3s inside its own network namespace with `slirp4netns`
 (apt, 1.2.0) giving it `10.0.2.100`. One node, 1 vCPU, about 2 GB RAM shared with other agents;
@@ -831,7 +831,7 @@ other resource types (events, leases).
 8. `pkg/kubelet/kubelet.go`: `syncLoopIteration` (`:2768`), `SyncPod` (`:2065`);
    `pod_workers.go`; `pleg/generic.go`; `kuberuntime/kuberuntime_manager.go` (`SyncPod`, `:1624`);
    `cri-api/pkg/apis/runtime/v1/api.proto`.
-9. Try it (k3s single binary; in an orb with a link-local IP, run it in a network namespace with
+9. Try it (k3s single binary; in a VM with a link-local IP, run it in a network namespace with
    `slirp4netns`):
    - `kubectl create configmap x ...; kubectl patch ... -o jsonpath='{.metadata.resourceVersion}'`
    - save `-o yaml`, change the object, then `kubectl replace -f` the old copy → 409
@@ -840,3 +840,7 @@ other resource types (events, leases).
    - start k3s with `-v=4` and grep for `replica_set.go`, `schedule_one.go`, `SyncLoop`,
      `PLEG`, `PodSandbox`
    - `kubectl label pod <p> app=other --overwrite` and watch the ReplicaSet replace it
+
+---
+
+[← 18. Proxies](18-proxies-nginx-envoy-quic.md) · [Index](README.md) · [20. ripgrep and tree-sitter →](20-ripgrep-tree-sitter.md)

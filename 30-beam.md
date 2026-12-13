@@ -6,7 +6,7 @@ This is a blobless sparse checkout of `erts/emulator/beam/` (with `emu/` for the
 `erts/doc/`.
 Experiments: Debian bookworm's **`erlang-base` 1:25.2.3** (OTP 25, ERTS 13.1.5, banner
 `[smp:1:1] [ds:1:1:10] [async-threads:1] [jit:ns]`), **Node v26.12.1** for the event-loop
-comparison, on this orb (1 CPU, ~2 GB RAM, shared with other agents). I did not install Elixir:
+comparison, on this VM (1 CPU, ~2 GB RAM, shared with other agents). I did not install Elixir:
 it runs on the same VM, so nothing below would change. The binary I ran is five major releases
 older than the source I read. The parts measured here (reduction budget, GC, copying, code
 loading) have the same constants in both, but some names changed. The biggest rename: OTP 25
@@ -128,10 +128,10 @@ The numbers add up: 233 words × 8 = 1,864 B of heap, and 2,640 − 1,864 = **77
 process struct and its bookkeeping. A hibernated process is that same ~776 B plus a 4-word heap
 (808 B). This is my arithmetic, not a `sizeof` I printed. 100,000 waiting processes raised the
 OS RSS to 312 MB (`/usr/bin/time`), so **1,000,000 would need about 2.7 GB** and did not fit
-in this orb's 2 GB. I stopped at 100k waiting and 300k hibernated (RSS 316 MB). By the per-process
+in this VM's 2 GB. I stopped at 100k waiting and 300k hibernated (RSS 316 MB). By the per-process
 numbers, 1M hibernated processes would need about 860 MB. That is an extrapolation.
 
-Against Go ([09-go-runtime.md](09-go-runtime.md), same orb): a parked goroutine was about 2.7 KB
+Against Go ([09-go-runtime.md](09-go-runtime.md), same VM): a parked goroutine was about 2.7 KB
 and took 5.6–6.5 µs to start at 100k. A BEAM process is about the same size and started faster
 here (1.5 µs). Unlike a goroutine, it can hibernate to under 1 KB.
 
@@ -277,7 +277,7 @@ so they don't hold up a normal scheduler. Section 5 shows a GC landing there.
 
 ### Experiment: 8 spinners spawned onto one queue
 
-On a 1-CPU orb the VM starts one scheduler, so I forced four with `erl +S 4:4` (four threads
+On a 1-CPU VM the VM starts one scheduler, so I forced four with `erl +S 4:4` (four threads
 time-sliced by Linux on one CPU, which is fine for watching the queues). `migrate.erl` spawns
 8 busy-looping processes from one process; they all start in that scheduler's queue. Output of
 `erlang:statistics(run_queue_lengths)`: four normal queues, then the dirty CPU queue (per the
@@ -363,7 +363,7 @@ spinner: 466776000 reductions in ~1 s, scheduled out 116693 times -> 4000 reduct
 - The spinner was switched out every **exactly 4000 reductions**.
 - With three infinite loops on the only scheduler, the probe's timer lateness did not change
   (p50 ≈ 1 ms both times; Erlang timers have millisecond resolution, so ~1 ms of overshoot is
-  the baseline. The max values are noise from other jobs on this orb.)
+  the baseline. The max values are noise from other jobs on this VM.)
 - Message round trip went from 0.79 µs to 15 µs. The echo process now waits behind three
   spinners for its turn, and each slice is a few µs (116,693 slices of one spinner in a second
   shared by four processes).
@@ -495,7 +495,7 @@ xychart-beta
 During that run, `erlang:statistics(scheduler_wall_time_all)` showed scheduler 1 (normal) active
 66 ms and **scheduler 2, the dirty CPU scheduler, active 177 ms**. The big GCs ran there. On a
 real multi-core machine the normal schedulers would keep running other processes meanwhile. On
-this 1-CPU orb the two threads share the CPU, so the latency probe in `gc.erl` still saw
+this 1-CPU VM the two threads share the CPU, so the latency probe in `gc.erl` still saw
 p99 17 ms and max 33 ms of lateness during the 1M-tuple run. I can't separate GC from noise from other agents
 here.
 
@@ -748,3 +748,7 @@ machine like a crashed process.
    ```
    In the shell: `process_info(self(), [reductions, heap_size, garbage_collection])`,
    `erlang:trace(Pid, true, [garbage_collection, running])`, `erts_debug:size(Term)`.
+
+---
+
+[← 29. JVM HotSpot](29-jvm-hotspot.md) · [Index](README.md) · [31. WebAssembly and Wasmtime →](31-wasmtime.md)

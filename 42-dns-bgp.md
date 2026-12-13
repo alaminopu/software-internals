@@ -5,14 +5,14 @@ Source read: `NLnetLabs/unbound` at `2e6cab0` (2026-11-03, version 1.26.3 in `co
 and the RFC texts 1034/1035 (DNS), 2308 (negative caching), 6891 (EDNS0), 4033–4035 (DNSSEC),
 7766 (DNS over TCP), 7858 (DoT), 8484 (DoH), 4271 (BGP-4) and 6811 (RPKI origin validation)
 from rfc-editor.org.
-Experiments: the orb has IPv4 internet but no IPv6 (every IPv6 root server gave "network
+Experiments: the VM has IPv4 internet but no IPv6 (every IPv6 root server gave "network
 unreachable"). DNS: **dig/delv 9.18.49** (Debian `bind9-dnsutils`), **unbound 1.17.1** from
 Debian apt running as my own process on `127.0.0.1:5399`, **tcpdump 4.99.3**, and two small
 Python 3.11 scripts (a DNS wire parser and a transport timer). BGP: **BIRD 2.0.12** from Debian apt
 (`bird2`) in 4 network namespaces joined by veth pairs, plus RIPEstat's public API for real routes.
 The apt binaries are older than the source I read: unbound 1.17.1 against 1.26.3, and BIRD 2.0.12
 against 2.20.0. The functions I quote exist in both, but line numbers are from the newer source.
-The orb is a VM in Google Cloud (`ipinfo.io` says AS396982, The Dalles, Oregon). Its network
+The VM is a VM in Google Cloud (`ipinfo.io` says AS396982, The Dalles, Oregon). Its network
 stack ends outgoing TCP handshakes locally (a SYN-ACK from `ns1.google.com` came back in 0.3 ms), so
 TCP connect times below are not real round trips. I say where that matters.
 
@@ -151,7 +151,7 @@ limit from the old 512-byte UDP response size. Each name is an IP address announ
 from many places at once (**anycast**). Your packets go to whichever instance BGP considers
 closest. `hostname.bind`/`id.server` CHAOS-class TXT queries return the instance's own name.
 
-**Experiment: `dig -4 +trace +nodnssec www.ietf.org`.** The orb's recursive resolver is
+**Experiment: `dig -4 +trace +nodnssec www.ietf.org`.** The VM's recursive resolver is
 `8.8.8.8`, which dig uses only for the initial root NS list. After that, dig itself walks:
 
 ```
@@ -428,7 +428,7 @@ tcpdump of the Google case:
 .462247 Out 169.254.0.21.47799 > 216.239.32.10.53: 36070 TXT? google.com. (28)
 .479771 In  216.239.32.10.53 > ...: 36070*-| 6/0/0 TXT ... (464)           <- "|" = TC bit
 .479963 Out ... > 216.239.32.10.53: Flags [S]
-.480246 In  ... Flags [S.]                                                  <- 0.3 ms: orb's local TCP proxy
+.480246 In  ... Flags [S.]                                                  <- 0.3 ms: VM's local TCP proxy
 .480401 Out ... Flags [P.], length 30 37788 TXT? google.com. (28)           <- 28 + 2-byte length
 .514770 In  ... Flags [P.], length 1178 37788*- 17/0/0 TXT ... (1176)      <- 1176 + 2-byte length
 .515047 Out ... Flags [F.]
@@ -465,7 +465,7 @@ xychart-beta
 
 What this shows: **encryption costs the handshake, not the query.** On a reused DoH
 connection a query costs about the same as UDP (9.5–10.6 ms against 8 ms). Resolvers and
-browsers keep DoT/DoH connections open for that reason. Caveats: the orb's local TCP proxy hides
+browsers keep DoT/DoH connections open for that reason. Caveats: the VM's local TCP proxy hides
 the real TCP handshake RTT, so the "connect" parts are not real round trips. The 50 ms DoT query
 step after the TLS handshake is longer than I expected, and I did not find out why. I report it
 as measured.
@@ -845,7 +845,7 @@ holding `198.51.100.1`. To see who answered a ping, I used `ping -R` (IP record 
    hijacked**, one hop later.
 4. **ROV at r1 and r2.** `r2` also logged `ROV reject 198.51.100.0/25 (path 65003)`. Record
    route `10.0.12.1 → 10.0.24.1 → 198.51.100.1` reached the real `r4` (ping reply TTL 126,
-   two hops, against 127 from the hijacker one hop away: this orb's default TTL is 127).
+   two hops, against 127 from the hijacker one hop away: this VM's default TTL is 127).
 
 ```mermaid
 flowchart TD
@@ -941,3 +941,7 @@ itself to make this path look longer, so that fewer networks choose it. RIPEstat
    curl -s 'https://stat.ripe.net/data/looking-glass/data.json?resource=193.0.0.0/21'
    curl -s 'https://stat.ripe.net/data/rpki-validation/data.json?resource=AS3333&prefix=193.0.0.0/21'
    ```
+
+---
+
+[← 41. Linux TCP](41-tcp.md) · [Index](README.md) · [43. Signal protocol →](43-signal.md)

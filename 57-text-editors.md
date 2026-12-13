@@ -16,7 +16,7 @@ is 1.0.0 from 2018); ropey 1.6.1 built from the clone with a minimal rustup tool
 Debian's `emacs-nox`. The Emacs and Neovim sources I read are newer than those binaries. I did not build or run Zed:
 it is far too big for this machine, so all Zed claims come from reading the source. Test files: Linux kernel `.c`
 files (`kernel/ mm/ fs/ net/`), filtered to printable ASCII, cut to 10 MB (354,122 lines) and repeated to 100 MB
-(3,611,952 lines). The machine is this orb: 1 vCPU shared with other agents, 2 GB RAM. Timings are best of 2 runs
+(3,611,952 lines). The test machine is a VM: 1 vCPU shared with other agents, 2 GB RAM. Timings are best of 2 runs
 and still swing up to 2.6x between runs.
 
 ## What it is
@@ -214,7 +214,7 @@ loaded each file the way VS Code does, in 64 KB `acceptChunk` calls, and called 
 
 | VS Code piece tree, Node 26 | 10 MB | 100 MB |
 |---|---|---|
-| load (CPU time; wall time was 1.5-2.6 s for 100 MB on the busy orb) | 62 ms | 519 ms |
+| load (CPU time; wall time was 1.5-2.6 s for 100 MB on the busy VM) | 62 ms | 519 ms |
 | tree nodes after load | 153 | 1,526 (one per 64 KB chunk) |
 | JS heap added by the load | 10 MB | **103 MB** (1.03 bytes per byte) |
 | RSS after load (process baseline 43 MB) | 76 MB | 188 MB |
@@ -631,3 +631,7 @@ Related notes: [20-ripgrep-tree-sitter.md](20-ripgrep-tree-sitter.md) (increment
 [27-crdts.md](27-crdts.md) (Yjs and Automerge, the other CRDT text designs), [48-rust-analyzer.md](48-rust-analyzer.md)
 (rowan syntax trees with lengths in the nodes), [56-terminals-ptys-shells.md](56-terminals-ptys-shells.md) (how the
 key press reaches a terminal editor like Neovim).
+
+---
+
+[← 56. Terminals, ptys and shells](56-terminals-ptys-shells.md) · [Index](README.md) · [58. Booting Linux →](58-boot.md)

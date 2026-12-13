@@ -727,3 +727,7 @@ What this shows:
    python -c 'import pyarrow.parquet as pq; print(pq.ParquetFile("data.parquet").metadata)'
    curl -G localhost:3200/api/search --data-urlencode 'q={ span.http.response.status_code = 500 }'
    ```
+
+---
+
+[← 25. Copy-on-write filesystems](25-cow-filesystems.md) · [Index](README.md) · [27. CRDTs →](27-crdts.md)

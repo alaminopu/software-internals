@@ -9,7 +9,7 @@ Rust core compiled to WebAssembly), my own G-Counter / PN-Counter / LWW-Register
 unless I say "main". Yjs main has moved on: `DeleteSet.js` is gone and replaced by a generic `IdSet`
 (`src/utils/ids.js:197` on main), and `Item.integrate` moved to `Item.js:168` on main. The core rule I quote is the
 same in both. I don't know which Rust commit the npm 3.5.0 wasm was built from, so the Automerge source and the binary may
-differ in details. The orb has 1 shared CPU, so timings are noisy. I give ranges where reruns differed.
+differ in details. The VM has 1 shared CPU, so timings are noisy. I give ranges where reruns differed.
 
 ## What it is
 
@@ -733,3 +733,7 @@ Other things that are hard or impossible:
    console.log(a.getText("t").toString(), b.getText("t").toString(), Y.encodeStateVector(a))'
    curl -sLO https://github.com/josephg/editing-traces/raw/master/sequential_traces/automerge-paper.json.gz
    ```
+
+---
+
+[← 26. Log and trace storage](26-log-trace-storage.md) · [Index](README.md) · [28. CPython →](28-cpython.md)

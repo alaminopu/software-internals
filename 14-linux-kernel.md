@@ -3,7 +3,7 @@
 Source read: `torvalds/linux` at `6628e7d` (Linux 7.4-rc1, 2026-11-01), a sparse checkout of
 `arch/x86/entry/`, `kernel/entry/`, `kernel/sched/`, `mm/filemap.c`, `mm/readahead.c`,
 `mm/page-writeback.c`, `mm/memory.c`, `fs/fs-writeback.c`, `io_uring/` and the matching headers.
-Experiments: the orb's kernel, **Linux 6.1.158** (1 vCPU, Intel Xeon @ 2.60 GHz under KVM,
+Experiments: the VM's kernel, **Linux 6.1.158** (1 vCPU, Intel Xeon @ 2.60 GHz under KVM,
 `CONFIG_HZ=250`, ext4 on a virtio disk), with small C programs built with gcc, `perf 6.1.190`,
 `strace` and `liburing 2.3` (all from apt). Line numbers refer to 7.4-rc1. **The 6.1 kernel is
 older than the source**, and that matters most for the scheduler: 6.1 still runs CFS, and
@@ -91,7 +91,7 @@ flowchart TD
     chk -- "no" --> iret["iret (slow)"]
 ```
 
-What is active in this orb:
+What is active in this VM:
 `/sys/devices/system/cpu/vulnerabilities/meltdown` says `Not affected`, so page-table
 isolation is off at run time and `SWITCH_TO_KERNEL_CR3` costs nothing. `spectre_v2` says
 `Enhanced / Automatic IBRS ... BHI: SW loop`, so `CLEAR_BRANCH_HISTORY` really runs
@@ -234,7 +234,7 @@ What happens to lag while a task sleeps was the hard part. In 7.4-rc1:
 
 History, from the docs rather than the code: the rst says Linux "began transitioning to
 EEVDF in version 6.6", replacing CFS's pick logic with Peter Zijlstra's 2023 patch set (LWN
-articles 925371 and 969062 are cited there). The orb's 6.1 kernel predates it.
+articles 925371 and 969062 are cited there). The VM's 6.1 kernel predates it.
 
 ### Experiment: nice weights on 1 CPU (CFS in 6.1)
 
@@ -253,7 +253,7 @@ different nice values, stopped them after 4 s and read their CPU time from `/pro
 The *ratio* matches the weight table to within 0.3%. Both tasks together got only 1.6–2.6 s
 of the 4 s: other agents' processes were taking the rest. The weights are the same in
 EEVDF, so I expect the same shares on 6.6+. That is an inference: I couldn't run EEVDF here.
-What I **can't** measure on this orb is anything EEVDF-specific (lag, deadlines,
+What I **can't** measure on this VM is anything EEVDF-specific (lag, deadlines,
 `sched_setattr` slices). That needs a 6.6+ kernel and `/sys/kernel/debug/sched/`, and here
 debugfs is not readable and `/proc/<pid>/sched` doesn't exist (no `CONFIG_SCHED_DEBUG`).
 Load balancing between CPUs isn't covered at all.
@@ -312,7 +312,7 @@ pick and the page-table switch. That is my arithmetic, not a direct measurement.
 
 The 1 CPU matters here. With two or more CPUs, the woken process would usually run on
 *another* CPU, and this test would mostly measure the cross-CPU wakeup (an IPI and an idle
-exit) rather than a switch. On this orb, every wakeup has to be followed by a real switch on
+exit) rather than a switch. On this VM, every wakeup has to be followed by a real switch on
 the same CPU. That makes the number cleaner, but it isn't what a multi-core server sees.
 
 ## 4. The page cache and readahead
@@ -426,7 +426,7 @@ t=12s Dirty:   384 kB      ← the rest written
 The file was written after 6–12 s, not after the 30 s expiry. The global background threshold
 was `nr_dirty_background_threshold 31918` pages (about 125 MiB), above my 64 MiB. A second
 run with `perf record -a -e writeback:writeback_start` showed `reason=background` events
-tagged with a `cgroup_ino`. My explanation (an inference): this orb's processes run in
+tagged with a `cgroup_ino`. My explanation (an inference): this VM's processes run in
 `amp-workload.slice` with `memory.max = 1610612736` (1.5 GiB), and cgroup v2 writeback
 applies dirty limits **per memory cgroup**. With other agents using that cgroup's memory,
 its own background threshold is lower than the global one. Across that 38 s, system wide,
@@ -566,7 +566,7 @@ in batches. Syscalls counted with `strace -f -c` and `perf stat -e raw_syscalls:
 - **The time hardly changes**: about 10% at best, within this machine's noise. A cached 4 KiB
   read is mostly the xarray lookup and a 4 KiB copy, and the syscall itself is about 85 ns of
   roughly 600. io_uring removes the part that was already small.
-- **SQPOLL with no syscalls at all was about 250× slower on this orb.** The program spun
+- **SQPOLL with no syscalls at all was about 250× slower on this VM.** The program spun
   waiting for the CQ while the `iou-sqp` thread needed *the same single CPU* to do the work.
   `perf stat` counted 1,582 context switches in 5.7 s, one every about 3.6 ms, close to the
   4 ms tick (`HZ=250`). Each handoff waited for the timer to preempt the spinner. SQPOLL
@@ -643,3 +643,7 @@ were used. The waitqueue-callback path above did the work. It took 118 syscalls 
      and their ratio over wall time is the average number of I/Os in flight.
    - `sudo perf record -a -e writeback:writeback_start` shows *why* writeback started (`reason=`).
    - `nice -n 5 ./spin & ./spin` on one CPU, then compare CPU times with the weight table.
+
+---
+
+[← 13. Compilers](13-compilers-llvm-rust.md) · [Index](README.md) · [15. Containers →](15-containers.md)

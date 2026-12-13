@@ -22,7 +22,7 @@ standard-library Python), `tcpdump` 4.99, Linux network namespaces and a user-sp
 I did not download any third-party torrent content. All payloads are random bytes I generated,
 and every swarm ran on this machine. The only internet traffic was fewer than 100 read-only
 KRPC `ping`/`find_node` packets to the public DHT, sent over 4 short runs. I did not read
-anacrolix/torrent (the Go client). The machine is this orb: 1 vCPU, 2 GB RAM, shared with
+anacrolix/torrent (the Go client). The test machine is a VM: 1 vCPU, 2 GB RAM, shared with
 other agents. One batch of swarm runs overlapped a load spike (load average 23, 77 MB
 free) and was disturbed. I mark which runs those are and do not use them for conclusions. Names like
 `scripts/swarm.py` refer to my scratch scripts, which were deleted afterwards. The
@@ -933,3 +933,7 @@ lets a swarm keep itself connected after the tracker is gone.
    `lt.create_torrent(fs, 0, flags=lt.create_torrent.v2_only)`, sessions with
    `listen_interfaces='127.0.0.1:70xx'`, a 40-line `http.server` tracker, and
    `tcpdump -i lo` with `out_enc_policy=2` so the stream is readable.
+
+---
+
+[← 69. Tor](69-tor.md) · [Index](README.md) · [71. Passwords and identity →](71-passwords-identity.md)

@@ -2,7 +2,7 @@
 
 Source read: `redis/redis` at `8e2ba8c` (2026-11-03), the `unstable` branch (8.10 development).
 Experiments: **Redis 7.0.15** from Debian apt (`redis-server`, `redis-tools`), on port 6390 with
-data in `/tmp`, on this orb (1 CPU, shared with other jobs). The source is newer than the
+data in `/tmp`, on this VM (1 CPU, shared with other jobs). The source is newer than the
 binary, so some details differ. Where they differ, I say so.
 
 ## What it is
@@ -55,7 +55,7 @@ One turn of `aeProcessEvents` (`src/ae.c:365`) does this:
 1. Calls `beforesleep` (`:382`). For the server this is `beforeSleep()` (`server.c:1966`).
 2. Works out how long it may sleep: until the next timer.
 3. Calls `aeApiPoll` (`:403`), which is `epoll_wait` on Linux (`ae.c` includes `ae_epoll.c`,
-   `ae_kqueue.c`, `ae_evport.c` or `ae_select.c`, whichever the OS has). INFO on the orb
+   `ae_kqueue.c`, `ae_evport.c` or `ae_select.c`, whichever the OS has). INFO on the VM
    says `multiplexing_api:epoll`.
 4. Calls `aftersleep`, then, for each ready socket, the read handler and then the write
    handler. A comment explains the order: "sometimes we may be able to serve the reply of a
@@ -489,7 +489,7 @@ With `appendonly yes`, every write command is appended to `server.aof_buf` in RE
 the `fsync`: `always` (fsync before replying), `everysec` (default: the `bio_aof_fsync`
 thread fsyncs once a second, so you can lose about 1 s of writes), or `no`.
 
-The start of the log on the orb was the commands themselves:
+The start of the log on the VM was the commands themselves:
 
 ```
 *2  $6 SELECT  $1 0
@@ -524,9 +524,9 @@ one `read`/`write` system call per command. Pipelining sends many commands witho
 for each reply. The server reads them all in one `read`, runs them in a row, and sends
 the replies in one `write`.
 
-`redis-benchmark -t set,get -n 100000 -c 50 -P <N>` on this 1-CPU orb, where the benchmark
+`redis-benchmark -t set,get -n 100000 -c 50 -P <N>` on this 1-CPU VM, where the benchmark
 and the server compete for the same CPU. I ran it three times, and the numbers were noisy
-(other jobs share the orb):
+(other jobs share the VM):
 
 | Pipeline depth | SET req/s (median of 3, range) | GET req/s (median of 3, range) |
 |---|---|---|
@@ -604,3 +604,7 @@ enabled, `DEBUG HTSTATS-KEY` would show the two hash tables during a rehash, and
    redis-benchmark -p 6390 -t get -n 100000 -P 16 -q
    redis-cli -p 6390 shutdown nosave
    ```
+
+---
+
+[← 06. Linux eBPF](06-ebpf.md) · [Index](README.md) · [08. LSM trees →](08-lsm-trees.md)

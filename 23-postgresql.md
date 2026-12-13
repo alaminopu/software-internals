@@ -11,7 +11,7 @@ it as a user-owned cluster made with `initdb` in `/tmp`, started with `pg_ctl` o
 socket only), with `shared_buffers = 64MB` and `max_parallel_workers_per_gather = 0`, so plans and
 buffer counts are not split across parallel workers. Tools: the contrib extensions `pageinspect`,
 `pg_buffercache`, `pg_visibility` and `pg_walinspect`, plus `pgbench`, `pg_resetwal` and `vacuumdb`.
-The orb has 1 shared CPU and the data fit in RAM, so millisecond timings are warm-cache and noisy.
+The VM has 1 shared CPU and the data fit in RAM, so millisecond timings are warm-cache and noisy.
 Cost estimates, page counts and WAL byte counts do not depend on that noise.
 **Version gap:** the binary is 15 and the source is 20devel. I point out the places where the code
 I read differs from what I ran.
@@ -838,3 +838,7 @@ locks) and the context switches cost more than they gain.
      explain (analyze, buffers) select * from t where id = 1;
    pg_ctl -D /tmp/pgdata stop && rm -rf /tmp/pgdata
    ```
+
+---
+
+[← 22. Lua](22-lua.md) · [Index](README.md) · [24. FoundationDB →](24-foundationdb.md)

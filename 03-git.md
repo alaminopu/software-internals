@@ -284,3 +284,7 @@ offset), `.rev` 684 B (offset → position, for reverse lookups).
 4. `patch-delta.c`: the whole delta format decoder in about 80 lines.
 5. Try it yourself: `git cat-file -p HEAD`, `git cat-file -p HEAD^{tree}`,
    `git verify-pack -v .git/objects/pack/*.idx`.
+
+---
+
+[← 02. SQLite](02-sqlite.md) · [Index](README.md) · [04. TigerBeetle →](04-tigerbeetle-dst.md)

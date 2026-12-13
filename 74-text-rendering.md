@@ -26,7 +26,7 @@ than the 2.15.0 source, and the bundled library is built *without* `FT_CONFIG_OP
 variable TTFs from the `google/fonts` GitHub repo: Noto Sans Arabic, Noto Sans Devanagari and
 **Roboto Flex**. `apt install fonts-noto-core` (42 MB) failed while unpacking (the downloaded `.deb`
 vanished, probably cleaned by another agent's apt run), so I downloaded the single files instead.
-The machine is this orb: 1 shared vCPU, about 2 GB RAM shared with other agents, and no GPU. Times
+The test machine is a VM: 1 shared vCPU, about 2 GB RAM shared with other agents, and no GPU. Times
 are CPU time (`time.process_time`), median of 5 interleaved runs, and include Python call overhead
 (about 0.26 µs per HarfBuzz buffer). The GPU section therefore measures CPU-side proxies (atlas bytes,
 reconstruction error), not GPU frame times. Peak RSS of any experiment was 53 MB.
@@ -936,3 +936,7 @@ coverage atlases for UI text and SDF or curves for text in 3D scenes or under zo
       '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))); b=hb.Buffer(); b.add_str('office');
       b.guess_segment_properties(); hb.shape(f,b,{}); print([(i.codepoint,i.cluster) for i in b.glyph_infos])"
     ```
+
+---
+
+[← 73. Sandboxes](73-sandboxes.md) · [Index](README.md) · [75. Image formats →](75-image-formats.md)

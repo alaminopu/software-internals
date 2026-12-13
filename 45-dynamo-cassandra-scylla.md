@@ -14,7 +14,7 @@ dlcdn.apache.org) on OpenJDK 17.0.21, one node, `MAX_HEAP_SIZE=384M HEAP_NEWSIZE
 SSTables use the `nb-big` format); bundled `cqlsh`, `nodetool`, `sstabledump`, `sstablemetadata`; the
 **python cassandra-driver 3.30.1** (pip, in a venv) for timing; and a ~300-line Python 3.11 simulation of a
 6-node ring for the things one node cannot show (vnode balance, sloppy quorum, vector clocks, gossip, phi,
-Merkle trees). ScyllaDB itself was not run: it wants several GB of RAM and whole cores, and this orb has 1 CPU
+Merkle trees). ScyllaDB itself was not run: it wants several GB of RAM and whole cores, and this VM has 1 CPU
 and a 1.5 GB memory cap shared with other jobs. I cover it from source.
 
 Version note: the binary is 5.0.9, the source is trunk (the future 6.0). Trunk replaces gossip-driven
@@ -429,7 +429,7 @@ Warnings: Read 3 live rows and 2990 tombstone cells for query ... (see tombstone
 ```
 
 To return 3 rows, the replica stepped over 2,990 tombstones (about 41 ms of the 49 ms in "Merged data", on a
-busy 1-CPU orb). The warning fires at `tombstone_warn_threshold: 1000`; at `tombstone_failure_threshold:
+busy 1-CPU VM). The warning fires at `tombstone_warn_threshold: 1000`; at `tombstone_failure_threshold:
 100000` the query is aborted. This is why "a queue in Cassandra" is a known anti-pattern.
 
 Then compaction, before and after shortening the grace period:
@@ -684,7 +684,7 @@ not run Accord. For how a consensus-first database does multi-key transactions, 
 
 Cassandra's node is a classic JVM server: thread pools per stage (`Native-Transport-Requests`,
 `MutationStage`, `ReadStage` in the traces above), shared concurrent data structures, and a GC'd heap. On
-the orb, the 5.0.9 node with a 384 MB heap sat at **~490 MB RSS** and took **~40 s** to start (the first
+the VM, the 5.0.9 node with a 384 MB heap sat at **~490 MB RSS** and took **~40 s** to start (the first
 try was OOM-killed when other jobs also needed memory, until I turned off `-XX:+AlwaysPreTouch`). ScyllaDB
 keeps the data model, CQL, SSTable format, gossip, and repair, and replaces the node internals:
 
@@ -816,3 +816,7 @@ flowchart TD
     bin/nodetool compactionhistory; bin/nodetool gossipinfo
     kill $(cat /tmp/cass.pid)
     ```
+
+---
+
+[← 44. Spanner and CockroachDB](44-spanner-cockroachdb.md) · [Index](README.md) · [46. Bitcoin and Ethereum →](46-bitcoin-ethereum.md)

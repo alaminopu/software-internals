@@ -18,7 +18,7 @@ avx512icl). The flag keeps the 136 MB network out of the binary, so the engine l
 file and peak RSS stays at 264-271 MB instead of ~400 MB. I also made one instrumented avx2 build
 with counters added (section 5 and 6). Other tools: Python 3.11 for a port of Stockfish's magic
 number search and for a re-implementation of fishtest's LLR, a small C benchmark (gcc -O2), and
-`perf 6.1` with software events only. The machine is this orb: 1 vCPU (Xeon @ 2.6 GHz, Ice Lake
+`perf 6.1` with software events only. The test machine is a VM: 1 vCPU (Xeon @ 2.6 GHz, Ice Lake
 class: AVX-512, VNNI, VBMI2, BMI2), 2 GB RAM, shared with other agents. Load average went up to 6
 during some runs. Wall-clock numbers swing by 2-3x. I report the best of several interleaved runs
 and say where I used CPU time instead. Node counts are exact and repeatable on one thread.
@@ -817,3 +817,7 @@ Related notes: [34-cpu.md](34-cpu.md) (POPCNT/PEXT-class instructions, caches, S
 prediction), [52-llama-cpp.md](52-llama-cpp.md) (int8 quantized dot products, VNNI),
 [04-tigerbeetle-dst.md](04-tigerbeetle-dst.md) (a testing culture built on deterministic
 simulation instead of statistics), [35-allocators.md](35-allocators.md) (large pages and RSS).
+
+---
+
+[← 79. PyTorch](79-pytorch.md) · [Index](README.md) · [81. Emulators →](81-emulators.md)

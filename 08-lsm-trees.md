@@ -540,3 +540,7 @@ The larger triggers trade read amplification (more L0 files to check) for fewer 
      print(db.get_property(b'leveldb.stats').decode())"
    ls /tmp/t; cat /tmp/t/LOG
    ```
+
+---
+
+[← 07. Redis](07-redis.md) · [Index](README.md) · [09. Go runtime →](09-go-runtime.md)

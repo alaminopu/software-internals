@@ -4,7 +4,7 @@ Source read:
 - **glibc** `malloc/malloc.c` and `malloc/arena.c`, fetched as single files from the `bminor/glibc`
   GitHub mirror at master `04e750e75b` (2026-01-20; the newest commit touching `malloc.c` there is
   `c9188d3337`, 2026-01-15). I also fetched the same two files at tag `glibc-2.36`, because that is
-  the version that runs in this orb.
+  the version that runs in this VM.
 - **jemalloc** `jemalloc/jemalloc` at `afb801f` (2026-11-01): `src/{arena,tcache,extent,pac,pages,sz,decay}.c`,
   `src/arenas_management.c`, `include/jemalloc/internal/{sc,tcache,arena,pac,decay,cache_bin}.h`.
 - **mimalloc** `microsoft/mimalloc` at `dcd6f09` (2026-10-30, branch `main3`, `MI_MALLOC_VERSION 30601`
@@ -34,11 +34,11 @@ release. Google's own allocator then diverged from it (`docs/gperftools.md`: *"o
 implementation diverged from the code externally. This project eventually was adopted by the
 community as gperftools"*). gperftools has **per-thread** caches and the old page heap. It has no
 rseq per-CPU caches and no hugepage-aware back end. Building google/tcmalloc needs Bazel and
-Abseil, which is too big for this orb. So the per-CPU and hugepage parts are from source and docs
+Abseil, which is too big for this VM. So the per-CPU and hugepage parts are from source and docs
 only, and every tcmalloc number below is the older design.
 
 Other tools: `strace 6.1`, `/usr/bin/time -v`, `python3 3.11.6`, `sqlite3 3.40.1`. The machine is this
-orb: **1 vCPU** (Intel Xeon @ 2.60 GHz, KVM guest), Linux 6.1.158, about 2 GB RAM, THP set to
+VM: **1 vCPU** (Intel Xeon @ 2.60 GHz, KVM guest), Linux 6.1.158, about 2 GB RAM, THP set to
 `madvise`. Other jobs share the host. Timings are best-of-N, and I ran each one at least 3 times. In
 noisy periods the same binary ran 2–3× slower, so compare numbers only within one table. Only one
 CPU means two threads never run at the same time (section 6).
@@ -369,7 +369,7 @@ bin 1 size 16 nregs 256 slab 4096    bin 4 size 64 nregs 64 slab 4096
 bin 3 size 48 nregs 256 slab 12288   bin 7 size 112 nregs 256 slab 28672
 ```
 
-One arena, because this orb has one CPU. A 64-byte slab is one page holding 64 objects, so the
+One arena, because this VM has one CPU. A 64-byte slab is one page holding 64 objects, so the
 64-byte tcache holds 64 << 1 = **128** objects. The chart in section 2 shows exactly that step:
 jemalloc costs 3.8 ns per pair with 120 or 128 blocks live, and **7.5 ns with 136** (an earlier run
 gave 3.6 → 7.0). From 136 on, every round trip flushes to the arena bin and refills from it under
@@ -815,3 +815,7 @@ timing, not from "leaks".
        -fvisibility=hidden -ftls-model=initial-exec -I mimalloc/include mimalloc/src/static.c \
        -o libmimalloc3.so -lpthread
    ```
+
+---
+
+[← 34. The CPU](34-cpu.md) · [Index](README.md) · [36. xv6 →](36-xv6.md)

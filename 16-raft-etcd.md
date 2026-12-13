@@ -5,7 +5,7 @@ Source read: `etcd-io/raft` at `c51f010` (2026-10-23) and `etcd-io/etcd` at `4b0
 etcd `main` pins `go.etcd.io/raft/v3 v3.7.0` (`server/go.mod:30`); raft `main` is a little
 newer, so a few line numbers may differ from what the release binary runs.
 Experiments: the prebuilt **etcd v3.7.3** release (`etcd`, `etcdctl`; Go 1.26.10,
-linux-amd64) on the orb (1 CPU, ext4). Three members on `127.0.0.1` ports `12379/22379/32379`
+linux-amd64) on the VM (1 CPU, ext4). Three members on `127.0.0.1` ports `12379/22379/32379`
 with the default 100 ms heartbeat and 1000 ms election timeout. I killed the leader five
 times, wrote keys, watched from old revisions, compacted, forced Raft snapshots with
 `--snapshot-count 200`, added and promoted a learner, and timed 400 puts and reads per case
@@ -587,7 +587,7 @@ Forwarding to the leader added nothing measurable here, because the forward is a
 call; on a real network it adds a round trip. The p90 and p99 values swing a lot from run to
 run on this shared machine, so read only the medians as a comparison. I did not run
 `etcdctl check perf`: its smallest load (`s`) runs 50 clients for 60 s
-(`etcdctl/ctlv3/command/check.go:55-58`), too heavy for this shared 1-CPU orb.
+(`etcdctl/ctlv3/command/check.go:55-58`), too heavy for this shared 1-CPU VM.
 
 ## 7. etcd on top: MVCC, revisions, compaction, watch
 
@@ -749,3 +749,7 @@ Kubernetes docs, not checked in code here).
    - `etcdctl member add sN --learner ...`, `member promote <id>`
    - start members with `--snapshot-count 200 --snapshot-catchup-entries 50` to see
      `MsgSnap` catch-up after stopping one member
+
+---
+
+[← 15. Containers](15-containers.md) · [Index](README.md) · [17. Kafka →](17-kafka.md)

@@ -3,7 +3,7 @@
 Source read: `tigerbeetle/tigerbeetle` at `0450c32` (2026-10-14), mainly `src/vopr.zig`,
 `src/testing/`, `docs/ARCHITECTURE.md` and `docs/internals/vopr.md`.
 Experiments: built the simulator (`./zig/zig build vopr:build`, Debug mode, Zig 0.16) and
-ran 9 seeds on a 1-CPU orb.
+ran 9 seeds on a 1-CPU VM.
 
 ## What it is
 
@@ -285,3 +285,7 @@ thread timing.
 3. `src/testing/storage.zig` header comment: which disk faults are allowed, and why.
 4. `src/testing/cluster/state_checker.zig`: how correctness is defined.
 5. Try it: `./zig/zig build vopr -- 8`. In the browser: <https://sim.tigerbeetle.com>.
+
+---
+
+[← 03. Git](03-git.md) · [Index](README.md) · [05. V8 →](05-v8.md)

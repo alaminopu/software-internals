@@ -11,7 +11,7 @@ against the release `.sha256` files). I did not install them system-wide. I unpa
 logs in `/tmp`, `configure new single ssd`. Clients: `fdbcli` 7.3.77 and the Python binding
 `foundationdb==7.3.79` from pip (API version 730) on Python 3.11. I also ran the release
 `fdbserver -r simulation` on a small test file, and compiled the 7.3.77 actor compiler with Mono
-6.8 (`mono-mcs` from apt, purged afterwards) to look at its output. The orb has 1 CPU shared with other
+6.8 (`mono-mcs` from apt, purged afterwards) to look at its output. The VM has 1 CPU shared with other
 jobs, so throughput numbers are noisy. The binary I ran (7.3) is older than the source I read (8.0
 `main`). The architecture is the same. The source layout and the actor syntax differ, and I say where.
 
@@ -300,7 +300,7 @@ round trip, one resolver call and one log fsync are shared by the whole batch.
 
 ```mermaid
 xychart-beta
-    title "Commits per second vs commits in flight (run 2), 1-CPU orb"
+    title "Commits per second vs commits in flight (run 2), 1-CPU VM"
     x-axis ["1 in flight", "10 in flight", "100 in flight"]
     y-axis "commits per second" 0 --> 25000
     bar [675, 4903, 23519]
@@ -744,7 +744,7 @@ time skips idle periods (the docs say "about a 10-1 factor" for typical tests). 
 because of my undersized test file, not because of an FDB bug: with `-b on` the simulator
 randomizes the cluster layout too. (An earlier run of the stock `tests/fast/CycleTest.toml` with
 seed 12345 hit 633 MB RSS and failed a *performance* check, `Reason="Rate below desired rate"`,
-not a correctness check. On a shared 1-CPU orb that is not surprising.)
+not a correctness check. On a shared 1-CPU VM that is not surprising.)
 
 What happened inside the seed 777 run, counted from its trace file:
 
@@ -888,3 +888,7 @@ LD_LIBRARY_PATH=$R/usr/lib python -c 'import fdb; fdb.api_version(730); db=fdb.o
 $R/usr/sbin/fdbserver -r simulation -f SmallCycle.toml -s 777 -b on
 grep -c 'Type="BuggifySection"' trace.*.xml
 ```
+
+---
+
+[← 23. PostgreSQL](23-postgresql.md) · [Index](README.md) · [25. Copy-on-write filesystems →](25-cow-filesystems.md)

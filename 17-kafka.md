@@ -5,7 +5,7 @@ Source read: `apache/kafka` at `6c3a595` (2026-11-03), `trunk`. Blobless sparse 
 `metadata/` and `raft/`.
 Experiments: **Kafka 4.4.0** (`kafka_2.13-4.4.0.tgz` from downloads.apache.org) on
 **OpenJDK 17.0.21** (Debian apt `openjdk-17-jre-headless`). One KRaft node in combined
-`broker,controller` mode, heap `-Xmx384m -Xms384m`, data in `/tmp`. The orb has 1 CPU
+`broker,controller` mode, heap `-Xmx384m -Xms384m`, data in `/tmp`. The VM has 1 CPU
 shared with other agents, so every throughput number here is noisy. Medians of 3 runs are
 given where it matters. `strace` from apt.
 
@@ -478,7 +478,7 @@ and the follower truncates to that point (`Partition.scala:1292-1395`, `Abstract
 
 With one broker, the ISR is always `[1]`, so there are no ISR changes to watch. I did not
 start a second broker because a second JVM would have needed about 500 MB more RAM on a shared
-2 GB orb. The ISR and HW part above is from the source only. I could watch the leader epoch:
+2 GB VM. The ISR and HW part above is from the source only. I could watch the leader epoch:
 
 ```
 $ cat t-0/leader-epoch-checkpoint      # before (after retention moved the start, section 7)
@@ -722,7 +722,7 @@ for a minute. The 2,079 records in the active segment were not touched.
   test) keeps indexes tiny and in RAM. The search starts in a "warm" tail section so recent
   lookups touch only hot pages.
 - **Batching everywhere.** Bigger producer batches gave 4× the throughput and *lower* latency
-  on this overloaded orb (40k → 159k records/s, p50 1.5 s → 7 ms).
+  on this overloaded VM (40k → 159k records/s, p50 1.5 s → 7 ms).
 - **Replication = fetching.** Followers are consumers with `LOG_END` isolation. The HW and ISR
   come from fetch offsets, and leader epochs stamped into batch headers decide truncation.
   Durability comes from replicas, not fsync (the flush interval defaults to `Long.MAX_VALUE`).
@@ -771,3 +771,7 @@ for a minute. The 2,079 records in the active segment were not touched.
    sudo strace -f -p $(pgrep -f kafka.Kafka) -e trace=sendfile
    bin/kafka-dump-log.sh --cluster-metadata-decoder --files /tmp/data/__cluster_metadata-0/*.log
    ```
+
+---
+
+[← 16. Raft and etcd](16-raft-etcd.md) · [Index](README.md) · [18. Proxies →](18-proxies-nginx-envoy-quic.md)

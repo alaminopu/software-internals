@@ -19,7 +19,7 @@ Experiments: Debian's **GHC 9.0.2** (`apt install ghc`, base-4.15, 776 MB instal
 Debian packages `libghc-vector-dev` 0.12.3.1 and `libghc-ghc-events-dev` 0.17.0.3. **The binary is
 about five years older than the source I read**, and I say so where it matters (default nursery
 size, the strictness of `sum`, the strictness-signature syntax). All programs were built with
-`ghc -O0` or `-O2` and run on this orb: 1 vCPU shared with other agents (load average 6–7 during
+`ghc -O0` or `-O2` and run on this VM: 1 vCPU shared with other agents (load average 6–7 during
 the GC runs), so I report CPU time from `+RTS -s` where I can. Elapsed times are 2–8× higher than
 CPU time and should be read as noise.
 
@@ -346,7 +346,7 @@ from `/usr/bin/time`.
   gone too, thanks to fusion (section 5).
 
 A surprise while setting up the fusion experiment: at `-O0`, plain `sum [1..10⁶]` on GHC 9.0.2
-also leaked (92 MB max residency, 185 MB RSS). My first attempt at 10⁷ was killed by the orb's
+also leaked (92 MB max residency, 185 MB RSS). My first attempt at 10⁷ was killed by the VM's
 OOM policy. The current source defines `sum = foldl' (+) 0` (`GHC/Internal/List.hs:500`), so this
 leak is fixed in newer GHCs. From memory, the change came with base-4.16 / GHC 9.2. I have not
 checked the exact version.
@@ -517,7 +517,7 @@ calls C `usleep(500000)`. Separately, 10⁶ calls to C `abs`, 3 runs:
 | `foreign import ccall safe` | 202–223 | **341** |
 
 A safe call costs about 200 ns more (release and re-acquire the capability). In return, the
-rest of the program keeps running. (341 instead of about 500 ticks is the loaded orb and the
+rest of the program keeps running. (341 instead of about 500 ticks is the loaded VM and the
 1 ms timer resolution.)
 
 ### Experiment: memory and spawn time per thread
@@ -537,7 +537,7 @@ blocking-queue entry (an inference, I did not print sizes). The spawn time grows
 blocked threads are heap objects: every GC copies all their stacks again. With the default 1 MB
 nursery, 100k threads took 8.5 µs each. With `-A64m`, 2.4 µs. The RSS is more than twice the live
 data, because the copying collector needs a to-space as large as what it copies (section 8).
-1M threads would need about 1 GB live, which does not fit on this orb.
+1M threads would need about 1 GB live, which does not fit on this VM.
 
 Against the same experiment in the other notes:
 
@@ -672,13 +672,13 @@ and its maxima were 2–7× higher. I left it out of the table and mention it be
 
 - The non-moving collector cuts the **major pause CPU about 25×** (35 ms → 1.4 ms) and the worst
   wall-clock pause about 6×. The work is not gone: about 1.3–1.6 s of marking runs on a separate
-  thread. On this 1-CPU orb that thread competes with the program, so total CPU rises by about
+  thread. On this 1-CPU VM that thread competes with the program, so total CPU rises by about
   45%.
 - Young collections get slower with non-moving (0.85 → 1.3 s), because promoting objects into the
   segment allocator costs more than bump-copying.
 - Memory is the other price. RSS went from 177 MB to about 210–250 MB in an earlier, larger run,
   because segments fragment and are only freed after sweeping. That run (200k keys) brought the
-  shared orb down to 47 MB of free memory, so I shrank the workload.
+  shared VM down to 47 MB of free memory, so I shrank the workload.
 - Run 2 (noisy): copying max 568 ms, non-moving max 472 ms, with only 0.035 s of major-GC CPU.
   The wall-clock maximum then measures the machine, not the collector. The CPU columns stayed
   stable in all three runs.
@@ -724,3 +724,7 @@ nursery in front of it.
    2005.
 9. `rts/sm/GC.c` (`GarbageCollect`, line 282), `rts/sm/Evac.c`, then the long Note at the top of
    `rts/sm/NonMoving.c`.
+
+---
+
+[← 76. GPUs](76-gpus.md) · [Index](README.md) · [78. React →](78-react.md)

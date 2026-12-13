@@ -21,7 +21,7 @@ Experiments: the **torch 2.15.0+cpu** wheel from `download.pytorch.org/whl/cpu`,
 and CPython 3.11.6 in a venv. Its build reports MKL 2024.2, oneDNN v3.13.3 and an OpenMP backend
 with 1 thread. The wheel was built from an earlier commit than the source I read. Line numbers
 refer to the source, and measured behaviour comes from the wheel. For Inductor, the system gcc
-12.2 compiled the generated C++. The machine is this orb: 1 vCPU (Xeon, Ice Lake class,
+12.2 compiled the generated C++. The test machine is a VM: 1 vCPU (Xeon, Ice Lake class,
 AVX-512), 2 GB RAM shared with other agents, no GPU, and no hardware performance counters.
 Timings are best (or median) of 5–9 interleaved runs, and they still move by 2x when a neighbour
 is busy. Memory was the tight constraint: a Python process with Dynamo and Inductor imported
@@ -1079,3 +1079,7 @@ of Python per node are what matter there.
 9. `torch/_inductor/graph.py` (`GraphLowering`) and `codegen/cpp.py` (`CppKernel`,
    `CppVecKernel`, `WorkSharing`). Read them together with `TORCH_LOGS=output_code,aot_graphs`
    output from a small function.
+
+---
+
+[← 78. React](78-react.md) · [Index](README.md) · [80. Stockfish →](80-stockfish.md)

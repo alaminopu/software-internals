@@ -11,7 +11,7 @@ Advanced Video Compression Standard*. Where I rely on them rather than code, I s
 
 Experiments: Debian bookworm's **ffmpeg 5.1.9** (libavcodec 59.37.100), with **libx264 0.164.3095**,
 **libx265 3.5**, **SVT-AV1 1.4.1**, **libaom 3.6.0** and **dav1d 1.0.0** (all already installed in the
-orb). I also used **PyAV 18.1.0** (pip, in a venv; it bundles its own libavcodec 62.28) to read motion
+VM). I also used **PyAV 18.1.0** (pip, in a venv; it bundles its own libavcodec 62.28) to read motion
 vectors, and `perf` with the `libavcodec59-dbgsym` package (added temporarily from `debian-debug`,
 removed afterwards) for symbol names. The test clip is **Big Buck Bunny, 720p, 10 s**
 (CC-BY Blender Foundation; the `Big_Buck_Bunny_720_10s_5MB.mp4` file from test-videos.co.uk). It is
@@ -20,7 +20,7 @@ H.264 High profile, 300 frames at 30 fps, 4.0 Mb/s. I decoded it once to a raw `
 Caveat: the "original" is itself a lossy H.264 decode, so its artifacts count as content.
 **Version gap:** the source I read is about 3.5 years and three major versions newer than the binary
 I ran. The H.264 decoder core has barely changed. The `ffmpeg` command-line tool changed a lot
-(see section 1). The orb has **1 vCPU** shared with other jobs (one was compiling llama.cpp during
+(see section 1). The VM has **1 vCPU** shared with other jobs (one was compiling llama.cpp during
 my runs), so I report **CPU time** (user+sys from `/usr/bin/time`, or `-benchmark` utime, best of
 3 for decodes), not wall time. CPU times still moved by about ±12% between repeats.
 
@@ -813,3 +813,7 @@ composite the decoded frames as their own layer
    ffmpeg -i ref.y4m -c:v libx264 -preset veryslow -crf 23 out.mp4
    ffmpeg -i out.mp4 -i ref.y4m -lavfi "[0][1]psnr" -f null -
    ```
+
+---
+
+[← 50. TeX](50-tex.md) · [Index](README.md) · [52. llama.cpp →](52-llama-cpp.md)

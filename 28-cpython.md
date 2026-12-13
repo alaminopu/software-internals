@@ -19,9 +19,9 @@ Experiments: prebuilt **python-build-standalone** interpreters, installed with *
 - **3.14.7t**, the free-threaded build (`--disable-gil`). It has no JIT.
 - **3.14.4**, the last release with the incremental GC (section 4 explains why).
 - **3.15.0rc2**, built the same way as 3.14.7.
-- The orb's own **3.11.6** (`/usr/local/bin/python3.11`, gcc 12.2) as an older baseline.
+- The VM's own **3.11.6** (`/usr/local/bin/python3.11`, gcc 12.2) as an older baseline.
 
-The orb has 1 CPU, and other agents were using it at the same time (load average 1.8). So I
+The VM has 1 CPU, and other agents were using it at the same time (load average 1.8). So I
 report **CPU time** (`time.process_time()`) and use the best of 3–7 runs. Wall-clock numbers varied by up
 to 3× between runs and I don't use them.
 
@@ -919,3 +919,7 @@ same `bytecodes.c` definitions that tier 1 uses.
     PYTHON_JIT=1 python3.15 -c 'import sys; print(sys._jit.is_enabled())'
     python3.14t -c 'import sys; print(sys._is_gil_enabled())'    # False
     ```
+
+---
+
+[← 27. CRDTs](27-crdts.md) · [Index](README.md) · [29. JVM HotSpot →](29-jvm-hotspot.md)

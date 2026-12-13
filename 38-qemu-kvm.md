@@ -8,11 +8,11 @@ Source read: `qemu/qemu` (GitLab `qemu-project/qemu`) at `99e6fa0` (2026-11-03, 
 Experiments: Debian 12 packages **QEMU 7.2.22** (`qemu-system-x86`, `qemu-user`; 43 MB and
 99 MB installed), gcc 12.2, a Debian **6.1.0-54-cloud-amd64** kernel taken from its `.deb`
 (26.6 MB download, not installed) with a busybox initramfs, a 29-instruction bare-metal
-multiboot program, and a statically linked C loop. **There is no `/dev/kvm` in this orb**, so
+multiboot program, and a statically linked C loop. **There is no `/dev/kvm` in this VM**, so
 every guest here ran under QEMU's software CPU, TCG. The KVM program in section 2 compiles but
 can't run. Version gap: the source is QEMU 11.1, the binary is 7.2. The `-d` log formats and
 the `info jit` monitor command are the same in both. One difference: the x86-64 TCG backend
-directory was renamed from `tcg/i386` (7.2) to `tcg/x86_64` (source). The orb has 1 vCPU shared
+directory was renamed from `tcg/i386` (7.2) to `tcg/x86_64` (source). The VM has 1 vCPU shared
 with other jobs. Timings are interleaved runs, and I give the range.
 
 ## What it is
@@ -28,7 +28,7 @@ Two jobs have to be done:
 2. **Pretend to be the devices.** The guest kernel writes to a "disk controller" register. Some
    program must notice that, read the request out of guest memory, do the I/O, and raise an
    interrupt. That program is the **device model**, or **VMM** (virtual machine monitor).
-   QEMU is the classic one, with hundreds of devices. Firecracker (the VMM under this orb,
+   QEMU is the classic one, with hundreds of devices. Firecracker (the VMM under this VM,
    see [15-containers.md](15-containers.md)) is a minimal one with about five devices.
 
 So "QEMU/KVM" splits the work. **KVM** is a Linux kernel module: it owns the CPU and memory
@@ -62,7 +62,7 @@ flowchart TD
     guest -. "without KVM, TCG translates the guest code" .-> tcg
 ```
 
-### This orb can't run KVM, and it is itself a KVM guest
+### This VM can't run KVM, and it is itself a KVM guest
 
 ```
 $ ls -l /dev/kvm
@@ -828,7 +828,7 @@ xychart-beta
   a `tb_lookup` hash probe, and jumps back in. `-d exec,nochain` on 100,000 iterations logged
   100,007 executed TBs inside `main`, so one loop iteration is one TB. That puts the
   round trip through the C dispatcher at about **8 ns** per TB.
-- An earlier set of runs, while the orb was busier, gave 4.9–5.4 ns native, 7.6–8.0 ns
+- An earlier set of runs, while the VM was busier, gave 4.9–5.4 ns native, 7.6–8.0 ns
   chained and 31–36 ns nochain. The absolute numbers moved by 3×, but the ratios were about
   the same (1.5× and 4.3×).
 - Startup: `qemu-x86_64 ./loop 1` took 0.01 s and 13.9 MB max RSS, against 0.7 MB native.
@@ -930,7 +930,7 @@ user mode is fast.
 |---|---|---|
 | bare-metal multiboot "hello", 0 loop iterations | `-M pc` (SeaBIOS → multiboot loader) | 0.09–0.23 s wall, 55 MB max RSS, exit code 33 from `isa-debug-exit` |
 | same, 100 M loop iterations | `-M pc` | 0.29–0.42 s wall |
-| Debian 6.1 kernel + 0.9 MB busybox initramfs, 256 MB, virtio-blk/net/rng | `-M pc` | `init` starts at guest uptime **2.6–3.1 s** (4.7 s once while the orb was busy). The whole run including module loading, the tests and poweroff took **6.7–7.6 s** wall, 215–229 MB max RSS |
+| Debian 6.1 kernel + 0.9 MB busybox initramfs, 256 MB, virtio-blk/net/rng | `-M pc` | `init` starts at guest uptime **2.6–3.1 s** (4.7 s once while the VM was busy). The whole run including module loading, the tests and poweroff took **6.7–7.6 s** wall, 215–229 MB max RSS |
 | same kernel | `-M microvm` (no PCI, virtio-mmio only) | no console output within 80 s, killed. I didn't debug it. The likely cause (a guess) is that the stock kernel has `VIRTIO_MMIO=m` and needs ACPI or command-line device discovery |
 
 Even with no KVM, a full Linux kernel reaches user space in about 3 s of guest time under
@@ -965,7 +965,7 @@ A VM gives the guest a whole virtual machine, and the hardware enforces the boun
 gives it a single linear memory, and the compiler enforces the boundary. Both rest on the same
 idea: the guest only addresses memory through a translation it doesn't control (EPT tables in
 one case, base + bounds-checked offset in the other). TCG is the odd one out. It is the
-slowest, but it is the only one that runs an ARM or RISC-V kernel on this x86 orb.
+slowest, but it is the only one that runs an ARM or RISC-V kernel on this x86 VM.
 
 ## Things that make QEMU and KVM special
 
@@ -995,7 +995,7 @@ slowest, but it is the only one that runs an ARM or RISC-V kernel on this x86 or
   about 3 s.
 - **One process, many machines.** The same QEMU binary is the device model for KVM, Xen and
   HVF, and a complete emulator for many architectures through TCG. Just the Debian
-  `qemu-system-x86` and `qemu-system-misc` packages in this orb install 22 `qemu-system-*`
+  `qemu-system-x86` and `qemu-system-misc` packages in this VM install 22 `qemu-system-*`
   binaries, and `qemu-user` installs 35 user-mode `qemu-*` binaries.
 
 ## Where to start reading
@@ -1037,3 +1037,7 @@ slowest, but it is the only one that runs an ARM or RISC-V kernel on this x86 or
    # watch the virtqueue from QEMU's side:
    qemu-system-x86_64 ... -trace 'virtio_blk_*' -trace virtqueue_pop -D trace.log
    ```
+
+---
+
+[← 37. seL4](37-sel4.md) · [Index](README.md) · [39. WireGuard →](39-wireguard.md)

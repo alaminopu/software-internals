@@ -1,7 +1,7 @@
 # LuaJIT: an assembly interpreter and a tracing JIT
 
 Source read: `LuaJIT/LuaJIT` branch `v2.1` at `ea9eb7e` (2026-10-30), a shallow clone in
-`/home/user/workspace/luajit`. Main files: `src/vm_x64.dasc`, `src/lj_obj.h`, `src/lj_dispatch.{c,h}`,
+`workspace/luajit`. Main files: `src/vm_x64.dasc`, `src/lj_obj.h`, `src/lj_dispatch.{c,h}`,
 `src/lj_jit.h`, `src/lj_trace.c`, `src/lj_record.c`, `src/lj_ir.h`, `src/lj_opt_{fold,loop,sink,dce}.c`,
 `src/lj_snap.c`, `src/lj_asm.c`, `src/lj_asm_x86.h`, `src/lj_crecord.c`, `src/lj_cconv.c`, `src/lj_gc.c`,
 `src/jit/dump.lua`.
@@ -10,7 +10,7 @@ default GC64 mode). It reports itself as `LuaJIT 2.1.1793383622` (the v2.1 branc
 version number is a commit timestamp) with `jit.status()` = `true SSE3 SSE4.1 BMI2 fold cse dce fwd dse
 narrow loop abc sink fuse`. For comparison: **PUC Lua 5.4.4** from apt (`lua5.4 5.4.4-3+deb12u1`).
 Note [22-lua.md](22-lua.md) read Lua **5.5.1**, so where I compare against "Lua" in numbers it is 5.4.4.
-The orb has 1 vCPU (`Intel Xeon @ 2.60GHz`) shared with other jobs. Timings are best of 3 inside one
+The VM has 1 vCPU (`Intel Xeon @ 2.60GHz`) shared with other jobs. Timings are best of 3 inside one
 process, repeated twice. Numbers move by 10-20% between runs, the ratios do not.
 
 ## What it is
@@ -977,3 +977,7 @@ xychart-beta
    src/luajit -jp=v -e 'local s=0 for i=1,1e7 do local f=function() return i end s=s+f() end'   # VM-state profile
    src/luajit -O-sink -jdump=im yourloop.lua                           # compare IR with and without sinking
    ```
+
+---
+
+[← 31. WebAssembly and Wasmtime](31-wasmtime.md) · [Index](README.md) · [33. Tokio →](33-tokio.md)

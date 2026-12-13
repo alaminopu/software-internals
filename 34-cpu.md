@@ -11,7 +11,7 @@ instruction pages (ADDSD, MULSD, DIV r64).
 Experiments: about a dozen small C programs, built with **gcc 12.2.0** (Debian) at `-O2` (with other
 flags where I say so). Each prints the CPU model first, pins itself to CPU 0, and keeps the best
 (or median) of many repeats. Timing uses `clock_gettime(CLOCK_MONOTONIC)` (vDSO) and `rdtsc`.
-The machine is this orb: a **1-vCPU KVM guest** (Firecracker, `virtio_mmio` devices on the kernel
+The test machine is a VM: a **1-vCPU KVM guest** (Firecracker, `virtio_mmio` devices on the kernel
 command line), guest kernel **6.1.158**, about 2 GB RAM, and other jobs share the host. **perf 6.1**
 is installed, but `perf stat -e cycles,instructions` prints `<not supported>`. The guest has no
 PMU (`/sys/bus/event_source/devices` lists only `breakpoint msr software tracepoint uprobe`), so
@@ -654,7 +654,7 @@ sequenceDiagram
 ```
 
 - **`getppid` costs 94–98 ns here, against the ~89 ns (87–94 ns host, 85–89 ns runc) measured in
-  [15-containers.md](15-containers.md)** on an orb at an earlier date. Same order, within run-to-run
+  [15-containers.md](15-containers.md)** on a VM at an earlier date. Same order, within run-to-run
   and host-to-host variation, so I wouldn't read a trend from it.
 - **The BHB clearing loop alone is about a quarter of it.** My user-space copy of `clear_bhb_loop`
   (same 5 × 5 call and jump shape, without the alignment `.skip`s) takes 25 ns. If the kernel's
@@ -727,3 +727,7 @@ sequenceDiagram
    to the next line in each, then time `for (i = 0; i < steps; i++) p = *(char **)p;` for `n` from
    64 up to 2 million lines. Run it once with `madvise(MADV_NOHUGEPAGE)` and once with
    `MADV_HUGEPAGE`. Time an `add %reg,%reg` chain next to every test, because the clock moves.
+
+---
+
+[← 33. Tokio](33-tokio.md) · [Index](README.md) · [35. Memory allocators →](35-allocators.md)

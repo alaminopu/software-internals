@@ -14,12 +14,12 @@ or adopted RMSNorm, SwiGLU, RoPE, and, in Llama 2 70B, grouped-query attention.
 Experiments: I built that same commit CPU-only (`cmake -DGGML_NATIVE=ON -DLLAMA_CURL=OFF
 -DLLAMA_BUILD_SERVER=OFF`, gcc 12.2, `make -j1` with only `llama-bench llama-completion
 llama-quantize llama-perplexity llama-tokenize llama-gguf`). The build took 18 min 32 s of wall
-time but only 6 min 45 s of CPU time, because the orb was shared. The model is
+time but only 6 min 45 s of CPU time, because the VM was shared. The model is
 **SmolLM2-135M-Instruct** in F16 GGUF from `bartowski/SmolLM2-135M-Instruct-GGUF` (271 MB), plus its
 `.imatrix`. I quantized it myself to Q8_0, Q4_K_M, Q4_0, Q4_0+imatrix and IQ4_NL+imatrix. Other
 tools: Python 3.11 `struct` for a GGUF parser, numpy 2.4.6 in a venv for Q4_0, `perf 6.1` with
 software events only (`cpu-clock`; no hardware counters in this VM), and a small AVX-512 C
-bandwidth probe. The machine is this orb: 1 vCPU (Xeon, Ice Lake class, AVX-512 + VNNI,
+bandwidth probe. The test machine is a VM: 1 vCPU (Xeon, Ice Lake class, AVX-512 + VNNI,
 48 KiB L1d, 1.3 MiB L2, 54 MiB L3), 2 GB RAM, shared with other agents. Speeds swing by 3-5x
 when a neighbour runs. I report runs from quiet windows and also show one noisy run.
 
@@ -258,7 +258,7 @@ sequenceDiagram
     Note over T0,T1: ggml_barrier, then node k+1 (e.g. RMS_NORM, rows ith, ith+nth ...)
 ```
 
-On this 1-vCPU orb `nth = 1`, so all of this collapses to one thread walking the graph. All my
+On this 1-vCPU VM `nth = 1`, so all of this collapses to one thread walking the graph. All my
 speed numbers are single-thread (`-t 1`). The barrier cost (a spin on an atomic, see
 [34-cpu.md](34-cpu.md) section 6) only shows up with several cores.
 
@@ -480,7 +480,7 @@ sumf = hsum_float_8(acc);
 `mul_sum_i8_pairs_float` (`:122-133`) works around the fact that x86's byte multiply
 `_mm256_maddubs_epi16` needs one *unsigned* operand. It takes `|x|` with `_mm256_sign_epi8(x, x)`
 and moves x's sign onto y with `_mm256_sign_epi8(y, x)`. On CPUs with AVX-512 VNNI, like
-this orb, the multiply-and-add becomes one `_mm256_dpbusd_epi32` (`:106-109`). Q4_K's kernel
+this VM, the multiply-and-add becomes one `_mm256_dpbusd_epi32` (`:106-109`). Q4_K's kernel
 (`:2102-2181`) is the same idea with one extra trick. Q8_K blocks carry `bsums`, the sums of
 each group of 16 activations. The `min * sum(activations)` term is then computed once per
 sub-block (`acc_m`), not once per weight.
@@ -900,3 +900,7 @@ salad. Filters, not temperature, are what keep output sane.
 Related notes: [34-cpu.md](34-cpu.md) (memory bandwidth, caches, SIMD), [35-allocators.md](35-allocators.md)
 (mmap vs heap memory, RSS), [51-ffmpeg-video.md](51-ffmpeg-video.md) (another hand-tuned SIMD
 codebase, with per-ISA kernels selected at runtime).
+
+---
+
+[← 51. FFmpeg and video compression](51-ffmpeg-video.md) · [Index](README.md) · [53. Linkers and loaders →](53-linkers-loaders.md)

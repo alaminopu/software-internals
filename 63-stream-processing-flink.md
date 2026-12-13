@@ -36,7 +36,7 @@ those jars. It runs every job in an in-JVM **MiniCluster** (`StreamExecutionEnvi
 `Configuration`), with `-Xmx256m -XX:MaxDirectMemorySize=160m -XX:+UseSerialGC`, 48 MB managed
 memory and 32 MB network memory. Metrics came from the MiniCluster REST API on port 18081, polled
 every 0.5 s, and from `CheckpointCoordinator` INFO log lines. A 111-line Python script (`cl_sim.py`)
-simulates barrier alignment. The machine is this orb: 1 vCPU and 2 GB RAM, shared with other
+simulates barrier alignment. The test machine is a VM: 1 vCPU and 2 GB RAM, shared with other
 agents. The load average was 0.5–8 during the runs, and I give it next to the timing tables. Peak RSS of
 the Flink JVM was 209–350 MB. Timings are single runs unless I say otherwise, so treat
 milliseconds as rough. The counts (records, late events, duplicates) are exact.
@@ -404,7 +404,7 @@ work** (a memtable flush and the hard links), and the asynchronous upload of a f
 cheap. RocksDB's files are about 23% smaller than the heap's serialized form. I infer this is
 block compression, but did not check the options. Incremental checkpoints uploaded only about 20–26% of the
 state each time. Its "total size" grows and then shrinks (1.79 MB at ck 8, then 1.18 MB at ck 9), as compaction
-replaces SSTs. With this little state, durations are dominated by this shared orb's scheduling,
+replaces SSTs. With this little state, durations are dominated by this shared VM's scheduling,
 not by the backend. Do not read the medians as a backend speed comparison.
 
 ## 4. Checkpoints: asynchronous barrier snapshots
@@ -748,7 +748,7 @@ is the textbook picture: the busy task is the bottleneck, and every task upstrea
 "backpressured". All exclusive and floating credits of the slow task were in use. Its input queue
 held 196 KB, about 6 full 32 KB buffers, and the `map` output queue held another 311 KB. Debloating
 cut both by about 5x (to 39 KB and 66 KB), with a buffer size of about 19 KB. Throughput did not
-change measurably (3.2–3.6 k records/s; the run-to-run noise on this orb is larger than the gap).
+change measurably (3.2–3.6 k records/s; the run-to-run noise on this VM is larger than the gap).
 
 ## 7. Unaligned checkpoints
 
@@ -917,3 +917,7 @@ or run them for this note.
 9. `runtime/io/network/partition/consumer/RemoteInputChannel.java` (`notifyBufferAvailable`
    `:640`, `onSenderBacklog` `:774`), `netty/CreditBasedSequenceNumberingViewReader.java`,
    `runtime/throughput/BufferDebloater.java`.
+
+---
+
+[← 62. Compression](62-compression.md) · [Index](README.md) · [64. Temporal →](64-durable-execution-temporal.md)

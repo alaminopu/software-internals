@@ -3,7 +3,7 @@
 Source read: `torvalds/linux` at `6628e7d` (2026-11-01, version 7.4-rc1; sparse: `fs/btrfs`,
 `fs/ext4`, `fs/jbd2`, `include/uapi/linux/btrfs_tree.h`, `include/linux/jbd2.h`) and
 `openzfs/zfs` at `3028351` (2026-11-02, `META` says 2.4.99; sparse: `module/zfs`, `include/sys`).
-Experiments: the orb's own kernel (6.1.158) is built with `# CONFIG_BTRFS_FS is not set` and has
+Experiments: the VM's own kernel (6.1.158) is built with `# CONFIG_BTRFS_FS is not set` and has
 no loadable modules, so I ran **User-mode Linux** instead: Debian's `user-mode-linux` package
 (kernel **6.1.176**, built with `CONFIG_BTRFS_FS=y`). It runs as an ordinary process, with the
 host root as its root filesystem (hostfs). Its block devices (`ubda`, `ubdb`, `ubdc`) were three
@@ -14,7 +14,7 @@ ZFS: `zfsutils-linux` has no install candidate in this apt setup, and it needs a
 (DKMS) that this kernel could not load anyway. So the ZFS sections are mostly source reading. I
 did run **zfs-fuse 0.7.0** (Debian `zfs-fuse 0.7.0-25+b1`), a FUSE port of about 2010-era Solaris
 ZFS (pool version 23), for a few on-disk checks. It is not OpenZFS 2.x, and I note where it
-behaves differently. The orb has 1 CPU shared with other jobs, so the timings are noisy.
+behaves differently. The VM has 1 CPU shared with other jobs, so the timings are noisy.
 
 ## What it is
 
@@ -787,3 +787,7 @@ xychart-beta
    sudo btrfs scrub start -B /mnt
    sudo umount /mnt && sudo losetup -d $LOOP && rm /tmp/b.img
    ```
+
+---
+
+[← 24. FoundationDB](24-foundationdb.md) · [Index](README.md) · [26. Log and trace storage →](26-log-trace-storage.md)

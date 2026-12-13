@@ -24,7 +24,7 @@ of the onion layers. I also ran one **client-only** tor against the real network
 relaying) for about 13 minutes. The source I read (main, 2026-11-03) is newer than the binary
 (0.4.9.11, 2026-06-25). For everything I quote, the 0.4.9 branch and main agree as far as I
 checked (the `ReleaseNotes` and the protocol lines the binary advertises), but I did not diff
-them. Machine: this orb, 1 vCPU, 2 GB RAM shared with other agents. The load average reached 23
+them. Machine: a test VM, 1 vCPU, 2 GB RAM shared with other agents. The load average reached 23
 during the runs, and around 12:40 the memory cgroup OOM-killed processes, including my three
 private-network authorities. Treat every latency here as "on a busy single core".
 
@@ -249,7 +249,7 @@ cid = c.extend_circuit("0", await_build=False)   # then wait for the CIRC BUILT 
 On the real network each hop adds one more round trip through the hops already built, so the
 three deltas grow: guard RTT, then guard+middle, then all three. 7 of my 15 real attempts
 failed (5 with `DESTROYED`, 2 never finished within 70 s), and 2 of the built ones spent 4.6-4.9 s
-on the first hop. I did not find out why. Candidates are the overloaded orb and tor's own
+on the first hop. I did not find out why. Candidates are the overloaded VM and tor's own
 circuit-build timeout, so treat the failure rate as unexplained. Bootstrapping against the
 real network took **61 s** (12:33:04 → 12:34:05). 47 s of that was spent downloading
 microdescriptors (the 50% → 75% steps). On the loopback network the per-hop gaps (7-9 ms)
@@ -767,3 +767,7 @@ These are from the literature and from memory, not from experiments:
     ring indexes) and `hs_circuit.c`.
 11. torspec `proposals/359-cgo-redux.md` and `src/core/crypto/relay_crypto_cgo.c`.
 12. For Arti: `crates/tor-proto` and `crates/tor-circmgr` in `tpo/core/arti`.
+
+---
+
+[← 68. Time sync](68-time-sync.md) · [Index](README.md) · [70. BitTorrent and Kademlia →](70-bittorrent-dht.md)

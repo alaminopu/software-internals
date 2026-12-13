@@ -1,0 +1,140 @@
+site_name: Software Internals
+site_description: Source-code deep dives and hands-on experiments covering the internals of 82 software systems.
+site_url: https://alaminopu.github.io/software-internals/
+repo_url: https://github.com/alaminopu/software-internals
+repo_name: alaminopu/software-internals
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Overview: index.md
+  - "Databases and Storage Engines":
+      - "02. SQLite": 02-sqlite.md
+      - "07. Redis": 07-redis.md
+      - "08. LSM trees": 08-lsm-trees.md
+      - "10. Prometheus TSDB": 10-prometheus-tsdb.md
+      - "11. Columnar analytics": 11-columnar-analytics.md
+      - "23. PostgreSQL": 23-postgresql.md
+      - "24. FoundationDB": 24-foundationdb.md
+      - "25. Copy-on-write filesystems": 25-cow-filesystems.md
+      - "26. Log and trace storage": 26-log-trace-storage.md
+      - "44. Spanner and CockroachDB": 44-spanner-cockroachdb.md
+      - "45. Dynamo, Cassandra, ScyllaDB": 45-dynamo-cassandra-scylla.md
+      - "59. Lucene and Elasticsearch": 59-lucene-elasticsearch.md
+      - "60. Vector search": 60-vector-search.md
+      - "61. LMDB and bbolt": 61-lmdb-bbolt.md
+  - "Distributed Systems, Consensus and Messaging":
+      - "04. TigerBeetle": 04-tigerbeetle-dst.md
+      - "16. Raft and etcd": 16-raft-etcd.md
+      - "17. Kafka": 17-kafka.md
+      - "27. CRDTs": 27-crdts.md
+      - "46. Bitcoin and Ethereum": 46-bitcoin-ethereum.md
+      - "63. Flink": 63-stream-processing-flink.md
+      - "64. Temporal": 64-durable-execution-temporal.md
+      - "66. Gossip and SWIM": 66-gossip-swim.md
+      - "68. Time sync": 68-time-sync.md
+  - "OS, Kernel, Containers and Hardware":
+      - "01. Parca": 01-parca.md
+      - "06. Linux eBPF": 06-ebpf.md
+      - "14. Linux kernel": 14-linux-kernel.md
+      - "15. Containers": 15-containers.md
+      - "19. Kubernetes": 19-kubernetes.md
+      - "34. The CPU": 34-cpu.md
+      - "35. Memory allocators": 35-allocators.md
+      - "36. xv6": 36-xv6.md
+      - "37. seL4": 37-sel4.md
+      - "38. QEMU and KVM": 38-qemu-kvm.md
+      - "58. Booting Linux": 58-boot.md
+      - "73. Sandboxes": 73-sandboxes.md
+      - "76. GPUs": 76-gpus.md
+  - "Languages, Compilers and Runtimes":
+      - "05. V8": 05-v8.md
+      - "09. Go runtime": 09-go-runtime.md
+      - "13. Compilers": 13-compilers-llvm-rust.md
+      - "22. Lua": 22-lua.md
+      - "28. CPython": 28-cpython.md
+      - "29. JVM HotSpot": 29-jvm-hotspot.md
+      - "30. BEAM": 30-beam.md
+      - "31. WebAssembly and Wasmtime": 31-wasmtime.md
+      - "32. LuaJIT": 32-luajit.md
+      - "33. Tokio": 33-tokio.md
+      - "77. GHC": 77-ghc-haskell.md
+  - "Networking, Proxies, Telemetry and Security":
+      - "12. OpenTelemetry Collector": 12-otel-collector.md
+      - "18. Proxies": 18-proxies-nginx-envoy-quic.md
+      - "39. WireGuard": 39-wireguard.md
+      - "40. TLS 1.3": 40-tls13.md
+      - "41. Linux TCP": 41-tcp.md
+      - "42. DNS and BGP": 42-dns-bgp.md
+      - "43. Signal protocol": 43-signal.md
+      - "65. gRPC, HTTP/2, protobuf": 65-grpc-http2-protobuf.md
+      - "67. Load balancers": 67-load-balancers.md
+      - "69. Tor": 69-tor.md
+      - "70. BitTorrent and Kademlia": 70-bittorrent-dht.md
+      - "71. Passwords and identity": 71-passwords-identity.md
+      - "72. Zero-knowledge proofs": 72-zero-knowledge-proofs.md
+  - "Developer Tools, Build Systems and Editors":
+      - "03. Git": 03-git.md
+      - "20. ripgrep and tree-sitter": 20-ripgrep-tree-sitter.md
+      - "47. Build caching": 47-bazel-nx.md
+      - "48. Language servers": 48-rust-analyzer.md
+      - "50. TeX": 50-tex.md
+      - "53. Linkers and loaders": 53-linkers-loaders.md
+      - "54. Debuggers": 54-debuggers.md
+      - "55. Fuzzers and sanitizers": 55-fuzzers-sanitizers.md
+      - "56. Terminals, ptys and shells": 56-terminals-ptys-shells.md
+      - "57. Text editor buffers": 57-text-editors.md
+  - "Browsers, Compression, Media, ML and Games":
+      - "21. Browser rendering": 21-browser-rendering.md
+      - "49. Doom and Quake": 49-doom-quake.md
+      - "51. FFmpeg and video compression": 51-ffmpeg-video.md
+      - "52. llama.cpp": 52-llama-cpp.md
+      - "62. Compression": 62-compression.md
+      - "74. Text rendering": 74-text-rendering.md
+      - "75. Image formats": 75-image-formats.md
+      - "78. React": 78-react.md
+      - "79. PyTorch": 79-pytorch.md
+      - "80. Stockfish": 80-stockfish.md
+      - "81. Emulators": 81-emulators.md
+      - "82. Map routing": 82-map-routing.md

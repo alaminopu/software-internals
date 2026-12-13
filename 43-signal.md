@@ -20,7 +20,7 @@ AES and **ML-KEM-1024**) in a venv. It copies libsignal's KDF labels, its key la
 format (protobuf header, 8-byte truncated MAC, AES-256-CBC), and it does PQXDH and the Double
 Ratchet, but not SPQR. To check that it really matches libsignal, it reproduces libsignal's test
 vectors (chain keys, X3DH chain keys, safety numbers) and verifies Signal's real XEdDSA-signed
-server certificates. The orb has 1 CPU shared with other jobs. Timings are the best of 5 inside the
+server certificates. The VM has 1 CPU shared with other jobs. Timings are the best of 5 inside the
 quietest of 3 runs. The other two runs were 2–4× slower. Pure-Python overhead is large, so read the
 timings as ratios, not as libsignal's speed.
 
@@ -837,3 +837,7 @@ xychart-beta
    git clone --depth 1 https://github.com/signalapp/libsignal && cd libsignal/rust/protocol
    cargo test --test ratchet          # needs a Rust toolchain; I did not build it here
    ```
+
+---
+
+[← 42. DNS and BGP](42-dns-bgp.md) · [Index](README.md) · [44. Spanner and CockroachDB →](44-spanner-cockroachdb.md)

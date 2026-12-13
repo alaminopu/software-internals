@@ -3,7 +3,7 @@
 Source read: `torvalds/linux` at `6628e7d` (Linux 7.4-rc1, 2026-11-01), a sparse checkout of
 `kernel/bpf/`, `arch/x86/net/`, `include/linux/bpf*.h`, `include/linux/filter.h` and
 `include/uapi/linux/bpf.h`.
-Experiments: the orb's kernel, **Linux 6.1.158**, with `clang -target bpf`, `bpftool` and
+Experiments: the VM's kernel, **Linux 6.1.158**, with `clang -target bpf`, `bpftool` and
 `bpftrace 0.17` (installed with apt). Line numbers refer to Linux `main`; the 6.1 kernel is
 older, so some details differ.
 
@@ -239,7 +239,7 @@ After verification, the kernel picks how to run the program
   a 256-entry table of labels, one per opcode (`goto *jumptable[insn->code]`, `:1899`).
   This is the same "threaded dispatch" trick as fast bytecode interpreters like CPython's.
 
-**Surprise in this orb:** its kernel is built without a JIT:
+**Surprise in this VM:** its kernel is built without a JIT:
 
 ```
 $ bpftool feature probe kernel | grep JIT
@@ -256,7 +256,7 @@ some Spectre attacks harder).
 flowchart LR
     bc["Verified eBPF bytecode"] --> sel{"CONFIG_BPF_JIT?"}
     sel -- "yes (most distros)" --> jit["x86 JIT: do_jit()<br/>1 eBPF insn → 1-4 x86 insns"] --> native["Native code<br/>called directly"]
-    sel -- "no (this orb)" --> interp["___bpf_prog_run()<br/>jump table per opcode"]
+    sel -- "no (this VM)" --> interp["___bpf_prog_run()<br/>jump table per opcode"]
 ```
 
 ### Experiment: what a probe costs
@@ -275,7 +275,7 @@ including the tracepoint dispatch and a hash-map update, on the slow interpreter
 The map showed **200,046 opens** for each run's Python process: the 200,000 in the loop plus
 interpreter startup. Every event was counted, none were sampled or lost.
 
-(Single runs on a 1-CPU orb are noisy; treat the overhead as an order of magnitude.)
+(Single runs on a 1-CPU VM are noisy; treat the overhead as an order of magnitude.)
 
 ## 4. Maps: memory shared with user space
 
@@ -365,7 +365,7 @@ flowchart TD
   Each program in the chain is verified separately, which is how big tools stay under the
   1M-instruction limit. Parca stops at 29 to keep room for its final reporting step.
 - **BTF** (BPF Type Format) is compact type information for the whole kernel, exposed at
-  `/sys/kernel/btf/vmlinux` (present in this orb). It lets programs read kernel structs
+  `/sys/kernel/btf/vmlinux` (present in this VM). It lets programs read kernel structs
   without hard-coded offsets and be compiled once for many kernel versions ("CO-RE":
   compile once, run everywhere), because libbpf fixes up the field offsets at load time.
 
@@ -403,7 +403,7 @@ sequenceDiagram
   the kernel.
 - **The verifier is the hardest part.** It is the largest file in `kernel/bpf/`, and bugs
   in it are security bugs, which is why unprivileged eBPF is off on most systems (this
-  orb: `/proc/sys/kernel/unprivileged_bpf_disabled = 2`).
+  VM: `/proc/sys/kernel/unprivileged_bpf_disabled = 2`).
 
 ## Where to start reading
 
@@ -415,3 +415,7 @@ sequenceDiagram
 5. `arch/x86/net/bpf_jit_comp.c`: `reg2hex` and `do_jit`.
 6. Try it: `sudo bpftrace -e 'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); }'`,
    then `sudo bpftool prog show` and `sudo bpftool prog dump xlated id <ID>`.
+
+---
+
+[← 05. V8](05-v8.md) · [Index](README.md) · [07. Redis →](07-redis.md)

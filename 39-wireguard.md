@@ -5,13 +5,13 @@ Source read: the Linux kernel driver `drivers/net/wireguard/` in `torvalds/linux
 (2026-10-25, `version.go` says `0.0.20250522`; read `device/`, `conn/`, `tun/`), and the
 whitepaper, J. A. Donenfeld, *WireGuard: Next Generation Kernel Network Tunnel*
 (wireguard.com/papers/wireguard.pdf, cited as "paper §N").
-Experiments: the orb kernel **6.1.158** has WireGuard built in (`CONFIG_WIREGUARD=y`,
+Experiments: the VM kernel **6.1.158** has WireGuard built in (`CONFIG_WIREGUARD=y`,
 `/sys/module/wireguard/version` = `1.0.0`, `CONFIG_HZ=250`), so most experiments use the real
 kernel driver, between two network namespaces joined by a veth pair. I also built **wireguard-go**
 from the clone with **Go 1.27.3** (official tarball, sha256 checked; the build took 23 s) and ran it
 on TUN devices in the same setup. Tools: **wireguard-tools v1.0.20210914** (`wg`), **iperf 3.12**,
 **tcpdump 4.99.3**, **perf 6.1.190** (all Debian apt), and Python 3.11 with **cryptography 50.0.2**
-(pip, in a venv) for re-doing the handshake math. The orb has 1 CPU shared with other jobs, so
+(pip, in a venv) for re-doing the handshake math. The VM has 1 CPU shared with other jobs, so
 throughput numbers are noisy. I report 2–3 runs each.
 The running kernel (6.1) is older than the source I read (7.4-rc1). The protocol and the constants
 are the same. Some internals (workqueue flags, NAPI setup) differ, and I say so where it matters.
@@ -646,7 +646,7 @@ kernel wg  2.42 /  2.00 /  2.64 Gbit/s     3.32 / 4.02 / 3.04 CPU-s/GB    (TCP r
 wg-go      1.81 /  1.74 /  1.89 Gbit/s     4.44 / 4.61 / 4.23 CPU-s/GB    (retransmits 0 / 2 / 0)
 ```
 
-What "CPU-s per GB" means here: the orb has **one** CPU, and both namespaces, iperf3's client and
+What "CPU-s per GB" means here: the VM has **one** CPU, and both namespaces, iperf3's client and
 server, TCP on both ends, encryption, decryption and the workers all share it. The CPU was 100%
 busy in every run (idle 0.00 s), so throughput is just 1 / cost. The number is the *whole* cost of
 moving one gigabyte one way: both ends together. On two real machines each side would pay roughly
@@ -765,3 +765,7 @@ NAPI mode (`netif_threaded_enable(dev)` in the 7.4 source, `device.c:371`).
    sudo ip netns exec wgB ip -s -s link show wg0       # rx frame errors = allowed-IPs drops
    sudo ip netns del wgA; sudo ip netns del wgB
    ```
+
+---
+
+[← 38. QEMU and KVM](38-qemu-kvm.md) · [Index](README.md) · [40. TLS 1.3 →](40-tls13.md)

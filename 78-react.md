@@ -21,7 +21,7 @@ esbuild 0.28.2, @babel/core 8.1.0 + @babel/preset-react 8.0.1, **babel-plugin-re
 Node v26.12.1, and **Google Chrome 156.0.8078.79** (`--headless=new`) driven over the DevTools
 protocol (CDP) with `chrome-remote-interface` 0.34.0. The source is `main` a little after the npm
 release. I checked the parts that matter here (the yield loop, the 5 ms interval) in the shipped
-bundle; they are the same. The machine is this orb: 1 vCPU, 2 GB RAM, shared with other agents.
+bundle; they are the same. The test machine is a VM: 1 vCPU, 2 GB RAM, shared with other agents.
 The load average was 3.3-3.6 during the Chrome runs (a neighbour was compiling C++), so every
 wall-clock number below is inflated and noisy. I report counts (renders, slices, mutations), which
 do not depend on load, next to the times, and say where one run was clearly hit by a neighbour.
@@ -930,3 +930,7 @@ machinery in this note is unchanged.
      'export function A({x}){ const o = {x}; return <B o={o}/> }',
      {filename:'a.jsx', presets:['@babel/preset-react'], plugins:['babel-plugin-react-compiler']}).code)"
    ```
+
+---
+
+[← 77. GHC](77-ghc-haskell.md) · [Index](README.md) · [79. PyTorch →](79-pytorch.md)

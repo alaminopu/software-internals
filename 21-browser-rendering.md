@@ -7,9 +7,9 @@ css/invalidation,paint,frame,html/parser,animation,page}` (some of these only as
 `third_party/blink/renderer/platform/graphics/compositing/`, `cc/{trees,scheduler,tiles,raster}`,
 `content/public/common/content_switches.cc`, and three design docs from `docs/`
 (`how_cc_works.md`, `life_of_a_frame.md`, `process_model_and_site_isolation.md`).
-Experiments: **Google Chrome 156.0.8078.79** (the `google-chrome` package already in the orb),
+Experiments: **Google Chrome 156.0.8078.79** (the `google-chrome` package already in the VM),
 run headless and driven over the DevTools Protocol (CDP) from Node.js 26.12.1 with
-`ws` 8.22.1. Tools used: `Performance.getMetrics`, `Tracing.start`, `SystemInfo.*`, `Target.*`, and `ps`. The orb has 1 CPU and
+`ws` 8.22.1. Tools used: `Performance.getMetrics`, `Tracing.start`, `SystemInfo.*`, `Target.*`, and `ps`. The VM has 1 CPU and
 no GPU, so Chrome falls back to **software raster and software compositing** (SwiftShader).
 Timings are from a shared, noisy machine. Counts (how many layouts, paints and raster tasks) are
 exact and repeatable, so I lean on those. Line numbers refer to Chromium `main`, which is
@@ -125,7 +125,7 @@ Things to notice:
 - Every renderer's parent PID is the zygote (105330), not the browser. They were forked.
 - The **network service** runs with `--service-sandbox-type=none`. It does networking for
   everyone, so it lives outside the renderer sandbox.
-- `--num-raster-threads=1` on the renderers. The orb has 1 CPU, and Chrome sized the raster pool
+- `--num-raster-threads=1` on the renderers. The VM has 1 CPU, and Chrome sized the raster pool
   to match (inferred from the flag name and the CPU count).
 - Three renderers exist before any page loads: one for `about:blank` and, according to
   `Target.getTargets`, two for the browser's own WebUI pages (`chrome://omnibox-popup.top-chrome/`).
@@ -707,3 +707,7 @@ google-chrome --headless --disable-site-isolation-trials ...   # compare rendere
 In a normal (non-headless) Chrome, DevTools → Rendering → "Paint flashing" and "Layer borders"
 show the same story visually. A `left` animation flashes green every frame. A `transform`
 animation with `will-change` does not.
+
+---
+
+[← 20. ripgrep and tree-sitter](20-ripgrep-tree-sitter.md) · [Index](README.md) · [22. Lua →](22-lua.md)

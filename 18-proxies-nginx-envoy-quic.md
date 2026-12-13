@@ -8,7 +8,7 @@ Experiments: **nginx 1.22.1** from Debian apt (`nginx-light`, built `--with-debu
 18080/18082; **Envoy 1.40.2** prebuilt release binary (`envoy-1.40.2-linux-x86_64` from GitHub
 releases, sha256 checked against `checksums.txt.asc`); load from **wrk 4.1.0** and **ab 2.3**;
 `strace 6.1`; a tiny Python 3.11 `http.server` backend; **aioquic 1.7.2** (pip, in a venv) as an
-HTTP/3 client against `cloudflare-quic.com`. The orb has 1 CPU shared with other jobs, so
+HTTP/3 client against `cloudflare-quic.com`. The VM has 1 CPU shared with other jobs, so
 requests/second numbers are noisy. CPU-per-request numbers are much steadier, and I lean on those.
 The apt nginx is older than the source, and some defaults changed in between. I say where.
 
@@ -676,7 +676,7 @@ sequenceDiagram
     S-->>C: Initial + Handshake (214 B, no cert)<br/>1-RTT [STREAM 0: response]
 ```
 
-**Experiment.** The orb's curl (7.88.1) has no HTTP/3 (`--http3: the installed libcurl version
+**Experiment.** The VM's curl (7.88.1) has no HTTP/3 (`--http3: the installed libcurl version
 doesn't support this`), so I wrote a small HTTP/3 client on **aioquic 1.7.2**, about 90 lines.
 Connection 1 does a full handshake and saves the session ticket. Connection 2 resumes with the
 ticket and sends the GET as 0-RTT before the handshake finishes. I resolved DNS once before timing.
@@ -732,7 +732,7 @@ What this shows:
 
 **What I could not measure, and why.** I did not compare QUIC against TCP+TLS. `curl --http2`
 reported `time_connect` = 0.33–0.45 ms to Cloudflare, while QUIC's measured RTT was 8–10 ms. So
-TCP connections from this orb must be answered by a local network layer (my inference), which makes
+TCP connections from this VM must be answered by a local network layer (my inference), which makes
 a TCP-vs-QUIC timing comparison meaningless here. I also did not show HOL blocking live: that
 needs controlled packet loss (`tc netem`), which would change system settings. The HOL claims above
 are from RFC 9000 §13.
@@ -802,3 +802,7 @@ are from RFC 9000 §13.
    curl -s localhost:19901/config_dump | jq -r '.configs[]["@type"]'
    pip install aioquic   # then an HTTP/3 client with session_ticket + wait_connected=False for 0-RTT
    ```
+
+---
+
+[← 17. Kafka](17-kafka.md) · [Index](README.md) · [19. Kubernetes →](19-kubernetes.md)

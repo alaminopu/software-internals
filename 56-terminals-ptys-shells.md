@@ -13,13 +13,13 @@ for CSI, SGR and friends); DEC's VT100 User Guide (EK-VT100-UG, 1978) as hosted 
 Williams, *A parser for DEC's ANSI-compatible video terminals* (vt100.net/emu/dec_ansi_parser), which I
 read for this note; xterm's *ctlseqs* (Thomas Dickey) for the private modes (1049, 2004, 1000/1006). Claims
 about xterm modes and about history come from those documents and from memory, not from code I ran.
-Experiments ran on the orb's **Linux 6.1.158** kernel (the source I read is 7.4-rc1; the code paths I
+Experiments ran on the VM's **Linux 6.1.158** kernel (the source I read is 7.4-rc1; the code paths I
 cite exist in both, but line numbers are for 7.4-rc1), **bash 5.2.15** (older than the 5.3 source),
 Python 3.11.6 (`pty`, `termios`, `fcntl`), strace 6.1, util-linux `script` 2.38.1, tmux 3.3a, vim, less,
 gcc 12.2 for a small C benchmark, and `perf` with software events only. The machine is a 1-vCPU
 Firecracker VM shared with other agents. During the perf run a neighbour's fuzzer took 37% of the CPU
 samples, so throughput numbers are medians of 5 interleaved runs and still noisy. I did not build
-Alacritty, Ghostty or the `vte` crate (no Rust toolchain on the orb, and it would be heavy); the
+Alacritty, Ghostty or the `vte` crate (no Rust toolchain on the VM, and it would be heavy); the
 emulator sections are source reading, plus tmux as a terminal emulator I could run headless.
 
 ## What it is
@@ -97,7 +97,7 @@ The two ends are not symmetric:
 - The master's default termios is all zeros (`unix98_pty_init`, `pty.c:871-877`: `c_iflag = 0`,
   `c_oflag = 0`, `c_lflag = 0`). It is a raw byte pipe.
 - The slave gets the standard "cooked" settings (`tty_std_termios`): `ICRNL IXON` on input,
-  `OPOST ONLCR` on output, `ISIG ICANON ECHO ...` locally. `stty -a` inside a pty on this orb shows
+  `OPOST ONLCR` on output, `ISIG ICANON ECHO ...` locally. `stty -a` inside a pty on this VM shows
   exactly that, with `intr = ^C; quit = ^\; erase = ^?; kill = ^U; eof = ^D; susp = ^Z`.
 
 Moving bytes is short. `pty_write` (`pty.c:109`) is the "hardware" of the slave: whatever the line
@@ -214,7 +214,7 @@ What each line shows:
   bytes, which programs treat as end of file.
 
 A pitfall I hit: the first run of the job-control experiment (section 4) showed `^C` doing
-nothing. The orb's tool shell starts commands with **SIGINT and SIGQUIT ignored**
+nothing. The VM's tool shell starts commands with **SIGINT and SIGQUIT ignored**
 (`SigIgn: 0000000000000006` in `/proc/self/status`). An ignored disposition **survives `exec`**, and
 bash records a signal that was ignored when it started as `SIG_HARD_IGNORE` (`trap.c:63`,
 `:136-146`) and does not reset it for children. So `sleep` inherited SIG_IGN, and the kernel's SIGINT was thrown away. The same
@@ -435,7 +435,7 @@ the grammar:
   focus events, `?1` application cursor keys. These come from DEC and xterm, not from ECMA-48.
 
 Programs do not hard-code these bytes. They look them up in **terminfo** by `$TERM`. From
-`infocmp xterm-256color` on the orb: `smcup=\E[?1049h\E[22;0;0t`, `rmcup=\E[?1049l\E[23;0;0t`,
+`infocmp xterm-256color` on the VM: `smcup=\E[?1049h\E[22;0;0t`, `rmcup=\E[?1049l\E[23;0;0t`,
 `cup=\E[%i%p1%d;%p2%dH`, `el=\E[K`, `civis=\E[?25l`, `smkx=\E[?1h\E=`.
 
 ### Experiment: capture and annotate
@@ -734,7 +734,7 @@ per frame". From the source, Alacritty and Ghostty are built for exactly this:
 
 Emulators that render every update synchronously, keep a DOM node per line (some web-based
 terminals), or reflow a large scrollback on every line can be orders of magnitude slower. That is
-an inference from these designs. I did not benchmark GUI terminals, because the orb has no display
+an inference from these designs. I did not benchmark GUI terminals, because the VM has no display
 or GPU.
 
 ## Things that make terminals special
@@ -791,3 +791,7 @@ Related notes: [14-linux-kernel.md](14-linux-kernel.md) (syscalls, processes, si
 [15-containers.md](15-containers.md) (PID namespaces; PID 1 ignores signals without a handler, and
 `docker run -t` allocates exactly the pty pair described here), [74-text-rendering.md](74-text-rendering.md)
 (font rasterisation and shaping behind the glyph atlas).
+
+---
+
+[← 55. Fuzzers and sanitizers](55-fuzzers-sanitizers.md) · [Index](README.md) · [57. Text editor buffers →](57-text-editors.md)

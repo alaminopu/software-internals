@@ -20,8 +20,8 @@ README. Binaries run: AFL++ built from that commit with Debian **clang/LLVM 14.0
 ASan/UBSan/TSan/MSan runtimes are the ones that ship with Debian clang 14.0.6. They are about
 4.5 years older than the compiler-rt source I read. Where internals matter (TSan's shadow
 format, ASan flags) I describe the source, and the measured behaviour comes from the old
-runtime. Overhead benchmark: Lua from `/home/user/workspace/lua` at `8cb93ba`. Machine: this
-orb, 1 vCPU (`nproc` = 1), 2 GB RAM shared with other agents. Timings are noisy, so I give every
+runtime. Overhead benchmark: Lua from `workspace/lua` at `8cb93ba`. Machine: this
+VM, 1 vCPU (`nproc` = 1), 2 GB RAM shared with other agents. Timings are noisy, so I give every
 run or medians of 5–6.
 
 ## What it is
@@ -66,7 +66,7 @@ Sizes of what I read (`wc -l`): `afl-compiler-rt.o.c` 7,087, `afl-fuzz-one.c` 4,
 ## 1. Why random testing finds bugs, and where it gets stuck
 
 Bugs live on paths that normal tests never take: odd lengths, bad nesting, a field that
-contradicts another field. A fuzzer is cheap enough to try every such combination. On this orb
+contradicts another field. A fuzzer is cheap enough to try every such combination. On this VM
 my small target ran at **0.25–1.3 million executions per second**, which is about 10^11 inputs
 a day on one core. The weak point is a **magic value**. If the code does
 `if (memcmp(d, "FUZZ", 4))`, a random 4-byte guess passes with probability 2^-32. At
@@ -763,3 +763,7 @@ addresses into shadow at `0x100000000000` (`tsan_platform.h:72-89`).
    ```
    The `sink` line matters. Without it clang deletes the dead `memcpy`, and I saw 55 M runs in
    30 s with no report. With it, ASan reported a `stack-buffer-overflow` within the 30 s.
+
+---
+
+[← 54. Debuggers](54-debuggers.md) · [Index](README.md) · [56. Terminals, ptys and shells →](56-terminals-ptys-shells.md)

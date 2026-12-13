@@ -517,3 +517,7 @@ The three newest blocks (06:00-12:00, so 6h of data) stayed. Two results confirm
    - `promtool tsdb dump --match='{job="x"}' out/`
    - `xxd -l 16 out/<ULID>/chunks/000001` (look for the magic `85bd40dd`, then the first
      chunk's length, encoding and sample count)
+
+---
+
+[← 09. Go runtime](09-go-runtime.md) · [Index](README.md) · [11. Columnar analytics →](11-columnar-analytics.md)

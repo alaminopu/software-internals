@@ -13,10 +13,10 @@ source checkout. Both are on the 26.x line. Clients were `psql` 15.19 and Python
 I ran a **3-node local cluster** (ports 26251-26253) with `--cache=48MiB --max-sql-memory=48MiB`
 and `GOGC=40 GOMEMLIMIT=140-160MiB`, plus single-node runs for the clock-offset tests. Memory
 decided this. One node with the requested `--cache=64MiB` used **227 MB anonymous + 152 MB
-file-backed RSS**. My first try at three such nodes at once pushed the orb into page-cache
+file-backed RSS**. My first try at three such nodes at once pushed the VM into page-cache
 thrashing (load average 16, 48% iowait), so I killed them. With the Go memory limit a node used
 about **145 MB anonymous + 137 MB file** RSS. The file pages are the shared 343 MB binary.
-Three nodes then fit while ~400-850 MB stayed available. The orb has 1 shared CPU, so the
+Three nodes then fit while ~400-850 MB stayed available. The VM has 1 shared CPU, so the
 latencies below are local-loopback numbers with noisy tails. They are not WAN numbers.
 
 ## What it is
@@ -322,7 +322,7 @@ because id=519 had changed, and the client got 40001.
 **Clock skew: what I could and could not simulate.** CockroachDB reads wall time through Go's
 `time.Now()`, which uses the vDSO `clock_gettime(CLOCK_REALTIME)` directly. So `LD_PRELOAD`
 fakers such as libfaketime do not reach it. Linux time namespaces only offset `MONOTONIC` and
-`BOOTTIME`. Changing the orb's real clock would disturb the other agents. I found no
+`BOOTTIME`. Changing the VM's real clock would disturb the other agents. I found no
 environment-variable knob in `pkg/util/hlc` or `pkg/rpc` (`grep envutil.*CLOCK|OFFSET|SKEW` found
 nothing). Skew is injected only through test-only `WallClock` implementations (`hlc.NewClock(wallClock,
 ...)`, `hlc.go:233`). The binary has `--max-offset`, `--disable-max-offset-check` and
@@ -416,10 +416,10 @@ xychart-beta
     bar [2.04, 4.50, 6.54, 6.70]
 ```
 
-Side note, unexplained: a SIGKILLed store could not always be reopened in this orb. 2 of 4
+Side note, unexplained: a SIGKILLed store could not always be reopened in this VM. 2 of 4
 `kill -9`s left a store that failed WAL replay (`pebble/record: unexpected EOF`, `zeroed chunk`,
 in a WAL that was *not* the newest). Both times this blocked `cockroach debug keys` and once a
-restart. The other two restarted fine. I did not find the cause. It may come from this orb's
+restart. The other two restarted fine. I did not find the cause. It may come from this VM's
 filesystem layer. I would not read it as a Pebble bug without reproducing it on a normal kernel.
 
 ## 4. Transactions: intents, the transaction record, and the interceptor stack
@@ -766,7 +766,7 @@ On one node the same single-row UPSERT was 1.20 ms p50 and the 2-range write 8.8
 replication to 2 followers, plus an fsync each on one shared disk, added roughly 2.7 ms here
 (rough, because the two runs used different memory settings). On loopback
 the follower read saves only ~0.1 ms. Across regions it would save a whole WAN round trip, which
-this orb cannot show. The 2-range write costs ~3.5× a 1PC write even with parallel commits. A
+this VM cannot show. The 2-range write costs ~3.5× a 1PC write even with parallel commits. A
 1-range transaction takes the **one-phase commit** fast path (no record, no intents: the values
 are written directly). A 2-range one has to write a STAGING record and intents, then resolve them.
 On a single shared CPU and disk, that background work competes with the next transaction.
@@ -844,3 +844,7 @@ xychart-beta
    curl -s http://127.0.0.1:28081/_status/raft | jq '.ranges["1"]'
    $C debug keys n1 --values      # on a stopped node's store
    ```
+
+---
+
+[← 43. Signal protocol](43-signal.md) · [Index](README.md) · [45. Dynamo, Cassandra, ScyllaDB →](45-dynamo-cassandra-scylla.md)

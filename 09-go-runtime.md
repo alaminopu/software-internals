@@ -4,7 +4,7 @@ Source read: `golang/go` at `732499f` (`master`, 2026-11-03). This is a blobless
 `src/runtime/` plus `src/internal/runtime/gc/` (the size-class tables moved there) and
 `src/internal/buildcfg/` (default experiment flags).
 Experiments: the official **go1.27.3 linux/amd64** tarball from go.dev/dl (SHA-256 checked),
-on this orb (1 CPU, ~2 GB RAM, shared with other agents). I wrote small programs and ran them
+on this VM (1 CPU, ~2 GB RAM, shared with other agents). I wrote small programs and ran them
 with `GODEBUG=schedtrace=...,gctrace=1` and `runtime.ReadMemStats`. Line numbers refer to
 `master`. The 1.27 release is close to it but not identical.
 
@@ -112,7 +112,7 @@ goroutines can completely occupy the local runqueue by constantly respawning eac
 
 ### Experiment: watching the queues
 
-**100,000 goroutines from one loop, GOMAXPROCS=1** (the orb has one CPU). The first
+**100,000 goroutines from one loop, GOMAXPROCS=1** (the VM has one CPU). The first
 schedtrace line:
 
 ```
@@ -585,3 +585,7 @@ goroutine switches, each a trip through `schedule()`, which costs about 150 ns h
    - `GODEBUG=asyncpreemptoff=1` shows the behavior before Go 1.14.
    - `go build -gcflags=-S` shows the stack checks and write barriers the compiler inserts.
    - `go tool trace` gives a timeline of goroutines, Ps and GC.
+
+---
+
+[← 08. LSM trees](08-lsm-trees.md) · [Index](README.md) · [10. Prometheus TSDB →](10-prometheus-tsdb.md)

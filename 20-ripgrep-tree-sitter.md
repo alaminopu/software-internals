@@ -5,11 +5,11 @@ Source read: `BurntSushi/ripgrep` at `91f5d22` (2026-10-27; `crates/ignore`, `cr
 `meta/strategy.rs`, `meta/wrappers.rs`, `hybrid/`, `nfa/thompson/`, `util/prefilter/`), and
 `tree-sitter/tree-sitter` at `9632b56` (2026-11-02; `lib/src/parser.c`, `subtree.c`,
 `get_changed_ranges.c`, `query.c`, `language.h`, plus `crates/generate/src/build_tables/`).
-Experiments: **ripgrep 14.1.0** (already in the orb at `/usr/local/bin/rg`, built without the
+Experiments: **ripgrep 14.1.0** (already in the VM at `/usr/local/bin/rg`, built without the
 `simd-accel` feature but with runtime SSE2/SSSE3/AVX2 detection) and **ripgrep 13.0.0** from
 Debian apt (`/usr/bin/rg`), against **GNU grep 3.8** in the `C.UTF-8` locale; `strace`. For
 tree-sitter: **py-tree-sitter 0.26.0**, **tree-sitter-c 0.24.2**, **tree-sitter-python 0.25.0**
-from pip in a throwaway venv (all grammars ABI 15). The orb has **1 CPU** shared with other jobs,
+from pip in a throwaway venv (all grammars ABI 15). The VM has **1 CPU** shared with other jobs,
 so I report the median of 7–9 runs after a warm-up run, and I report CPU time (user+sys) next
 to wall time. The files were in the page cache for every run, so these numbers measure CPU work,
 not disk I/O.
@@ -376,7 +376,7 @@ It also gave a different answer: 0 matches, because the only matches were in ign
 That is the trade-off ripgrep makes on purpose.
 
 In the real workspace, the 9 checkouts have almost nothing ignored (8,056 files with `find`,
-8,006 with `rg --files`). For the whole `/home/user/workspace` the counts were 29,635 files by
+8,006 with `rg --files`). For the whole the workspace directory the counts were 29,635 files by
 default against 51,257 with `--no-ignore --hidden`.
 
 **Experiment: threads on 1 CPU.** `rg -jN --no-ignore kMaxSafeInteger <9 dirs>`, 9 runs each:
@@ -764,7 +764,7 @@ together: rg to find files fast, tree-sitter to understand the structure inside 
   12.1 s). The same setting did nothing to an ASCII pattern that fit in a full DFA.
 - **The cheapest file is the one you never open.** With a normal `.gitignore`, rg searched 150
   files instead of 3,628 and used 6 ms instead of 30 ms of CPU. The ignore crate shares compiled
-  matchers through parent pointers and walks depth-first with work stealing. On this 1-CPU orb,
+  matchers through parent pointers and walks depth-first with work stealing. On this 1-CPU VM,
   `-j1` through `-j8` cost the same (63–65 ms CPU).
 - **mmap is a heuristic, not a rule.** One big file: mmap saved about 10% CPU and replaced 1,513
   `read` calls with one mapping. 7,995 small files: forcing mmap cost 41% more CPU. ripgrep's
@@ -816,3 +816,7 @@ together: rg to find files fast, tree-sitter to understand the structure inside 
     #       parser.parse(new_src, tree); tree.changed_ranges(new_tree)
     #       parser.logger = lambda t, m: print(m)   # watch reuse_node / lexed_lookahead
     ```
+
+---
+
+[← 19. Kubernetes](19-kubernetes.md) · [Index](README.md) · [21. Browser rendering →](21-browser-rendering.md)

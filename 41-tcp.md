@@ -5,14 +5,14 @@ Source read: `torvalds/linux` at `6628e7d` (2026-11-01, `Makefile` says 7.4-rc1)
 `tcp_cubic.c`, `tcp_bbr.c`, `tcp.c`, `tcp_ipv4.c`, `tcp_minisocks.c`, `inet_connection_sock.c`,
 `syncookies.c`), `include/net`, and `net/sched` (`sch_fq.c`, `sch_netem.c`). For one comparison I
 also fetched `net/ipv4/tcp_input.c` at tag `v6.1`.
-Experiments: the orb's own kernel, **Linux 6.1.158** (`CONFIG_HZ=250`), with network namespaces,
+Experiments: the VM's own kernel, **Linux 6.1.158** (`CONFIG_HZ=250`), with network namespaces,
 **iperf3 3.12**, **tcpdump**, **ss**/**nstat** (iproute2), iptables, and Python 3.11 for small
 clients. The kernel was built without most of what the task needed. It has **no `tcp_bbr`**
 (`tcp_available_congestion_control` is `reno cubic`, `# CONFIG_TCP_CONG_BBR is not set`, no
 `modprobe`, no `/lib/modules`). It also has **no netem, tbf, htb, fq or fq_codel qdisc** (only
 `CONFIG_NET_SCH_FIFO`, ingress, `cls_bpf`, `mirred`). So I emulated the link with a
 100-line C program between two TUN devices (see "The test link" below). BBR is covered from
-the source only. I compared CUBIC with Reno, the other algorithm the kernel has. The orb has 1
+the source only. I compared CUBIC with Reno, the other algorithm the kernel has. The VM has 1
 CPU shared with other jobs.
 
 ## What it is
@@ -322,7 +322,7 @@ the kernel still computes a rate (`tcp_update_pacing_rate`, `tcp_input.c:1182`):
 cwnd × MSS / srtt in slow start and **120 %** in congestion avoidance. fq uses that rate, and so
 do autosizing and TSQ. My `ss` samples match the 120 % rule: cwnd 946, srtt 377.5 ms →
 946 × 1448 × 8 / 0.3775 = 29.0 Mbit/s × 1.2 = **34.8 Mbit/s**, and ss printed `pacing_rate 34.8`.
-This orb has no fq, so the CUBIC flows below were **not paced**. The slow-start trace shows ten
+This VM has no fq, so the CUBIC flows below were **not paced**. The slow-start trace shows ten
 segments leaving in the same microsecond.
 
 ## 3. The receive path: window and autotuning
@@ -334,7 +334,7 @@ Linux **autotunes** it ("dynamic right-sizing"). Each time the application reads
 calls `tcp_rcv_space_adjust` (`tcp_input.c:987`). Once per measured receiver-side RTT it counts
 how many bytes the application consumed during that RTT. If that is more than last time,
 `tcp_rcvbuf_grow` (`:938`) sets the window target to twice that (`rcvwin = newval << 1`,
-`:954`) and grows `sk_rcvbuf` up to `tcp_rmem[2]`. On this orb `tcp_rmem` is
+`:954`) and grows `sk_rcvbuf` up to `tcp_rmem[2]`. On this VM `tcp_rmem` is
 `4096 131072 6291456` and `tcp_moderate_rcvbuf` is 1.
 
 **Experiment.** Receiver-side `ss -tim` every 0.4 s during a 6 s iperf3 on the 30 Mbit/40 ms
@@ -558,7 +558,7 @@ xychart-beta
 
 ## 6. BBR: a model of the path instead of a reaction to loss
 
-I could not run BBR: it is not built into the orb's kernel (`# CONFIG_TCP_CONG_BBR is not set`),
+I could not run BBR: it is not built into the VM's kernel (`# CONFIG_TCP_CONG_BBR is not set`),
 and there is no module directory. Everything in this section comes from `tcp_bbr.c` (the mainline
 code is BBR v1. v2/v3 live in Google's out-of-tree branch, which I did not read) and the
 paper cited in its header.
@@ -690,12 +690,12 @@ also lacks.
   `setsockopt(TCP_CONGESTION)`, per namespace, or globally. CUBIC fills in `cong_avoid`, and BBR
   replaces the whole `cong_control`. The `__bpf_kfunc` markers in `tcp_cubic.c` and `tcp_bbr.c`
   exist because the same ops can be written in BPF via `struct_ops`
-  ([06-ebpf.md](06-ebpf.md)). This orb has `/sys/kernel/btf/vmlinux`, so that route would work
+  ([06-ebpf.md](06-ebpf.md)). This VM has `/sys/kernel/btf/vmlinux`, so that route would work
   here even without the module.
 - **Time-based loss detection.** RACK-TLP replaced "three dupacks" with "sent earlier than
   something already delivered, by more than an RTT plus slack". In 7.4-rc1 the dupack threshold
   is gone from `tcp_time_to_recover`.
-- **Measured numbers from this orb.** The accept queue and the SYN queue each hold backlog + 1.
+- **Measured numbers from this VM.** The accept queue and the SYN queue each hold backlog + 1.
   Syncookies took over the 21 connections the SYN queue couldn't hold. Nagle plus delayed ACK
   cost 44 ms per request. RTO backoff doubled from 0.25 s to 15.9 s. Slow start went 10, 20, 40,
   80 packets per RTT. HyStart left at cwnd 133 where Reno overshot to 1910. CUBIC's plateau
@@ -736,3 +736,7 @@ also lacks.
    sudo ip netns exec a nstat | grep -iE 'hystart|retrans|listen|cookie'
    sudo ip netns del a; sudo ip netns del b
    ```
+
+---
+
+[← 40. TLS 1.3](40-tls13.md) · [Index](README.md) · [42. DNS and BGP →](42-dns-bgp.md)

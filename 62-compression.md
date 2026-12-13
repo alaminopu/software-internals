@@ -24,7 +24,7 @@ was installed but not used). In-process benchmarks use Python 3.11 with `zstanda
 counter, canonical Huffman coder, tANS coder, zstd frame parser, DEFLATE header reader and LZ4 block dumper.
 Corpora: a 6.1 MB tar of `linux/kernel` + `linux/mm` (from the existing kernel checkout at `6628e7d`), 10.3 MB of
 generated JSON service logs, an 18.1 MB tar of three Silesia corpus files (`xml`, `ooffice`, `reymont`), and 8 MB
-from `/dev/urandom`. The machine is this orb: 1 vCPU (Xeon @ 2.60 GHz, Ice Lake class), 2 GB RAM, shared with
+from `/dev/urandom`. The test machine is a VM: 1 vCPU (Xeon @ 2.60 GHz, Ice Lake class), 2 GB RAM, shared with
 other agents. During the main benchmark my process got only 49% of the CPU. I therefore report **CPU time**
 (`time.process_time`, best of 2 interleaved rounds), not wall time. Cache contention from neighbours still adds
 noise of roughly ±20%. Ratios are exact and repeatable.
@@ -725,7 +725,7 @@ mode" with hash chains (`hc3`/`hc4`, depth 4-48) and dictionaries of 256 KiB-4 M
 mode" (an optimal-style parser with price tables, `lzma_encoder_optimum_normal.c`) with `bt4` and dictionaries
 of 4 MiB-64 MiB (`dict_pow2[] = {18, 20, 21, 22, 22, 23, 23, 24, 25, 26}`). `xz -lvv` on my linux.tar.xz showed
 `--lzma2=dict=8MiB`, "Memory needed: 9 MiB". I did not run `-9` in the benchmark: its 64 MiB binary-tree match
-finder needs 674 MiB to compress (the preset table in `man xz` 5.4.1), which exceeds this orb's 500 MB budget.
+finder needs 674 MiB to compress (the preset table in `man xz` 5.4.1), which exceeds this VM's 500 MB budget.
 
 The result is xz's place on the chart: the best ratio on Silesia (4.32×, ahead of brotli 11's 4.25× and zstd
 -19's 4.13×) at 2.4 MB/s, with decode at 58-130 MB/s, 13-21× slower than zstd -1. The decoder spends
@@ -848,3 +848,7 @@ log chunks: snappy < lz4 < gzip < zstd.
    zstd -3 --long=27 big.tar                # far repeats
    zstd -3 --zstd=mml=7 logs.json           # tune one parameter
    ```
+
+---
+
+[← 61. LMDB and bbolt](61-lmdb-bbolt.md) · [Index](README.md) · [63. Flink →](63-stream-processing-flink.md)

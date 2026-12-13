@@ -17,9 +17,9 @@ read is master, a few weeks newer than v1.85.0. Line numbers are from master. Th
 measured matched the code I read in every case I checked. Python 3.11 venv with **protobuf
 7.36.2** (upb C backend), **grpcio-tools 1.85.1** (only for `protoc`), **hpack 4.2.0**, **h2
 4.4.1**. Packet captures used **tcpdump** and **tshark 4.0.17** plus my own 50-line HTTP/2 frame
-parser on top of `hpack`. The kernel is the orb's Linux 6.1.158 with network namespaces,
+parser on top of `hpack`. The kernel is the VM's Linux 6.1.158 with network namespaces,
 iptables 1.8.9 and a TUN-based link emulator in Python (the same idea as
-[41-tcp.md](41-tcp.md); this kernel has no netem). The machine is this orb: 1 vCPU, 2 GB RAM,
+[41-tcp.md](41-tcp.md); this kernel has no netem). The test machine is a VM: 1 vCPU, 2 GB RAM,
 shared with other agents. Timings are noisy; I give several interleaved runs.
 
 ## What it is
@@ -707,3 +707,7 @@ paragraph is from source only.
    `stream.go` (`shouldRetry`).
 10. For OTLP, which is a gRPC service on port 4317, see [12-otel-collector.md](12-otel-collector.md)
     section 4.
+
+---
+
+[← 64. Temporal](64-durable-execution-temporal.md) · [Index](README.md) · [66. Gossip and SWIM →](66-gossip-swim.md)

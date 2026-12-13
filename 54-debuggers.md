@@ -13,14 +13,14 @@ I read `src/PerfCounters*.{cc,h}`, `src/ReplaySession.cc` and `README.md`. The s
 refer to it. rr's design comes from O'Callahan et al., *Engineering Record And Replay For
 Deployability* (USENIX ATC 2017; arXiv 1705.05937). I cite that paper from the rr README and
 from memory; I did not reread it.
-Experiments: the orb's kernel is **Linux 6.1.158**, so it is older than the 7.4-rc1 source I read.
+Experiments: the VM's kernel is **Linux 6.1.158**, so it is older than the 7.4-rc1 source I read.
 The functions named below exist in both versions, but line numbers are from 7.4-rc1. Tools:
 gcc 12.2, GNU binutils 2.40 (`readelf`, `objdump`, `nm`, `addr2line`), **GDB 13.1** (Debian, so
 older than the GDB source I read), strace 6.1, perf 6.1 (software events only), and Python 3.11
 with pyelftools 0.33 in a venv. I wrote a 137-line C ptrace debugger (`minidbg`) and three small
 Python tools (a line-table decoder, a core-file unwinder, a location counter). For a bigger binary I built Lua 5.5.1 (`onelua.c` from the repo of
 [22-lua.md](22-lua.md)). rr 5.6.0 (apt) **could not record**: the VM has no hardware performance
-counters (section 8). The machine is this orb: a 1-vCPU Firecracker VM (Intel Xeon, 2.6 GHz)
+counters (section 8). The test machine is a VM: a 1-vCPU Firecracker VM (Intel Xeon, 2.6 GHz)
 shared with other agents, so wall times swing by 2-3x. For costs I report CPU time (user+sys of
 debugger and debuggee together) as well as wall time.
 
@@ -653,7 +653,7 @@ returns `value::allocate_optimized_out`. In the same session, the caller frame s
 that through a `DW_TAG_call_site_parameter` in the *caller* (§3.4), which records how the caller
 computed that argument. The caller of `main` is libc's `__libc_start_call_main`. By default GDB
 does not unwind past `main` (`up` says "Initial frame selected; you cannot go up"), so it never
-looks there. With `set backtrace past-main on` (`libc6-dbg` was already installed in the orb) the
+looks there. With `set backtrace past-main on` (`libc6-dbg` was already installed in the VM) the
 same stop shows:
 
 ```text
@@ -861,7 +861,7 @@ agents share the machine. Run as root it gets one step further and stops:
 `perf stat -e instructions,branches true` prints `<not supported>` for both events. Firecracker
 does not expose a virtual PMU to this guest. The rr README says "Running in a VM guest is
 supported, as long as the VM supports virtualization of hardware performance counters". So rr
-does not run in this orb at all. Everything in this section comes from the source and docs, not
+does not run in this VM at all. Everything in this section comes from the source and docs, not
 from a run.
 
 ## Things that make debuggers special
@@ -904,3 +904,7 @@ from a run.
    `breakpoints_should_be_inserted_now` (`:853`).
 9. rr: the arXiv paper 1705.05937, then the `pmu_configs` table in `src/PerfCounters.cc:226` and
    the skid comment in `src/ReplaySession.cc:463`.
+
+---
+
+[← 53. Linkers and loaders](53-linkers-loaders.md) · [Index](README.md) · [55. Fuzzers and sanitizers →](55-fuzzers-sanitizers.md)

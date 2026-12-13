@@ -25,7 +25,7 @@ Experiments: Python 3.11.6 in a venv with **py_ecc 8.0.0** (BN254 pairings, secp
 **cryptography 50.0.2** (OpenSSL Ed25519); **snarkjs 0.7.6** from npm with **circomlib 2.0.5**, Node
 v26.12.1; the **circom 2.2.3** prebuilt Linux binary (the newest release; the source I read is
 2.2.4-pre). I did not build winterfell: there is no Rust toolchain here, so the STARK part is a
-115-line Python FRI toy, clearly marked. Machine: this orb, 1 vCPU, 2 GB RAM shared with other
+115-line Python FRI toy, clearly marked. Machine: a test VM, 1 vCPU, 2 GB RAM shared with other
 agents. During the powers-of-tau steps the load average reached 20–30 because a neighbour ran a
 tor test network (one step took 469 s of wall time for 1.7 s of CPU), so wall times are
 unreliable. I report **CPU time** (user+sys) and medians. The prove/verify benchmarks ran later,
@@ -769,3 +769,7 @@ protocol requires it. That last part is from project docs, not measured.
    snarkjs groth16 setup chain.r1cs final.ptau c.zkey && snarkjs groth16 prove c.zkey w.wtns proof.json public.json
    snarkjs plonk setup chain.r1cs final.ptau p.zkey && snarkjs plonk prove p.zkey w.wtns proofp.json pub.json
    ```
+
+---
+
+[← 71. Passwords and identity](71-passwords-identity.md) · [Index](README.md) · [73. Sandboxes →](73-sandboxes.md)

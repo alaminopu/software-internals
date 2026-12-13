@@ -14,7 +14,7 @@ matched `SHA256SUMS`, but I did not check the GPG signatures), two `-regtest` no
 **geth 1.17.10-stable** (`1df30b18`, go1.27.3) prebuilt, in `--dev` mode (single node, simulated
 beacon); Python 3.11.6 with `hashlib` and **pycryptodome 4.3.0** (for Keccak-256); and real mainnet
 headers, txids and transactions fetched with `curl` from the `mempool.space` REST API. I synced no
-node. The orb is 1 CPU shared with other jobs, so the hash rates below are rough.
+node. The VM is 1 CPU shared with other jobs, so the hash rates below are rough.
 
 ## What it is
 
@@ -944,3 +944,7 @@ The table below puts the three systems from these notes side by side:
    curl -s -X POST -H 'content-type: application/json' localhost:8545 \
      --data '{"jsonrpc":"2.0","id":1,"method":"debug_traceTransaction","params":["<txhash>",{}]}'
    ```
+
+---
+
+[← 45. Dynamo, Cassandra, ScyllaDB](45-dynamo-cassandra-scylla.md) · [Index](README.md) · [47. Build caching →](47-bazel-nx.md)

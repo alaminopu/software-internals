@@ -8,7 +8,7 @@ Source read: `openjdk/jdk` at `83790083` (2026-11-03). That is the **JDK 28** de
 Experiments: **Eclipse Temurin 27.0.1+1** (`jdk-27.0.1.0.2+1`, the newest GA build on Adoptium,
 tarball sha256 checked against the Adoptium API) unpacked in `/tmp`, with its own `javac`, `javap`
 and `jcmd`. For one comparison I also used Debian's **OpenJDK 17.0.21** (already installed via apt).
-Every run used `-Xmx256m` or less. The machine is this orb: **1 CPU** shared with other agents,
+Every run used `-Xmx256m` or less. The test machine is a VM: **1 CPU** shared with other agents,
 about 2 GB RAM, and `ulimit -u` of 7,910. Timings are noisy, so I give ranges where I ran twice.
 The binary (27) is one release behind the source (28). Where the two differ I say so.
 
@@ -414,7 +414,7 @@ removed in 27.0"*.
 
 ### Experiment: bytes per object
 
-No JOL in the orb, so I measured it by hand: allocate 1,000,000 objects of each kind into an
+No JOL in the VM, so I measured it by hand: allocate 1,000,000 objects of each kind into an
 array, run `System.gc()` 3 times before and after with `-XX:+UseSerialGC`, and divide the
 used-heap difference by 1,000,000 (the array of references is allocated before the first
 measurement).
@@ -735,7 +735,7 @@ Each thread does `latch.countDown(); Thread.sleep(2000)`. I read `VmRSS` and `Th
 - The 4,000-platform run died with `pthread_create failed (EAGAIN)` and
   `OutOfMemoryError: unable to create native thread`. The limit was not memory: it was
   `ulimit -u` = 7,910 processes+threads for my user, shared with the other agents' processes.
-  100,000 platform threads were never possible on this orb. That limit is the point of virtual
+  100,000 platform threads were never possible on this VM. That limit is the point of virtual
   threads.
 - 100,000 virtual threads needed only 5 more OS threads than the JVM's baseline 17 (the carrier
   plus scheduler/timer helpers; I did not identify each one). The heap in use
@@ -770,7 +770,7 @@ Each thread does `latch.countDown(); Thread.sleep(2000)`. I read `VmRSS` and `Th
   so it can relocate objects concurrently. Measured on 1 CPU: ZGC 0.85 ms of GC phase pauses vs
   G1's 713 ms, but 3× the run time and 2.1 s of allocation stalls.
 - **Threads as heap objects.** Virtual threads freeze their frames into GC-managed stack chunks
-  and thaw them lazily. Measured: 100,000 sleeping in 177 MB RSS, where this orb could not create
+  and thaw them lazily. Measured: 100,000 sleeping in 177 MB RSS, where this VM could not create
   even 2,400 OS threads.
 
 ## Where to start reading
@@ -800,3 +800,7 @@ Each thread does `latch.countDown(); Thread.sleep(2000)`. I read `VmRSS` and `Th
     jcmd <pid> Compiler.codecache ; jcmd <pid> Thread.print
     java -XX:+PrintFlagsFinal -version | grep -E 'Tier|CompactObject|LoopStrip'
     ```
+
+---
+
+[← 28. CPython](28-cpython.md) · [Index](README.md) · [30. BEAM →](30-beam.md)

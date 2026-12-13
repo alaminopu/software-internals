@@ -14,7 +14,7 @@ cargo binary with no dependencies, 4 files and 1,598 lines: `main.rs`, `shapes.r
 structs), `stats.rs`, and a generated `gen.rs` with 300 functions `f0..f299`. Each `f{i}` calls
 `f{i-1}`. `main.rs` has one deliberate error (`Rect { w: 1.0 }`, a missing field). For salsa
 query counts I ran the server with `RA_LOG=salsa=info`, which logs one line `X: executing query`
-per real execution (`salsa/src/function/execute.rs:48`). The machine is this orb: **1 CPU** shared
+per real execution (`salsa/src/function/execute.rs:48`). The test machine is a VM: **1 CPU** shared
 with other agents and ~2 GB RAM, so latencies vary by 2–3x between runs. I give ranges over 4–5
 runs.
 
@@ -804,3 +804,7 @@ gets early cutoff by comparing values.
    ./ra analysis-stats --no-sysroot .                     # how much of that is std
    RA_LOG=salsa=info ./ra --log-file ra.log               # then drive it from an editor; grep "executing query"
    ```
+
+---
+
+[← 47. Build caching](47-bazel-nx.md) · [Index](README.md) · [49. Doom and Quake →](49-doom-quake.md)

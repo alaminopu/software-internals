@@ -10,14 +10,14 @@ Sources read: `torvalds/linux` at `6628e7d` (2026-11-01, "Linux 7.4-rc1"), spars
 exec-invoke.c}` and `man/bootup.xml`. Spec: *UEFI Specification 2.10* (uefi.org). I checked its table
 of contents for chapter numbers. The behaviour I describe from it (boot manager, boot and runtime
 services, ESP, Secure Boot) is from the spec and from memory, not from a full re-read.
-Binaries actually run: the Debian kernel **6.12.113+deb12-rt-amd64** (`/boot/vmlinuz` in this orb, a
+Binaries actually run: the Debian kernel **6.12.113+deb12-rt-amd64** (`/boot/vmlinuz` in this VM, a
 PREEMPT_RT build, zstd-compressed), QEMU **7.2.22** (Debian) in TCG mode, **SeaBIOS 1.16.2**,
 **OVMF** (EDK II, Debian bookworm `ovmf` package, UEFI 2.70), **GRUB 2.06-13+deb12u2**
 (`grub-pc-bin`, `grub-efi-amd64-bin`, `grub-efi-amd64-signed`), **shim 16.1** (`shim-signed`),
-**systemd-boot 252.39**, gnu-efi 3.0.15, busybox-static, and this orb's own **systemd 252.39** as
+**systemd-boot 252.39**, gnu-efi 3.0.15, busybox-static, and this VM's own **systemd 252.39** as
 PID 1. The source is newer than every binary I ran (kernel 7.4-rc1 vs 6.12, systemd main vs 252).
 Where that matters I say so.
-Machine caveat: the orb is a 1-vCPU Firecracker microVM with no `/dev/kvm`. Every guest boot here is
+Machine caveat: the VM is a 1-vCPU Firecracker microVM with no `/dev/kvm`. Every guest boot here is
 pure software emulation (TCG, see [38-qemu-kvm.md](38-qemu-kvm.md)), shared with other agents. Guest
 clocks and host wall time therefore swing 2-3x between runs. For comparisons I use **QEMU's own CPU
 time** (from `/proc/<pid>/stat`, read when a marker line appears on the serial port). That number
@@ -67,7 +67,7 @@ flowchart TD
     ird --> pid1["exec /init as PID 1<br/>(systemd, or busybox sh here)"]
 ```
 
-### This orb's own boot: no firmware, no bootloader, no initramfs
+### This VM's own boot: no firmware, no bootloader, no initramfs
 
 ```
 $ cat /proc/cmdline
@@ -105,7 +105,7 @@ What this shows:
   `clock pairing hypercall ret 18446744073709551521` (that is -95, `EOPNOTSUPP`), printed every 4 s.
   So the boot messages have scrolled out, and the journal has no older boot either.
   `KernelTimestamp` says the kernel started on 2026-11-01, but the journal begins on 2026-11-03,
-  and dmesg contains `random: crng reseeded due to virtual machine fork`. This orb was resumed from
+  and dmesg contains `random: crng reseeded due to virtual machine fork`. This VM was resumed from
   a snapshot, so "uptime" (42,104 s) is not time since power-on.
   Below I boot the same kind of kernel under QEMU, so every early line can be seen.
 
@@ -704,7 +704,7 @@ initcalls run in the meantime. Code that needs files calls `wait_for_initramfs()
 `kernel_init_freeable` before opening `/dev/console`, and the firmware loader.
 
 Then `/init` is found like this (`main.c:1744`, `:1647-1681`). If `/init` (or `rdinit=`) exists
-in rootfs, run it. Otherwise call `prepare_namespace()` to mount `root=` (this orb's case), then try
+in rootfs, run it. Otherwise call `prepare_namespace()` to mount `root=` (this VM's case), then try
 `init=`, then `/sbin/init`, `/etc/init`, `/bin/init`, `/bin/sh`, and finally panic with `No
 working init found`.
 
@@ -778,7 +778,7 @@ default, and only ordering edges remove it.
 
 ### Experiment: Wants vs Requires, with and without After
 
-Run on this orb's real PID 1 (systemd 252), with throw-away units in `/run/systemd/system`
+Run on this VM's real PID 1 (systemd 252), with throw-away units in `/run/systemd/system`
 (deleted afterwards). `a` sleeps 2 s and succeeds, `fail` sleeps 1 s and exits 1. A target
 `Wants=` units `b`, `c`, `d` and `e`:
 
@@ -896,7 +896,7 @@ socket down with it.
 | `systemd-analyze blame` / `critical-chain` | per-unit start time / the chain of `After=` edges that determined when the target was reached | the timestamps PID 1 stores per unit. They need systemd as PID 1, because they read live state over D-Bus |
 | `systemd-analyze verify` / `dot` | offline: load units, check dependencies and cycles / print the graph | no running manager needed |
 
-This orb's `critical-chain` shows a chain of targets with almost no work on it, because the
+This VM's `critical-chain` shows a chain of targets with almost no work on it, because the
 services that took longest are not on the path to `graphical.target`:
 
 ```
@@ -919,7 +919,7 @@ $ systemd-analyze blame | head -4
 `graphical.target`. `blame` shows work, and `critical-chain` shows waiting. In my QEMU guests
 `/init` was busybox, not systemd, so these tools could not be used there. The task allowed a
 small systemd-based guest image if it booted within about 10 minutes. I chose not to: each busybox
-boot already took 6-30 s of wall time on the shared vCPU, and the orb's own systemd gave real data.
+boot already took 6-30 s of wall time on the shared vCPU, and the VM's own systemd gave real data.
 
 Compare with the TCG guests above. Under QEMU without KVM, the same kind of Debian kernel needed
 4-9 s of guest time to reach `/init`. On Firecracker with KVM, a 6.1 kernel with no initramfs
@@ -971,6 +971,10 @@ initramfs (0 ms), and the only boot phases left are the kernel and systemd.
    `ExitBootServices`).
 10. Related notes: [36-xv6.md](36-xv6.md) (the same journey on a tiny RISC-V kernel: machine mode to
     the first shell), [38-qemu-kvm.md](38-qemu-kvm.md) (TCG, SeaBIOS and earlier boot timings),
-    [15-containers.md](15-containers.md) (Firecracker, the VMM this orb runs on),
+    [15-containers.md](15-containers.md) (Firecracker, the VMM this VM runs on),
     [14-linux-kernel.md](14-linux-kernel.md) (what the kernel does once running),
     [53-linkers-loaders.md](53-linkers-loaders.md) (ELF, sections and linker scripts).
+
+---
+
+[← 57. Text editor buffers](57-text-editors.md) · [Index](README.md) · [59. Lucene and Elasticsearch →](59-lucene-elasticsearch.md)

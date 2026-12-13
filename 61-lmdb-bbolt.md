@@ -22,7 +22,7 @@ mdb_copy`, gcc 12.2, `-O2`), used for `mdb_stat` and a small C program. Python 3
 `lmdb-utils` 0.9.24 was installed too, but I used my 0.9.36 build. **Go 1.26.9** from a go.dev
 tarball, a `bbolt` CLI built from the clone (`go build ./cmd/bbolt`), and a 170-line Go program
 linked against the clone with a `replace` directive.
-Machine caveat: this orb is a 1-vCPU Firecracker VM (Xeon @ 2.60 GHz, 54 MiB L3) with 2 GB
+Machine caveat: this VM is a 1-vCPU Firecracker VM (Xeon @ 2.60 GHz, 54 MiB L3) with 2 GB
 RAM, shared with three other agents. The disk is a virtio block device with ext4. `fdatasync` of
 one 4 KiB page takes a median **0.086 ms** (p99 0.49 ms, 500 calls). I expect a real flush on a
 consumer SSD to be much slower (from experience, not measured here), so every "with fsync" number
@@ -709,3 +709,7 @@ path in place of free pages (section 2). I did not run a write comparison agains
 8. For context: [25-cow-filesystems.md](25-cow-filesystems.md) (the same idea for whole
    filesystems), [02-sqlite.md](02-sqlite.md) (in-place B-tree plus journal or WAL), and
    [08-lsm-trees.md](08-lsm-trees.md) (the opposite trade-off).
+
+---
+
+[← 60. Vector search](60-vector-search.md) · [Index](README.md) · [62. Compression →](62-compression.md)

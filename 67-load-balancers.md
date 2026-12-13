@@ -19,7 +19,7 @@ Experiments ran on **HAProxy 2.6.12** (Debian 12 package, so ~3 years older than
 the algorithms I tested exist in both), **wrk 4.x** (preinstalled), **nftables 1.0.6**, `ipvsadm
 1.31` (installed, but it could not work, see below), clang 14 + iproute2 for XDP, CPython 3.11 for
 simulations, and Katran's own Maglev C++ files compiled into a tiny harness with g++ 12.
-Machine caveat: a 1-vCPU Firecracker VM ("orb"), 2 GB RAM shared with other agents. The running
+Machine caveat: a 1-vCPU Firecracker VM, 2 GB RAM shared with other agents. The running
 kernel is `6.1.158+` and is built **without** `CONFIG_IP_VS`, `CONFIG_NET_IPIP` and
 `CONFIG_BPF_JIT`. So IPVS could not run at all (I used nftables NAT as the L4 stand-in), and XDP
 programs attach but run on the eBPF interpreter. All HAProxy numbers are from a closed-loop load
@@ -594,3 +594,7 @@ passive outlier ejection and keep active checks slow.
 6. `haproxy/src/check.c` `set_server_check_status` for rise/fall.
 7. Mitzenmacher, Richa & Sitaraman, *The Power of Two Random Choices: A Survey of Techniques and
    Results* (2001); Lamping & Veach, *Jump Consistent Hash* (2014) for its 5-line function.
+
+---
+
+[← 66. Gossip and SWIM](66-gossip-swim.md) · [Index](README.md) · [68. Time sync →](68-time-sync.md)

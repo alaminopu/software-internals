@@ -7,7 +7,7 @@ push/pull over TCP), `util.go` (`suspicionTimeout`, `retransmitLimit`, `pushPull
 `config.go` (LAN/WAN/Local defaults), `transport.go`. `hashicorp/serf` at `de09668` (2026-10-15): `serf/serf.go`,
 `serf/lamport.go`, `serf/coalesce*.go`, `serf/query.go`, `serf/snapshot.go`, `serf/messages.go`,
 `serf/delegate.go`, `cmd/serf/command/agent/command.go`. Both are shallow clones in
-`/home/user/workspace/{memberlist,serf}`.
+`workspace/{memberlist,serf}`.
 Papers: Demers et al., *Epidemic Algorithms for Replicated Database Maintenance* (PODC 1987); Das, Gupta and
 Motivala, *SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol* (DSN 2002);
 Dadgar, Phillips and Currey, *Lifeguard: Local Health Awareness for More Accurate Failure Detection*
@@ -19,7 +19,7 @@ commit. For the experiments I used a copy with four extra log lines (`[TRACE] su
 no other change. Serf ran unmodified, built against the same memberlist commit through a `replace`
 directive (Serf's own `go.mod` pins memberlist v0.7.0). Python 3.11 for the epidemic simulation. Packet loss came from `nft`
 (nftables 1.0.6) rules, scoped to one UDP/TCP port and one throwaway Unix user. Pauses came from
-`SIGSTOP`/`SIGCONT`, and CPU limits from a cgroup v2 `cpu.max`. Machine: this orb, a 1-vCPU Firecracker VM
+`SIGSTOP`/`SIGCONT`, and CPU limits from a cgroup v2 `cpu.max`. Machine: a test VM, a 1-vCPU Firecracker VM
 with 2 GB RAM shared with other agents. All "nodes" are processes on `127.0.0.1`, so network RTT is about zero.
 Every timing below is protocol timers plus scheduling noise, not network delay. 100 nodes in 11 processes used
 about 160 MB RSS.
@@ -686,3 +686,7 @@ What it shows:
 8. Demers et al. (1987) for the anti-entropy vs rumor mongering trade-off, and
    [45-dynamo-cassandra-scylla.md](45-dynamo-cassandra-scylla.md) §5 for the heartbeat + phi accrual
    alternative.
+
+---
+
+[← 65. gRPC, HTTP/2, protobuf](65-grpc-http2-protobuf.md) · [Index](README.md) · [67. Load balancers →](67-load-balancers.md)

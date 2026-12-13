@@ -9,7 +9,7 @@ Experiments: **rustc 1.99.1 / cargo 1.99.1**, installed with rustup (minimal pro
 dependency, so the code I read is the code I ran (features `rt`, `rt-multi-thread`, `macros`,
 `time`, `net`, `sync`, `io-util`; cargo resolved mio 1.2.4, the version I read). The tokio build
 took 28 s with `-j1` and peaked at 424 MB RSS. Also used: `strace 6.1`, `rustc --emit=mir`,
-Python 3.11 as a TCP client. The orb has 1 CPU shared with other agents, so the
+Python 3.11 as a TCP client. The VM has 1 CPU shared with other agents, so the
 nanosecond timings drift by ±30% between runs. I show several runs where it matters.
 
 ## What it is
@@ -288,7 +288,7 @@ What the numbers say:
   I didn't measure the malloc overhead alone).
 - **Spawn takes 0.3–0.8 µs** on one thread. With `multi_thread`, spawning from outside a
   worker takes 2–2.6 µs: every task goes through the mutex-protected inject queue and may unpark a
-  worker (and on this 1-CPU orb the worker threads compete with the spawner).
+  worker (and on this 1-CPU VM the worker threads compete with the spawner).
 - On multi_thread "first poll" printed 0–116 ns because the workers had already polled
   most tasks while the spawn loop was still running, so it is not a real measurement.
 
@@ -808,3 +808,7 @@ method as "cancel safe" or not (the comment on `JoinHandle`, `join.rs:31`, is on
    strace -f -e trace=epoll_ctl,epoll_wait ./server
    # watch tasks live: tokio-console (needs RUSTFLAGS="--cfg tokio_unstable")
    ```
+
+---
+
+[← 32. LuaJIT](32-luajit.md) · [Index](README.md) · [34. The CPU →](34-cpu.md)

@@ -236,3 +236,7 @@ Appending to one file is also faster than random writes.
 1. `btreeInt.h` header comment: the file format, explained in prose.
 2. `vdbe.c`: pick an opcode from `EXPLAIN` output and read its `case`.
 3. `wal.c` header comment: the WAL format and checkpoint rules.
+
+---
+
+[← 01. Parca](01-parca.md) · [Index](README.md) · [03. Git →](03-git.md)

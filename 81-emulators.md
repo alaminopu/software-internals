@@ -20,7 +20,7 @@ boot ROMs, so I used the rgbds v1.0.4 Linux release binary. Test ROMs: Blargg's 
 (`retrio/gb-test-roms` mirror at `c240dd7`), mooneye-test-suite release `mts-20240926-1737-443f6e1`,
 dmg-acid2 v1.0 and its reference PNG, and `nestest.nes` with `nestest.log` (8,991 lines) from
 qmtpro.com. All are freely distributed test ROMs. I used no commercial games.
-The machine is this orb: 1 vCPU (Xeon, Ice Lake class), 2 GB RAM shared with other agents, no
+The test machine is a VM: 1 vCPU (Xeon, Ice Lake class), 2 GB RAM shared with other agents, no
 hardware perf counters. Timings are CPU time (`CLOCK_PROCESS_CPUTIME_ID`), best or median of 5-9
 interleaved runs.
 
@@ -741,3 +741,7 @@ dispatch in language VMs), [31-wasmtime.md](31-wasmtime.md) (ahead-of-time and b
 instead of interpretation), [34-cpu.md](34-cpu.md) (branch prediction, which the dispatch loop
 exercises), [49-doom-quake.md](49-doom-quake.md) (software rendering of a whole frame, the opposite
 of a PPU that draws while the beam moves).
+
+---
+
+[← 80. Stockfish](80-stockfish.md) · [Index](README.md) · [82. Map routing →](82-map-routing.md)

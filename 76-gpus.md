@@ -1,11 +1,11 @@
 # GPUs: thousands of slow threads that hide memory latency
 
-**This orb has no GPU.** I checked: there is no `/dev/dri`, no `/dev/nvidia*`, no `/dev/kfd`,
+**This VM has no GPU.** I checked: there is no `/dev/dri`, no `/dev/nvidia*`, no `/dev/kfd`,
 and no `/sys/class/drm`. Note [21-browser-rendering.md](21-browser-rendering.md) saw the same
 thing from Chrome, which reported `SwiftShader Device (Subzero)` as its "GPU". So every fact in
 this note comes from one of four kinds of evidence, and I label each one:
 
-- **[measured-CPU]**: a run on this orb's CPU, through Mesa's software Vulkan driver or Python.
+- **[measured-CPU]**: a run on this VM's CPU, through Mesa's software Vulkan driver or Python.
 - **[sim]**: my own small Python simulators. They show the *mechanism* and use parameters I chose.
   They are not measurements of any GPU.
 - **[compiled]**: real GPU machine code from real compilers (LLVM's NVPTX and AMDGPU backends,
@@ -32,7 +32,7 @@ Binaries run: Debian 12 **Mesa 22.3.6** (lavapipe/llvmpipe on **LLVM 15.0.6**), 
 built Mesa's `spirv2nir` tool from the `0b6d3f4` source (meson, `ninja -j1`, 375 steps, peak RSS
 318 MB). **The Mesa source I read is four years newer than the Mesa 22.3.6 driver I ran**, and I
 say where that matters.
-Machine: this orb. It has 1 vCPU (Xeon, Ice Lake class, AVX-512), 2 GB RAM, and is shared with
+Machine: a test VM. It has 1 vCPU (Xeon, Ice Lake class, AVX-512), 2 GB RAM, and is shared with
 other agents. CPU timings are medians of 5-15 runs, and I repeated runs in interleaved rounds.
 
 ## What it is
@@ -60,9 +60,9 @@ Three hardware ideas make this cheap:
 2. **A huge register file instead of big caches.** Every resident thread keeps its registers on
    chip all the time, so switching warps costs nothing. An NVIDIA SM (streaming multiprocessor,
    the GPU's "core") has 64K 32-bit registers, which is **256 KB** [doc: CUDA guide §5.1]. That
-   is 5x the 48 KiB L1 data cache of this orb's CPU core.
+   is 5x the 48 KiB L1 data cache of this VM's CPU core.
 3. **Memory built for bandwidth, not latency.** HBM3 on an H100 delivers **3.35 TB/s** [doc:
-   H100 datasheet]. This orb's DRAM measured **17.5-28 GB/s** ([34-cpu.md](34-cpu.md)). The
+   H100 datasheet]. This VM's DRAM measured **17.5-28 GB/s** ([34-cpu.md](34-cpu.md)). The
    hardware rewards threads that access memory together (*coalescing*, section 3).
 
 ```mermaid
@@ -81,7 +81,7 @@ flowchart TD
 The H100 numbers in the diagram (132 SMs, 50 MB L2) come from NVIDIA's Hopper architecture blog
 [doc]. What I could run here is the *software* version of this whole stack:
 
-| Layer | On a real GPU | What ran on this orb |
+| Layer | On a real GPU | What ran on this VM |
 |---|---|---|
 | API | Vulkan / WebGPU | Vulkan 1.3 via wgpu 0.32 |
 | Driver + compiler | RADV + ACO, NVIDIA blob, ... | **lavapipe** (Mesa's Vulkan-on-CPU) + llvmpipe + LLVM 15 |
@@ -96,7 +96,7 @@ CUDA guide §5.1]). Each cycle, each of its schedulers picks *any* warp whose ne
 ready. A warp that waits for memory just isn't picked. All warps' registers stay on chip, so this
 is not a context switch. It is a multiplexer choosing which register-file slice to read.
 
-| | This orb's CPU core ([34-cpu.md](34-cpu.md)) | One NVIDIA SM (CC 8.6/9.0) [doc] |
+| | This VM's CPU core ([34-cpu.md](34-cpu.md)) | One NVIDIA SM (CC 8.6/9.0) [doc] |
 |---|---|---|
 | Threads that hold state in hardware | 1 (2 with SMT) | up to 1,536 / 2,048 |
 | How latency is hidden | out-of-order window, prefetchers, 3 cache levels | switch to another ready warp |
@@ -668,7 +668,7 @@ bandwidth)`. **Arithmetic intensity** (AI) is FLOPs per byte moved from DRAM. Th
 | H100 SXM, FP16 tensor (dense) | 989.4 TFLOP/s | 3.35 TB/s | **295** | [doc] |
 | H100 SXM, FP32 lanes | 66.9 TFLOP/s | 3.35 TB/s | 20 | [doc] |
 | RTX 4090, FP16 tensor, FP32 accumulate | 165.2 TFLOP/s | 1.008 TB/s | 164 | [doc] |
-| this orb, 1 core, fp32 | 0.181 TFLOP/s (numpy sgemm, best) | 26.6 GB/s (numpy GEMV 64 MiB) | **6.8** | [measured-CPU] |
+| this VM, 1 core, fp32 | 0.181 TFLOP/s (numpy sgemm, best) | 26.6 GB/s (numpy GEMV 64 MiB) | **6.8** | [measured-CPU] |
 
 | Kernel | AI (FLOP/byte) | H100 bound | RTX 4090 bound | this core |
 |---|---|---|---|---|
@@ -702,7 +702,7 @@ my arithmetic):
 |---|---|---|---|
 | H100 SXM | 3.35 TB/s | ~880 | [doc] spec, upper bound |
 | RTX 4090 | 1.008 TB/s | ~265 | [doc] spec, upper bound |
-| this orb, 1 core | 14-28 GB/s | ~4-7 | note 52 measured 14.3 GB/s for Q4_0 decode |
+| this VM, 1 core | 14-28 GB/s | ~4-7 | note 52 measured 14.3 GB/s for Q4_0 decode |
 
 So a GPU speeds up decode by its **bandwidth** ratio (~120-240x here), not its FLOP ratio
 (~5,000x for tensor FP16 vs this core). The FLOPs pay off when you raise the AI. Prefill
@@ -850,3 +850,7 @@ Related notes: [34-cpu.md](34-cpu.md) (the latency-oriented design, SIMD, the ba
 used above), [52-llama-cpp.md](52-llama-cpp.md) (decode is a bandwidth benchmark),
 [21-browser-rendering.md](21-browser-rendering.md) (GPU compositing, SwiftShader),
 [49-doom-quake.md](49-doom-quake.md) (software rasterizers by scanline).
+
+---
+
+[← 75. Image formats](75-image-formats.md) · [Index](README.md) · [77. GHC →](77-ghc-haskell.md)

@@ -8,7 +8,7 @@ Experiments: the official **lua-5.5.1** and **lua-5.4.8** tarballs from lua.org,
 the dev repo has no `luac.c`. The release core files match the repo: `lparser.c`, `ltable.c`,
 `lstring.c`, `ldo.c`, `lapi.c` and `lopcodes.h` are identical, and `lvm.c`, `lcode.c` and `lgc.c`
 differ by 5–20 diff lines. I also wrote small C programs linked against `liblua.a` to look at
-internal structs. The machine is this orb: 1 CPU shared with other jobs, so timings are best of
+internal structs. The test machine is a VM: 1 CPU shared with other jobs, so timings are best of
 5–15 runs and still somewhat noisy.
 
 ## What it is
@@ -914,3 +914,7 @@ from it.
    src/lua -e 'local t = {} for i = 1, 1e5 do t[i] = i end print(collectgarbage("count"))'
    src/lua -e 'print(collectgarbage("generational"), collectgarbage("incremental"))'
    ```
+
+---
+
+[← 21. Browser rendering](21-browser-rendering.md) · [Index](README.md) · [23. PostgreSQL →](23-postgresql.md)

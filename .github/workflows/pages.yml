@@ -1,0 +1,74 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MkDocs Material
+        run: pip install --no-cache-dir "mkdocs-material>=9.5,<10"
+
+      - name: Prepare docs directory
+        run: |
+          python3 - <<'PY'
+          import glob, os, shutil
+
+          os.makedirs("docs", exist_ok=True)
+          shutil.copytree("images", "docs/images", dirs_exist_ok=True)
+
+          readme = open("README.md", encoding="utf-8").read()
+          lines = [
+              l for l in readme.splitlines()
+              if not l.startswith("> **Read online:**")
+          ]
+          index_md = "\n".join(lines).replace(
+              "[MIT License](LICENSE)",
+              "[MIT License](https://github.com/alaminopu/software-internals/blob/main/LICENSE)",
+          ) + "\n"
+          open("docs/index.md", "w", encoding="utf-8").write(index_md)
+
+          for src in sorted(glob.glob("[0-9]*.md")):
+              content = open(src, encoding="utf-8").read()
+              content = content.replace("[Index](README.md)", "[Index](index.md)")
+              open(os.path.join("docs", src), "w", encoding="utf-8").write(content)
+          PY
+
+      - name: Build site
+        run: mkdocs build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

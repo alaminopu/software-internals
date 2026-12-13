@@ -23,7 +23,7 @@ source is ~1.6 vs a 1.2.4 binary. I point this out where it matters. I wrote the
 parser and baseline Huffman decoder (`jpg.py`, 150 lines), a hand JPEG encoder in numpy, a PNG
 chunk/filter analyser, an ISO-BMFF box dumper, and an SSIM in numpy. Corpus: Kodak `kodim03`, `kodim05`,
 `kodim23` (768×512, freely distributed), an 800×600 terminal screenshot that I rendered with headless
-Chrome, and a 768×512 synthetic gradient. Machine: this orb, 1 vCPU (Xeon @ 2.6 GHz, Ice Lake class,
+Chrome, and a 768×512 synthetic gradient. Machine: a test VM, 1 vCPU (Xeon @ 2.6 GHz, Ice Lake class,
 AVX2 + AVX-512), 2 GB RAM shared with other agents. Timings are `perf stat` task-clock CPU time
 (best and median of N, single thread), and they are noisy.
 
@@ -333,7 +333,7 @@ and announcement (not verified here, and not packaged in bookworm): it uses adap
 (different effective steps per block, from a visual model), JPEG XL-derived quant tables, optional XYB
 colour inside an ICC profile, and float/16-bit internal precision. The encoder claims about 35 % smaller
 files at high quality. The decoder also outputs >8-bit results from ordinary JPEGs. I did not build
-it: it pulls in Highway and a C++ toolchain build that I judged too heavy for this shared 1-CPU orb.
+it: it pulls in Highway and a C++ toolchain build that I judged too heavy for this shared 1-CPU VM.
 
 ## 4. PNG: per-row filters, DEFLATE, chunks, interlacing
 
@@ -773,3 +773,7 @@ Related notes: [51-ffmpeg-video.md](51-ffmpeg-video.md) (the same transforms in 
 [62-compression.md](62-compression.md) (DEFLATE, Huffman, ANS), [34-cpu.md](34-cpu.md) (SIMD),
 [21-browser-rendering.md](21-browser-rendering.md) (the rendering pipeline that ends up calling these
 decoders), [74-text-rendering.md](74-text-rendering.md) (gamma-correct blending of glyphs).
+
+---
+
+[← 74. Text rendering](74-text-rendering.md) · [Index](README.md) · [76. GPUs →](76-gpus.md)

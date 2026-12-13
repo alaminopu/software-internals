@@ -8,11 +8,11 @@ Source read: `opencontainers/runc` at `130fae3` (2026-11-02, a shallow clone, wh
 `src/jailer`, `resources/seccomp`). For the kernel side I read single files from
 `torvalds/linux` at `6628e7d` (7.4-rc1) with `git show`: `kernel/signal.c`, `fs/overlayfs/`,
 `mm/memcontrol.c` and `kernel/sched/fair.c`.
-Experiments: the orb's kernel, **Linux 6.1.158** (1 vCPU, about 2 GB RAM, cgroup v2 only), with
+Experiments: the VM's kernel, **Linux 6.1.158** (1 vCPU, about 2 GB RAM, cgroup v2 only), with
 `unshare` and `ip` from util-linux/iproute2, **runc 1.5.2** (already installed, `spec: 1.3.0`),
 **runsc release-20261102.0** (the prebuilt gVisor release tarball, sha512 checked), a static
 busybox rootfs, `strace`, and a small C program built with `gcc -static`. **`/dev/kvm` does not
-exist in this orb** (orbs don't expose KVM), so I couldn't run Firecracker or gVisor's KVM
+exist in this VM** (VMs don't expose KVM), so I couldn't run Firecracker or gVisor's KVM
 platform. The Firecracker sections are from source and docs only. Other agents share the
 CPU, so every timing is a small-sample measurement on a noisy machine.
 
@@ -62,7 +62,7 @@ flowchart TD
     end
 ```
 
-**This orb is itself the third kind.** `systemd-detect-virt` prints `kvm`, `lscpu` shows
+**This VM is itself the third kind.** `systemd-detect-virt` prints `kvm`, `lscpu` shows
 `Hypervisor vendor: KVM`, and `/proc/1/cgroup` is `0::/init.scope`, so PID 1 is a real
 systemd in its own VM, not a container. The kernel command line gives away *which* VMM:
 
@@ -77,10 +77,10 @@ root=/dev/vda ... virtio_mmio.device=4K@0xc0004000:9 ip=169.254.0.21::...:eth0:o
 because Firecracker has no PCI bus by default (`/sys/bus/pci` does not exist here). There is an ACPI device named
 `FCVMGID:00` bound to the `vmgenid` driver, and `dmesg` shows
 `random: crng reseeded due to virtual machine fork`. That is Firecracker's VM Generation ID
-telling the guest it was restored from a snapshot (my inference: the orb was paused and
+telling the guest it was restored from a snapshot (my inference: the VM was paused and
 resumed). Current Firecracker names that device `VMGENCTR` (`src/vmm/src/devices/acpi/vmgenid.rs:160`).
 According to the changelog and PR #5760 (from the web, not code I ran), it used `FCVMGID` until
-2026, so this orb's VMM is an older Firecracker release. Inside the VM, my shell runs in the cgroup
+2026, so this VM's VMM is an older Firecracker release. Inside the VM, my shell runs in the cgroup
 `/amp.slice/amp-workload.slice/amp-run-<pid>.scope`, with `memory.max = 1610612736` (1.5 GiB)
 on `amp-workload.slice`.
 
@@ -213,7 +213,7 @@ by 1000 on disk. This is the basis of rootless containers (Podman, `runc --rootl
 cgroup v2 is a single tree of directories under `/sys/fs/cgroup`. You create a group with
 `mkdir`, move a process in by writing its PID to `cgroup.procs`, and set limits by writing to
 files. A controller is available in a child only if the parent lists it in
-`cgroup.subtree_control`. In this orb, `amp-workload.slice` enables only `memory pids` for its
+`cgroup.subtree_control`. In this VM, `amp-workload.slice` enables only `memory pids` for its
 children, but `amp.slice` enables `cpu io memory pids`. So I made my test groups directly under
 `amp.slice` (and removed them afterwards).
 
@@ -259,7 +259,7 @@ Memory cgroup out of memory: Killed process 49155 (python3) total-vm:77496kB, an
 About 7 MiB was the Python interpreter itself. The process died on the chunk that would have
 taken it past 64 MiB: `memory.peak` is exactly the limit. The kernel hit the limit
 **113 times** (`max 113`) and reclaimed something each time, before reclaim stopped helping and
-it killed. The orb had about 800 MB free when I started, so this was the cgroup's limit at
+it killed. The VM had about 800 MB free when I started, so this was the cgroup's limit at
 work, not a machine-wide memory shortage (`constraint=CONSTRAINT_MEMCG`).
 
 **CPU.** `cpu.max` is "`$QUOTA $PERIOD`" in microseconds. CFS bandwidth control gives the group
@@ -669,7 +669,7 @@ same bundle.
 
 ## 7. Firecracker: a minimal VMM on KVM
 
-*(Source and docs only: no `/dev/kvm` in this orb. But the orb itself appears to be a
+*(Source and docs only: no `/dev/kvm` in this VM. But the VM itself appears to be a
 Firecracker guest, see "What it is".)*
 
 KVM turns the Linux kernel into a hypervisor: a user-space program opens `/dev/kvm`, creates
@@ -685,7 +685,7 @@ process runs the following threads: API, VMM and vCPU(s)." The guest sees only v
 **net**, **block** and **vsock** devices (plus balloon, entropy, pmem in
 `src/vmm/src/devices/virtio/`), a serial port, and a partial i8042 keyboard controller whose only
 job is to let the guest request a reset. All devices are **virtio over MMIO**, with no PCI by
-default, which is what this orb's `pci=off` and `virtio_mmio.device=` arguments are.
+default, which is what this VM's `pci=off` and `virtio_mmio.device=` arguments are.
 
 The vCPU loop is short. `run_emulation` (`src/vmm/src/vstate/vcpu.rs:407`) calls
 `self.kvm_vcpu.fd.run()` and hands the exit to `handle_kvm_exit`. An MMIO read or write goes to
@@ -741,7 +741,7 @@ to go from receiving the Firecracker InstanceStart API call to the start of the 
 user-space `/sbin/init`". `docs/design.md` claims "5 microVMs per host core per second". Snapshots
 make this faster still: a paused VM's memory and device state can be saved and restored, and on
 restore Firecracker changes the **VMGenID** so the guest reseeds its random number generator.
-Restored clones must not share random state. This orb's `dmesg` line
+Restored clones must not share random state. This VM's `dmesg` line
 `crng reseeded due to virtual machine fork` is that mechanism at work.
 
 ### Comparing the three
@@ -773,7 +773,7 @@ Restored clones must not share random state. This orb's `dmesg` line
   Linux but puts it behind KVM and a device model small enough to audit: 27 syscalls for a
   vCPU thread.
 - **The layers stack.** gVisor runs inside namespaces and seccomp, Firecracker runs inside the
-  jailer's namespaces and cgroups, and this orb is a Firecracker guest whose processes run in
+  jailer's namespaces and cgroups, and this VM is a Firecracker guest whose processes run in
   cgroup v2 slices.
 
 ## Where to start reading
@@ -808,3 +808,7 @@ Restored clones must not share random state. This orb's `dmesg` line
    - `mkdir -p b/rootfs/bin && cp $(which busybox) b/rootfs/bin/ && cd b && runc spec && sudo runc run x`.
    - The same bundle with `sudo runsc --platform=systrap --network=none run y`. Add
      `--strace --debug-log=/tmp/gv/` to see the Sentry handle each syscall.
+
+---
+
+[← 14. Linux kernel](14-linux-kernel.md) · [Index](README.md) · [16. Raft and etcd →](16-raft-etcd.md)

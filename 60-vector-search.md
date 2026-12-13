@@ -26,7 +26,7 @@ built from the clone with PGXS (`make`, default `-march=native`) against Debian'
 The data is **GloVe 6B 100-d** word vectors (`fse/glove-wiki-gigaword-100` on Hugging Face). I
 fetched only the first 101,000 rows (the most frequent words, 40 MB) with an HTTP range request.
 I normalized them to unit length, shuffled them, and split them into 100,000 base vectors and
-1,000 queries. The ground truth is the exact top-10 from `IndexFlatL2`. The machine is this orb:
+1,000 queries. The ground truth is the exact top-10 from `IndexFlatL2`. The test machine is a VM:
 1 vCPU (Xeon @ 2.60 GHz, AVX-512), 2 GB RAM shared with three other agents, and no hardware
 perf counters. All Python timings are best-of-3 CPU time (`time.process_time`) with 1 thread. The
 Postgres timings are best-of-3 wall time. Neighbours were busy during several runs, so QPS
@@ -822,3 +822,7 @@ planner), [34-cpu.md](34-cpu.md) (cache misses, bandwidth, SIMD), [52-llama-cpp.
 (where embeddings come from, quantization of weights),
 [59-lucene-elasticsearch.md](59-lucene-elasticsearch.md) (inverted indexes, segments and merges
 that rebuild Lucene's per-segment HNSW graphs).
+
+---
+
+[← 59. Lucene and Elasticsearch](59-lucene-elasticsearch.md) · [Index](README.md) · [61. LMDB and bbolt →](61-lmdb-bbolt.md)

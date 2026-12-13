@@ -6,7 +6,7 @@ Source read: `llvm/llvm-project` at `08458ae` (`main`, 2026-11-03). This is a bl
 (`llvm/lib/Analysis/InlineCost.cpp`). For Rust: `rust-lang/rust` at `6a98084` (2026-11-03), a sparse
 checkout of `compiler/rustc_borrowck/` and `compiler/rustc_middle/src/mir/`, plus
 `compiler/rustc_session/src/config.rs` fetched on its own.
-Experiments: Debian's **clang/opt/llc 14.0.6** (already on the orb), and a temporary rustup
+Experiments: Debian's **clang/opt/llc 14.0.6** (already on the VM), and a temporary rustup
 **minimal nightly, rustc 1.101.0-nightly (1c3a65069 2026-11-02)**, which bundles LLVM 23.1.5. I installed
 the nightly under `/tmp` and deleted it afterwards. LLVM line numbers refer to `main`. LLVM 14 is
 four years older, so its pass names and some output differ from `main`. I say where that matters.
@@ -725,3 +725,7 @@ toolchain to confirm that.
    - `rustc +nightly --crate-type=lib -Zdump-mir=<fn> -Zdump-mir-dir=dump f.rs` (read
      `*.nll.0.mir` for regions and loans)
    - `rustc +nightly -Zpolonius=off ...` to compare NLL with Polonius
+
+---
+
+[← 12. OpenTelemetry Collector](12-otel-collector.md) · [Index](README.md) · [14. Linux kernel →](14-linux-kernel.md)

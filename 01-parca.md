@@ -243,3 +243,7 @@ small integers.
   BPF hashing that no longer exists.
 - **Possible bug, not confirmed by a test:** `pkg/query/flamegraph_arrow.go:1689`
   uses `max` where `min` is expected for `smallestDiffValue`.
+
+---
+
+[Index](README.md) · [02. SQLite →](02-sqlite.md)

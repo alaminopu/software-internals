@@ -25,7 +25,7 @@ binaries need glibc 2.43 and oneTBB, so I ran them through the dynamic loader of
 Ubuntu 26.04 sysroot (`ld-linux-x86-64.so.2 --library-path ...`). Nothing was built from source.
 The source I read is from a few days after the v26.10.0 release. Nothing I describe looked
 different between them, but I did not diff them.
-The machine is this orb: 1 vCPU, 2 GB RAM shared with other agents. All timings are single-threaded
+The test machine is a VM: 1 vCPU, 2 GB RAM shared with other agents. All timings are single-threaded
 (`-t 1`) and noisy. I report CPU time or medians of 1,000 queries, and I interleaved the
 configurations I compare. Peak RSS stayed under 220 MB everywhere (OSRM extract 194 MB, my Python
 experiment 218 MB).
@@ -370,7 +370,7 @@ Three details:
 
 ### Experiment: OSRM query latency over HTTP
 
-Two `osrm-routed -t 1` servers (CH on one, MLD on the other) ran as orb services. I sent the same
+Two `osrm-routed -t 1` servers (CH on one, MLD on the other) ran as background services. I sent the same
 1,000 random pairs (my node coordinates) to both, alternating which server went first, over
 keep-alive HTTP. `osrm-routed` closes a keep-alive connection after 512 requests (its
 `Keep-Alive: timeout=5, max=512` header), so the client reconnects.
@@ -689,3 +689,7 @@ Related notes: [60-vector-search.md](60-vector-search.md) (HNSW: greedy graph se
 distance heuristic and express layers, approximate where CH is exact),
 [42-dns-bgp.md](42-dns-bgp.md) (BGP is routing too, but distributed, policy-driven and without
 a global view), [34-cpu.md](34-cpu.md) (why node renumbering and sorted bucket arrays matter).
+
+---
+
+[← 81. Emulators](81-emulators.md) · [Index](README.md)

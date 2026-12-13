@@ -13,7 +13,7 @@ doomwiki.org) and the shareware **Quake 1.06** `quake106.zip` from id's idstuff 
 unpacked its LHA `resource.1` with `lhasa` (apt) to get `id1/pak0.pak` (md5 `5906e599…`, which
 matches the 1.06 entry on quakewiki.org). I parsed the WAD, the PAK, the BSP and `progs.dat`
 with small Python 3.11 scripts (standard library only). I did **not** run Quake itself. All Quake
-numbers come from parsing its files. The orb has 1 shared CPU, so frame rates jump around between
+numbers come from parsing its files. The VM has 1 shared CPU, so frame rates jump around between
 runs (789 to 1,832 fps for the same demo). Per-frame counts are exact. Times are medians.
 
 Secondary sources, cited where used: Michael Abrash, *Graphics Programming Black Book* (1997,
@@ -359,7 +359,7 @@ The 3D view is 320x168 (the 32-pixel status bar is excluded), so 53,760 pixels:
 | floor/ceiling spans | 156 | 353 | 556 | |
 | pixels from spans | 19,450 | 36,185 | 43,469 | |
 | **pixels written / 53,760** | **1.076** | 1.254 | 2.247 | min exactly 1.000 |
-| `R_RenderPlayerView` time | 70 µs | 105 µs | 581 µs | on this orb, at `-O2` |
+| `R_RenderPlayerView` time | 70 µs | 105 µs | 581 µs | on this VM, at `-O2` |
 | `P_Ticker` (all game logic for one tic) | 9.1 µs | 18.8 µs | 79 µs | |
 
 What this shows:
@@ -373,7 +373,7 @@ What this shows:
   monsters.
 - The hard limits were far away for the original maps (33 of 128 visplanes at most). Custom
   maps with complex floors did hit them.
-- A whole 3D view renders in about 70 µs on this orb's 2.6 GHz Xeon core. A 66 MHz 486 has 1/40
+- A whole 3D view renders in about 70 µs on this VM's 2.6 GHz Xeon core. A 66 MHz 486 has 1/40
   of the clock and does much less work per clock. Outside `-timedemo`, Doom draws at most one frame per tic
   (`TryRunTics` waits for a new tic), so 35 fps is its ceiling on any machine. I did not measure a
   486. In my build, the frame loop's total of 331 µs per frame is mostly
@@ -983,3 +983,7 @@ not predicted. They are drawn where the last packet put them.
    python3 -c "import struct;d=open('DOOM1.WAD','rb').read();print(struct.unpack_from('<4sii',d))"
    sudo apt install lhasa && unzip quake106.zip && lha x resource.1   # -> id1/pak0.pak
    ```
+
+---
+
+[← 48. Language servers](48-rust-analyzer.md) · [Index](README.md) · [50. TeX →](50-tex.md)
