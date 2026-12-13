@@ -494,6 +494,7 @@ flowchart TD
     pq key, input = EC key). When SPQR has no key yet, the salt is `None`, which gives the plain
     Double Ratchet key. That is why my implementation, which leaves SPQR out, still reproduces the
     chain-key vector.
+
 - On receive, the SPQR state is only committed after the MAC check and the AES decryption succeed:
   `// Commit SPQR state only after all verification passed` (`triple_ratchet.rs:290-291`). Forged
   messages cannot move the post-quantum state.

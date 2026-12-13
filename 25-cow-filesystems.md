@@ -529,6 +529,7 @@ are worth a closer look:
     extents work, not measured: even after deleting `snap`, those 8 MiB stay allocated until
     `vol/big` is rewritten or defragmented. Some call these "bookend extents". It is a real space
     cost of immutable extents.
+
 - The snapshot owns 16 KiB exclusively: its own root node.
 
 **Experiment: `cp --reflink` vs a full copy.** A 128 MiB random file, the page cache dropped

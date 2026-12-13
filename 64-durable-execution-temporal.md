@@ -359,6 +359,7 @@ run twice (see the DBOS comparison in section 8). The server owns the retry loop
 
     That is why event 17 in section 1 carries `attempt=2` and `lastFailure`, and attempt 1 left no
     event at all. A flapping activity that retries 1,000 times costs 3 events, not 3,000.
+
 - **Eager dispatch.** When a worker completes a workflow task that schedules an activity, it
   can ask for the activity task in the same response. History then skips matching entirely
   (`system.enableActivityEagerExecution` defaults to true). The server's
