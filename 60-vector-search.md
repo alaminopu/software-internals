@@ -289,7 +289,6 @@ xychart-beta
 
 pgvector with M=16 (section 7) gets the same recall as hnswlib M=16, to within ±0.02 at every ef.
 
-
 A larger M makes every query step more expensive, but at equal recall it still wins at the
 high-recall end. At recall ≈ 0.985, M=32 runs at 9.6k QPS (ef 80), M=16 at about 8.6k
 (interpolated between ef 80 and 160), and M=8 at 4.9k (ef 320). M=8 cannot get past 0.984

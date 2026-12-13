@@ -164,7 +164,7 @@ same-direction runs. HarfBuzz shapes each run in its direction and reverses RTL 
 HarfBuzz does not implement bidi. Callers use ICU, fribidi, or their own.
 
 HarfBuzz also needs enough grapheme logic of its own that shaping RTL text cannot split a grapheme.
-`hb_set_unicode_props` (`hb-ot-shape.cc:471-548`) marks marks, emoji skin-tone modifiers
+`hb_set_unicode_props` (`hb-ot-shape.cc:471-548`) flags combining marks, emoji skin-tone modifiers
 (U+1F3FB–1F3FF), the second regional indicator of a pair, ZWJ + Extended_Pictographic, and tag
 characters (E0020–E007F, used by the Scotland flag) as *continuations*. `hb_form_clusters`
 (`:581`) then merges each grapheme into one cluster.

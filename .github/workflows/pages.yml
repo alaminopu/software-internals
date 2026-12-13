@@ -55,6 +55,8 @@ jobs:
           PY
 
       - name: Build site
+        env:
+          NO_MKDOCS_2_WARNING: "1"
         run: mkdocs build
 
       - name: Upload artifact

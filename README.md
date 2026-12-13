@@ -4,14 +4,14 @@ Source-code deep dives and hands-on experiments covering the internals of **82 s
 
 > **Read online:** [alaminopu.github.io/software-internals](https://alaminopu.github.io/software-internals/) (searchable reader with rendered Mermaid diagrams)
 
-### What each note includes
+## What each note includes
 
 - **Exact source references** — pinned commit hashes, file paths, and line numbers from the real codebases.
 - **Hands-on experiments** — reproducible commands, traces, and benchmarks run against real binaries (mostly on a 1-vCPU, 2 GB RAM Linux 6.1 KVM VM, so treat absolute timings as order-of-magnitude comparisons).
 - **711 Mermaid diagrams and SVGs** — architecture flows, sequence diagrams, state machines, and measured charts.
 - **Where to start reading** — curated entry points into each codebase if you want to explore the source yourself.
 
-### Categories
+## Categories
 
 - [Databases and Storage Engines](#databases-and-storage-engines) (14)
 - [Distributed Systems, Consensus and Messaging](#distributed-systems-consensus-and-messaging) (9)
