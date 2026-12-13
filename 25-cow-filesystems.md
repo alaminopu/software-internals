@@ -514,21 +514,21 @@ are worth a closer look:
 - `qgroup` says `vol` **references 72 MiB** although its file is 64 MiB. `filefrag -v` explains
   why:
 
-  ```
-  vol/big   0..2559   -> 15616..18175  shared   # front part of the ORIGINAL extent
-            2560..4607 -> 22672..24719          # the new 8 MiB extent
-            4608..7055 -> 20224..22671  shared  # back part of the SAME original extent
-            7056..16383 -> 27904..37231 shared
-  snap/big  0..7055   -> 15616..22671  shared   # the original extent, whole
-            7056..16383 -> 27904..37231 shared
-  ```
+    ```
+    vol/big   0..2559   -> 15616..18175  shared   # front part of the ORIGINAL extent
+              2560..4607 -> 22672..24719          # the new 8 MiB extent
+              4608..7055 -> 20224..22671  shared  # back part of the SAME original extent
+              7056..16383 -> 27904..37231 shared
+    snap/big  0..7055   -> 15616..22671  shared   # the original extent, whole
+              7056..16383 -> 27904..37231 shared
+    ```
 
-  The original 27.6 MiB extent (disk blocks 15616–22671) is still referenced by `vol` at both
-  ends, so the whole extent stays allocated, including the 8 MiB in the middle that `vol` no
-  longer uses. Qgroups count whole extents, so they report 64 + 8 = 72. My inference from how
-  extents work, not measured: even after deleting `snap`, those 8 MiB stay allocated until
-  `vol/big` is rewritten or defragmented. Some call these "bookend extents". It is a real space
-  cost of immutable extents.
+    The original 27.6 MiB extent (disk blocks 15616–22671) is still referenced by `vol` at both
+    ends, so the whole extent stays allocated, including the 8 MiB in the middle that `vol` no
+    longer uses. Qgroups count whole extents, so they report 64 + 8 = 72. My inference from how
+    extents work, not measured: even after deleting `snap`, those 8 MiB stay allocated until
+    `vol/big` is rewritten or defragmented. Some call these "bookend extents". It is a real space
+    cost of immutable extents.
 - The snapshot owns 16 KiB exclusively: its own root node.
 
 **Experiment: `cp --reflink` vs a full copy.** A 128 MiB random file, the page cache dropped

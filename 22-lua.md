@@ -315,18 +315,18 @@ Lua wins back the padding where it matters, in tables:
   table is represented by an inverted array of values followed by an array of tags, to avoid
   wasting space with padding."
 
-  ```
-               Values                              Tags
-    --------------------------------------------------------
-    ...  |   Value 1     |   Value 0     |unsigned|0|1|...
-    --------------------------------------------------------
-                                         ^ t->array
-  ```
+    ```
+                 Values                              Tags
+      --------------------------------------------------------
+      ...  |   Value 1     |   Value 0     |unsigned|0|1|...
+      --------------------------------------------------------
+                                           ^ t->array
+    ```
 
-  `t->array` points into the middle. Values are at negative offsets
-  (`getArrVal(t,k) ((t)->array - 1 - (k))`) and tags at positive ones (`getArrTag`,
-  `ltable.h:113`). The `unsigned` between them is a hint for `#t`. That gives **9 bytes per
-  array slot**, against 16 in Lua 5.4. The memory measurements in section 4 confirm it.
+    `t->array` points into the middle. Values are at negative offsets
+    (`getArrVal(t,k) ((t)->array - 1 - (k))`) and tags at positive ones (`getArrTag`,
+    `ltable.h:113`). The `unsigned` between them is a hint for `#t`. That gives **9 bytes per
+    array slot**, against 16 in Lua 5.4. The memory measurements in section 4 confirm it.
 
 ## 4. Tables: an array part and a hash part
 

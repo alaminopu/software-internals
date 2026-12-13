@@ -368,20 +368,20 @@ segment:
    some packet sent *later* has been (s)acked" and more than one RTT plus a small reordering
    window has passed since it was sent:
 
-   ```c
-   // tcp_recovery.c: the comment above tcp_rack_detect_loss
-    * dupthresh: 3 OOO packets delivered (packet count)
-    * FACK: sequence delta to highest sacked sequence (sequence space)
-    * RACK: sent time delta to the latest delivered packet (time domain)
-   ...
-   return tp->rack.rtt_us + reo_wnd -
-          tcp_stamp_us_delta(tp->tcp_mstamp, tcp_skb_timestamp_us(skb));
-   ```
+    ```c
+    // tcp_recovery.c: the comment above tcp_rack_detect_loss
+     * dupthresh: 3 OOO packets delivered (packet count)
+     * FACK: sequence delta to highest sacked sequence (sequence space)
+     * RACK: sent time delta to the latest delivered packet (time domain)
+    ...
+    return tp->rack.rtt_us + reo_wnd -
+           tcp_stamp_us_delta(tp->tcp_mstamp, tcp_skb_timestamp_us(skb));
+    ```
 
-   The reordering window is `min_rtt/4` and grows when DSACKs show spurious retransmits
-   (`tcp_rack_reo_wnd`). It is 0 in recovery or when SACKed packets already exceed
-   `tp->reordering`. RACK also works for **retransmitted** packets, which dupack counting cannot
-   do.
+    The reordering window is `min_rtt/4` and grows when DSACKs show spurious retransmits
+    (`tcp_rack_reo_wnd`). It is 0 in recovery or when SACKed packets already exceed
+    `tp->reordering`. RACK also works for **retransmitted** packets, which dupack counting cannot
+    do.
 3. **TLP and RTO.** If the *last* packets of a burst are lost there are no later packets to
    produce dupacks or SACKs. The **tail loss probe** (`tcp_schedule_loss_probe`,
    `tcp_output.c:3163`) fires after a probe timeout PTO = 2·srtt (`srtt_us >> 2`, since srtt is
@@ -390,14 +390,14 @@ segment:
    **retransmission timeout** fires (`tcp_retransmit_timer`, `tcp_timer.c:536`). The RTO is
    srtt + 4·rttvar, at least 200 ms (`TCP_RTO_MIN = HZ/5`). After each timeout it doubles:
 
-   ```c
-   // tcp_timer.c:682
-   icsk->icsk_backoff++;
-   icsk->icsk_rto = min(icsk->icsk_rto << 1, tcp_rto_max(sk));   // TCP_RTO_MAX = 120 s
-   ```
+    ```c
+    // tcp_timer.c:682
+    icsk->icsk_backoff++;
+    icsk->icsk_rto = min(icsk->icsk_rto << 1, tcp_rto_max(sk));   // TCP_RTO_MAX = 120 s
+    ```
 
-   An RTO also sets cwnd to 1 (`tcp_enter_loss`, `tcp_input.c:2581`) and restarts slow start.
-   After `tcp_retries2` (15) timeouts the connection is aborted (`tcp_write_timeout`).
+    An RTO also sets cwnd to 1 (`tcp_enter_loss`, `tcp_input.c:2581`) and restarts slow start.
+    After `tcp_retries2` (15) timeouts the connection is aborted (`tcp_write_timeout`).
 
 **Version note.** In 7.4-rc1 the decision to enter recovery is RACK-only:
 

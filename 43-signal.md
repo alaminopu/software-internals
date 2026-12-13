@@ -483,17 +483,17 @@ flowchart TD
 
 - `triple_ratchet.rs:85-134` is the whole send path:
 
-  ```rust
-  let spqr::Send { state: new_pqr_state, key: pqr_key, msg: pqr_msg } = spqr::send(&self.pqr_state, csprng)...;
-  let message_keys = self.sender_chain_key.message_keys().generate_keys(pqr_key);
-  let ctext = signal_crypto::aes_256_cbc_encrypt(plaintext, message_keys.cipher_key(), message_keys.iv())
-  ```
+    ```rust
+    let spqr::Send { state: new_pqr_state, key: pqr_key, msg: pqr_msg } = spqr::send(&self.pqr_state, csprng)...;
+    let message_keys = self.sender_chain_key.message_keys().generate_keys(pqr_key);
+    let ctext = signal_crypto::aes_256_cbc_encrypt(plaintext, message_keys.cipher_key(), message_keys.iv())
+    ```
 
-  `generate_keys(pqr_key)` passes the SPQR key as the HKDF **salt** of `WhisperMessageKeys`
-  (`ratchet/keys.rs:32-36`, `:100-110`). This matches the spec's KDF_HYBRID recommendation (salt =
-  pq key, input = EC key). When SPQR has no key yet, the salt is `None`, which gives the plain
-  Double Ratchet key. That is why my implementation, which leaves SPQR out, still reproduces the
-  chain-key vector.
+    `generate_keys(pqr_key)` passes the SPQR key as the HKDF **salt** of `WhisperMessageKeys`
+    (`ratchet/keys.rs:32-36`, `:100-110`). This matches the spec's KDF_HYBRID recommendation (salt =
+    pq key, input = EC key). When SPQR has no key yet, the salt is `None`, which gives the plain
+    Double Ratchet key. That is why my implementation, which leaves SPQR out, still reproduces the
+    chain-key vector.
 - On receive, the SPQR state is only committed after the MAC check and the AES decryption succeed:
   `// Commit SPQR state only after all verification passed` (`triple_ratchet.rs:290-291`). Forged
   messages cannot move the post-quantum state.

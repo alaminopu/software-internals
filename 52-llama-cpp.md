@@ -286,7 +286,7 @@ There are two phases with different bottlenecks:
   at Q4_0. That is roughly 3.5 FLOP/byte, far below what a core can do per byte of DRAM
   traffic. So this phase is **memory-bandwidth-bound**, and
 
-  > tokens/s ≈ effective memory bandwidth / bytes of weights read per token.
+    > tokens/s ≈ effective memory bandwidth / bytes of weights read per token.
 
 ### Experiment: llama-bench at -t 1 for each quantization
 
