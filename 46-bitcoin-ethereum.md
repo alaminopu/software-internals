@@ -515,7 +515,7 @@ multisig that is spent cooperatively looks the same as a single-key payment.
 
 **Experiment.** The regtest wallet in v32.1 spent a P2WPKH coin to a Taproot (`bech32m`) address:
 
-```
+```json
 {"size":246,"vsize":165,"weight":657,
  "vin":[{"txinwitness":[142,66],"scriptSig":""}],
  "vout":[{"value":48.4999835,"type":"witness_v1_taproot","asm":"1 adfa7e19..."},

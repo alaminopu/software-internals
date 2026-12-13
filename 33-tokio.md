@@ -105,7 +105,7 @@ Each variant holds the locals that are **still alive across that `.await`**. `po
 pub async fn add(a: u64) -> u64 { let buf = [a; 4]; YieldOnce(false).await; buf[0] + buf[3] }
 ```
 
-```
+```rust
 fn add::{closure#0}(_1: Pin<&mut {async fn body of add()}>, _2: &mut Context<'_>) -> Poll<u64> {
     coroutine layout {
         field _s0: [u64; 4];
